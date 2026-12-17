@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import {ASPECTS,complete,validateImport} from '../frontend/src/annotation/model.mjs';
+const dataset=JSON.parse(fs.readFileSync(new URL('../frontend/public/annotation/pilot300.json',import.meta.url),'utf8'));
+const source=JSON.parse(fs.readFileSync(new URL('../data/processed/skincare_pilot_v1/ai_draft_remaining260_rows.json',import.meta.url),'utf8'));
+const seen=new Set();
+const records=source.rows.map(([n,codes,evidence,notes])=>{
+ if(!Number.isInteger(n)||n<41||n>300||seen.has(n)||codes.length!==8) throw Error('Invalid/duplicate row '+n);
+ seen.add(n);
+ if(!evidence||!notes) throw Error('Missing rationale '+n);
+ const labels=Object.fromEntries(ASPECTS.map(([key],i)=>{const value=source.codebook[codes[i]];if(!value)throw Error('Invalid code '+n);return [key,value];}));
+ const original=dataset.records[n-1];
+ return {...original,labels,evidence:'Gợi ý bằng chứng/ý chính của AI (đối chiếu lại nguyên văn): '+evidence,notes,reviewed:false,reviewer:'',label_origin:'ai_draft',draft_id:'assistant-remaining260-v1-20261021',updated_at:'2026-10-21',status:'ai_draft_pending_human_review'};
+});
+if(records.length!==260||!records.every(complete))throw Error('Expected all 260 complete records');
+const payload={schema_version:1,dataset_id:dataset.dataset_id,taxonomy:'skincare-v1',draft_id:'assistant-remaining260-v1-20261021',method:source.method,records};
+validateImport(payload,dataset);
+const serialized=JSON.stringify(payload,null,2)+'\n';
+fs.writeFileSync(new URL('../frontend/public/annotation/ai-draft-remaining260.json',import.meta.url),serialized);
+fs.writeFileSync(new URL('../data/processed/skincare_pilot_v1/ai_draft_remaining260.json',import.meta.url),serialized);
+const ambiguous=records.filter(r=>Object.values(r.labels).includes('uncertain')).map(r=>r.pilot_id);
+console.log(JSON.stringify({draft_rows:records.length,label_cells:records.length*8,human_confirmed:records.filter(r=>r.reviewed).length,ambiguous_rows:ambiguous.length,ambiguous},null,2));

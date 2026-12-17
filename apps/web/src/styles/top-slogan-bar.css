@@ -1,0 +1,100 @@
+/* ==========================================================================
+   Top Slogan Marquee Bar (Tiki-inspired clean announcement bar + 2026 Dark Mode)
+   ========================================================================== */
+
+.top-slogan-bar {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--slogan-bg, #eafbf1);
+  color: var(--slogan-ink, #0a68ff);
+  border-bottom: 1px solid rgba(10, 104, 255, 0.1);
+  font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, sans-serif;
+  z-index: 45;
+}
+
+.top-slogan-bar.is-preview {
+  border-radius: 10px;
+  border: 1px solid rgba(10, 104, 255, 0.16);
+}
+
+.top-slogan-link {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.top-slogan-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: top-slogan-marquee var(--slogan-duration, 26s) linear infinite;
+}
+
+.top-slogan-bar:hover .top-slogan-track {
+  animation-play-state: paused;
+}
+
+.top-slogan-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.top-slogan-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  font-size: 0.81rem;
+  font-weight: 650;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.top-slogan-item svg {
+  flex: none;
+  opacity: 0.9;
+}
+
+.top-slogan-dot {
+  margin-left: 16px;
+  opacity: 0.45;
+  font-weight: 800;
+}
+
+@keyframes top-slogan-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .top-slogan-track {
+    animation: none;
+    justify-content: center;
+    width: 100%;
+  }
+  .top-slogan-group[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+/* ---------- Dark Mode 2026 Harmony ---------- */
+html[data-theme='dark'] .top-slogan-bar.is-light-bg {
+  background: linear-gradient(90deg, #0c192c 0%, #10243d 50%, #0c192c 100%);
+  color: #7dd3fc;
+  border-bottom-color: rgba(56, 189, 248, 0.22);
+}
+
+html[data-theme='dark'] .top-slogan-bar.is-dark-bg {
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+}

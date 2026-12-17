@@ -1,0 +1,1357 @@
+/* ==========================================================================
+   MIXI — Tiki-Calibrated Flagship Storefront Design System
+   Light Mode: #F5F5FA cool canvas · #FFFFFF crisp cards · #0A68FF Tiki Blue · #003EA1 Navy · #FF424E Deal Red · #FFC400 Star Gold
+   Dark Mode: Seamless 2026 Midnight Slate (#0B1120 -> #111827 -> #162033)
+   ========================================================================== */
+
+.tiki-home {
+  --tiki-canvas: #f5f5fa;
+  --tiki-surface: #ffffff;
+  --tiki-ink: #27272a;
+  --tiki-muted: #575761;
+  --tiki-line: #ebebf0;
+  --tiki-input-line: #dddde3;
+  --tiki-blue: #0752c7;
+  --tiki-navy: #003ea1;
+  --tiki-blue-soft: #ebf5ff;
+  --tiki-red: #c81e2b;
+  --tiki-gold: #ffc400;
+  background: var(--tiki-canvas);
+  color: var(--tiki-ink);
+}
+
+.tiki-wrap {
+  width: min(100%, 88.5rem);
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+  margin-inline: auto;
+}
+
+/* ---------- 1. Tiki Main Header ---------- */
+.tiki-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--tiki-surface);
+  border-bottom: 0;
+  box-shadow: 0 1px 0 var(--tiki-line);
+}
+
+.tiki-header-grid {
+  display: grid;
+  grid-template-columns: auto minmax(18rem, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.9rem, 2.5vw, 2.2rem);
+  padding-block: 0.65rem 0.55rem;
+}
+
+.tiki-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  padding-inline: 0.25rem;
+}
+
+.tiki-header-center {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.tiki-search-form {
+  display: flex;
+  align-items: center;
+  height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: #f2f4f8;
+  overflow: hidden;
+  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.tiki-search-form:focus-within {
+  background: var(--tiki-surface);
+  border-color: var(--tiki-blue);
+  box-shadow: 0 0 0 3px rgba(7, 82, 199, 0.14);
+}
+
+.tiki-search-lead-ico {
+  display: inline-grid;
+  place-items: center;
+  padding-inline: 0.8rem 0.45rem;
+  color: var(--tiki-muted);
+  flex: none;
+}
+
+.tiki-search-form input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--tiki-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  outline: none;
+}
+.tiki-search-form input::placeholder {
+  color: var(--tiki-muted);
+}
+.tiki-search-form input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.tiki-search-clear,
+.tiki-search-photo {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--tiki-muted);
+  cursor: pointer;
+  flex: none;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+.tiki-search-clear:hover,
+.tiki-search-photo:hover {
+  color: var(--tiki-blue);
+  background: var(--tiki-blue-soft);
+}
+
+.tiki-search-sep {
+  width: 1px;
+  height: 1.3rem;
+  background: var(--tiki-input-line);
+  flex: none;
+}
+
+.tiki-search-submit {
+  height: 100%;
+  padding-inline: 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--tiki-blue);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 560;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+  transition: background-color 0.14s ease;
+}
+.tiki-search-submit:hover {
+  background: rgba(10, 104, 255, 0.1);
+}
+
+.tiki-quick-keywords {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tiki-quick-keywords::-webkit-scrollbar {
+  display: none;
+}
+
+.tiki-keyword-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tiki-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.14s ease;
+}
+.tiki-keyword-link:hover {
+  color: var(--tiki-blue);
+}
+
+/* Header Right Utilities + Deliver-To */
+.tiki-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.42rem;
+}
+
+.tiki-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.tiki-nav-util {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2.4rem;
+  padding-inline: 0.65rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tiki-muted);
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 520;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.tiki-nav-util:hover {
+  background: rgba(39, 39, 42, 0.08);
+  color: var(--tiki-ink);
+}
+.tiki-nav-util.is-active {
+  color: var(--tiki-blue);
+  font-weight: 600;
+}
+.tiki-nav-util.is-active:hover {
+  background: var(--tiki-blue-soft);
+}
+
+.tiki-actions-sep {
+  width: 1px;
+  height: 1.25rem;
+  background: var(--tiki-line);
+  margin-inline: 0.35rem;
+}
+
+.tiki-cart-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.4rem;
+  border-radius: 8px;
+  color: var(--tiki-blue);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.tiki-cart-btn:hover {
+  background: var(--tiki-blue-soft);
+}
+
+.tiki-cart-badge {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  padding-inline: 0.26rem;
+  border-radius: 999px;
+  background: var(--tiki-red);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 760;
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+.tiki-deliver-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--tiki-muted);
+  max-width: 22rem;
+}
+.tiki-deliver-row svg {
+  color: var(--tiki-muted);
+  flex: none;
+}
+.tiki-deliver-row a {
+  color: var(--tiki-ink);
+  font-weight: 560;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tiki-deliver-row a:hover {
+  color: var(--tiki-blue);
+}
+
+/* ---------- 2. Tiki Commitment Trust Bar ---------- */
+.tiki-commit-bar {
+  background: var(--tiki-surface);
+  border-top: 1px solid var(--tiki-line);
+  border-bottom: 1px solid var(--tiki-line);
+}
+
+.tiki-commit-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.65rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tiki-commit-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.tiki-commit-title {
+  color: var(--tiki-navy);
+  font-size: 0.84rem;
+  font-weight: 760;
+  white-space: nowrap;
+  flex: none;
+}
+
+.tiki-commit-items {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.tiki-commit-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding-inline: 0.65rem;
+  color: var(--tiki-ink);
+  font-size: 0.78rem;
+  font-weight: 540;
+  white-space: nowrap;
+  border-left: 1px solid var(--tiki-line);
+}
+.tiki-commit-item:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+.tiki-commit-item svg {
+  color: var(--tiki-blue);
+  flex: none;
+}
+
+.tiki-mobile-dept-bar {
+  display: none;
+}
+
+/* ---------- 3. Main 2-Column Marketplace Shell ---------- */
+.tiki-main {
+  flex: 1;
+  padding-block: 1rem 3.5rem;
+}
+
+.tiki-shell-grid {
+  display: grid;
+  grid-template-columns: 14.375rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.tiki-main-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---------- 4. Left Sticky Sidebar (230px exact Tiki rail) ---------- */
+.tiki-sidebar {
+  position: sticky;
+  top: 8.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: calc(100dvh - 9.4rem);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.tiki-sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.tiki-side-promo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.8rem 0.85rem;
+  border: 1px solid var(--tiki-line);
+  border-radius: 10px;
+  background: var(--tiki-surface);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.tiki-side-promo:hover {
+  border-color: rgba(10, 104, 255, 0.35);
+  box-shadow: 0 6px 18px -10px rgba(10, 104, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.tiki-side-promo-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+.tiki-side-promo-copy strong {
+  color: var(--tiki-blue);
+  font-size: 0.77rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+.tiki-side-promo-copy span {
+  color: var(--tiki-muted);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.tiki-side-promo-thumb {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--tiki-blue-soft);
+}
+.tiki-side-promo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tiki-side-promo-pill {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--tiki-blue);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 760;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.tiki-side-card {
+  padding: 0.78rem 0.5rem;
+  border: 1px solid var(--tiki-line);
+  border-radius: 10px;
+  background: var(--tiki-surface);
+}
+
+.tiki-side-title {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.45rem;
+  padding-inline: 0.55rem;
+  color: var(--tiki-ink);
+  font-size: 0.94rem;
+  font-weight: 740;
+}
+.tiki-side-spark {
+  color: var(--tiki-blue);
+}
+
+.tiki-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tiki-side-row {
+  display: flex;
+  align-items: center;
+  gap: 0.62rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.36rem 0.55rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tiki-ink);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 480;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.tiki-side-row:hover {
+  background: rgba(39, 39, 42, 0.06);
+}
+.tiki-side-row.is-active {
+  background: var(--tiki-blue-soft);
+  color: var(--tiki-blue);
+  font-weight: 660;
+}
+
+.tiki-side-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex: none;
+  background: #ffffff;
+}
+.tiki-side-icon.is-round {
+  border-radius: 999px;
+}
+
+.tiki-side-tag,
+.tiki-side-count {
+  margin-left: auto;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 740;
+  white-space: nowrap;
+}
+.tiki-side-tag {
+  background: #fff1f2;
+  color: var(--tiki-red);
+}
+.tiki-side-count {
+  background: var(--tiki-blue);
+  color: #ffffff;
+}
+
+.tiki-side-seller {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--tiki-line);
+  border-radius: 10px;
+  background: var(--tiki-surface);
+  color: var(--tiki-ink);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.tiki-side-seller:hover {
+  border-color: rgba(10, 104, 255, 0.35);
+  color: var(--tiki-blue);
+}
+.tiki-side-seller-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  background: var(--tiki-blue-soft);
+  color: var(--tiki-blue);
+  flex: none;
+}
+.tiki-side-seller > svg:last-child {
+  margin-left: auto;
+  color: var(--tiki-muted);
+}
+
+/* ---------- 5. Dual Hero Banner Carousel + Festive 8-Icon Shortcuts ---------- */
+.tiki-hero-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tiki-hero-card {
+  position: relative;
+  padding: 1rem 1rem 0.75rem;
+  border: 1px solid var(--tiki-line);
+  border-radius: 12px;
+  background: var(--tiki-surface);
+}
+
+.tiki-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.tiki-banner {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #081d4f;
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.tiki-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -12px rgba(10, 104, 255, 0.35);
+}
+
+.tiki-banner-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  transition: transform 0.45s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.tiki-banner:hover .tiki-banner-bg {
+  transform: scale(1.03);
+}
+
+.tiki-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(5, 19, 54, 0.86) 0%,
+    rgba(7, 29, 82, 0.62) 48%,
+    rgba(7, 29, 82, 0.06) 76%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+.tiki-banner.is-fullart::after {
+  display: none;
+}
+.tiki-banner.is-fullart .tiki-banner-bg {
+  object-position: center center;
+}
+
+.tiki-banner-content {
+  position: relative;
+  z-index: 2;
+  width: 60%;
+  padding: clamp(0.85rem, 1.8vw, 1.35rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.44rem;
+  color: #ffffff;
+}
+
+.tiki-banner-eyebrow {
+  font-size: clamp(0.64rem, 0.9vw, 0.74rem);
+  font-weight: 760;
+  letter-spacing: 0.04em;
+  color: #e0f2fe;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+.tiki-banner-eyebrow em {
+  font-style: normal;
+  padding: 0.08rem 0.38rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ffd400 0%, #ff9900 100%);
+  color: #172554;
+  font-weight: 900;
+}
+
+.tiki-banner-gold-title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.05vw, 1.65rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #fde047;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+}
+
+.tiki-banner-ribbon {
+  display: inline-block;
+  padding: 0.16rem 0.6rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+  color: #ffffff;
+  font-size: clamp(0.58rem, 0.78vw, 0.67rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.tiki-banner-metrics {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.1rem;
+  padding-top: 0.32rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+.tiki-banner-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.tiki-banner-metrics small {
+  font-size: 0.56rem;
+  color: #bfdbfe;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+.tiki-banner-metrics strong {
+  font-size: clamp(0.7rem, 0.95vw, 0.82rem);
+  font-weight: 850;
+  color: #fde68a;
+  white-space: nowrap;
+}
+
+.tiki-banner-topright {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.75rem;
+  z-index: 3;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22d3ee 0%, #38bdf8 100%);
+  color: #082f49;
+  font-size: 0.68rem;
+  font-weight: 820;
+  box-shadow: 0 4px 12px rgba(34, 211, 238, 0.35);
+}
+
+.tiki-banner-mall-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  background: rgba(10, 104, 255, 0.45);
+  backdrop-filter: blur(6px);
+  color: #e0f2fe;
+  font-size: 0.64rem;
+  font-weight: 780;
+  letter-spacing: 0.04em;
+}
+
+.tiki-banner-white-title {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.9vw, 1.52rem);
+  font-weight: 850;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.tiki-banner-sub {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.38;
+  color: rgba(224, 242, 254, 0.92);
+}
+
+.tiki-banner-mint-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.tiki-mint-pill {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.26rem 0.68rem;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #ecfeff 0%, #cffafe 100%);
+  color: #0c4a6e;
+  line-height: 1.15;
+  box-shadow: 0 4px 12px rgba(8, 47, 73, 0.25);
+}
+.tiki-mint-pill small {
+  font-size: 0.6rem;
+  font-weight: 650;
+}
+.tiki-mint-pill strong {
+  font-size: 0.78rem;
+  font-weight: 850;
+  color: #0369a1;
+}
+
+.tiki-banner-cta {
+  margin-top: 0.22rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.36rem 0.85rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #003ea1;
+  font-size: 0.76rem;
+  font-weight: 800;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+.tiki-banner:hover .tiki-banner-cta {
+  background: #eff6ff;
+  transform: translateX(2px);
+}
+
+.tiki-hero-nav {
+  position: absolute;
+  top: calc(50% - 10px);
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--tiki-blue);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.tiki-hero-nav.is-prev {
+  left: -0.55rem;
+}
+.tiki-hero-nav.is-next {
+  right: -0.55rem;
+}
+.tiki-hero-nav:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.tiki-hero-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.38rem;
+  margin-top: 0.65rem;
+}
+
+.tiki-hero-dot {
+  width: 1rem;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #dddde3;
+  cursor: pointer;
+  transition: width 0.22s ease, background-color 0.22s ease;
+}
+.tiki-hero-dot.is-active {
+  width: 2rem;
+  background: var(--tiki-blue);
+}
+
+/* Festive 8-Icon Quick Shortcut Card */
+.tiki-shortcut-card {
+  padding: 0.95rem 0.75rem;
+  border: 1px solid var(--tiki-line);
+  border-radius: 12px;
+  background: var(--tiki-surface);
+}
+
+.tiki-shortcut-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.tiki-shortcut-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.2rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--tiki-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+.tiki-shortcut-item:hover {
+  background: var(--tiki-blue-soft);
+  transform: translateY(-2px);
+}
+
+.tiki-shortcut-frame {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border-radius: 14px;
+  background: transparent;
+  border: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tiki-shortcut-item:hover .tiki-shortcut-frame {
+  transform: scale(1.07) translateY(-1px);
+}
+.tiki-shortcut-frame.is-badge-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+  display: block;
+  filter: drop-shadow(0 4px 8px rgba(139, 0, 10, 0.18));
+}
+.tiki-shortcut-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.tiki-shortcut-badge {
+  position: absolute;
+  top: -5px;
+  right: -6px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--tiki-blue);
+  color: #ffffff;
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 760;
+  line-height: 1.25;
+  border: 1.5px solid #ffffff;
+}
+
+.tiki-shortcut-label {
+  font-size: 0.76rem;
+  font-weight: 560;
+  line-height: 1.28;
+  text-align: center;
+  color: var(--tiki-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- 6. Crisp Tiki Section Cards & Grid Proportions ---------- */
+.tiki-home .tiki-section-card {
+  padding: 1.1rem 1.15rem;
+  border: 1px solid var(--tiki-line);
+  border-radius: 12px;
+  background: var(--tiki-surface);
+  box-shadow: none;
+}
+
+.tiki-home .tiki-section-card h2 {
+  font-size: 1.22rem;
+  line-height: 1.3;
+}
+
+.tiki-camp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 0;
+}
+
+.tiki-flash-cd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--tiki-red);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.tiki-flash-cd b {
+  display: inline-block;
+  min-width: 1.45rem;
+  padding: 0.14rem 0.25rem;
+  border-radius: 5px;
+  background: var(--tiki-red);
+  color: #ffffff;
+  font-size: 0.74rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.tiki-home .tiki-main-col .market-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.tiki-home .market-tile {
+  border-color: transparent;
+  background: #f8f9fc;
+  border-radius: 10px;
+}
+.tiki-home .market-tile:hover {
+  background: var(--tiki-surface);
+  border-color: rgba(7, 82, 199, 0.28);
+  box-shadow: 0 10px 24px -12px rgba(7, 82, 199, 0.18);
+}
+
+.tiki-home .market-shop-badge--mall {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #e8f2ff;
+  color: var(--tiki-blue);
+  border: 1px solid #bfdbfe;
+  font-weight: 760;
+  font-size: 0.7rem;
+}
+
+.tiki-home .market-tile-price {
+  color: var(--tiki-red);
+}
+.tiki-home .market-rating svg {
+  color: var(--tiki-gold);
+}
+
+/* ---------- 7. Floating Right-Edge Tiki Dock ---------- */
+.tiki-floating-dock {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 1.5rem;
+  z-index: 36;
+  width: 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+@media (min-width: 60.01rem) and (max-width: 98rem) {
+  .tiki-main.tiki-wrap {
+    padding-right: 5rem;
+  }
+}
+
+.tiki-home:has(.compare-dock-wrap) .tiki-floating-dock {
+  bottom: 6.5rem;
+}
+
+.tiki-dock-promo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.45rem 0.3rem;
+  border: 1px solid var(--tiki-line);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--tiki-ink);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 10px 26px -8px rgba(15, 23, 42, 0.24);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.tiki-dock-promo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -8px rgba(7, 82, 199, 0.28);
+}
+.tiki-dock-promo img {
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.tiki-dock-blue {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #125ee0 0%, #0746b0 100%);
+  box-shadow: 0 12px 28px -8px rgba(7, 70, 176, 0.5);
+  overflow: hidden;
+}
+
+.tiki-dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24rem;
+  padding: 0.68rem 0.25rem;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.tiki-dock-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.tiki-dock-mascot {
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  object-fit: cover;
+  display: block;
+}
+
+.tiki-dock-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.tiki-dock-divider {
+  height: 1px;
+  margin-inline: 0.6rem;
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* ---------- 8. Responsive Breakpoints ---------- */
+@media (max-width: 75rem) {
+  .tiki-util-hide-md {
+    display: none;
+  }
+  .tiki-home .tiki-main-col .market-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tiki-shortcut-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 60rem) {
+  .tiki-shell-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tiki-sidebar {
+    display: none;
+  }
+  .tiki-mobile-dept-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-block: 0.15rem;
+    border-top: 1px solid var(--tiki-line);
+  }
+  .tiki-deliver-row {
+    display: none;
+  }
+  .tiki-header-grid {
+    grid-template-columns: auto minmax(12rem, 1fr) auto;
+    gap: 0.75rem;
+  }
+  .tiki-floating-dock {
+    display: none;
+  }
+}
+
+@media (max-width: 44rem) {
+  .tiki-header-grid {
+    grid-template-columns: 1fr auto;
+    gap: 0.55rem 0.5rem;
+  }
+  .tiki-header-center {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+  .tiki-quick-keywords {
+    display: none;
+  }
+  .tiki-nav-util span {
+    display: none;
+  }
+  .tiki-nav-util {
+    padding-inline: 0.4rem;
+  }
+  .tiki-dual-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tiki-banner:nth-child(2) {
+    display: none;
+  }
+  .tiki-shortcut-grid {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 0.6rem;
+  }
+  .tiki-shortcut-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .tiki-shortcut-item {
+    flex: 0 0 4.8rem;
+  }
+  .tiki-home .tiki-main-col .market-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+}
+
+/* ---------- 9. 2026 Midnight Slate Dark Mode Overrides ---------- */
+html[data-theme='dark'] .mixi-logo-tagline {
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .tiki-home {
+  --tiki-canvas: #0b1120;
+  --tiki-surface: #111827;
+  --tiki-ink: #f1f5f9;
+  --tiki-muted: #94a3b8;
+  --tiki-line: rgba(148, 163, 184, 0.16);
+  --tiki-input-line: rgba(148, 163, 184, 0.24);
+  --tiki-blue: #3b82f6;
+  --tiki-navy: #93c5fd;
+  --tiki-blue-soft: rgba(59, 130, 246, 0.16);
+  --tiki-red: #fb7185;
+  background: var(--tiki-canvas) !important;
+  color: var(--tiki-ink) !important;
+}
+
+html[data-theme='dark'] .tiki-header,
+html[data-theme='dark'] .tiki-commit-bar {
+  background: rgba(11, 17, 32, 0.88) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html[data-theme='dark'] .tiki-search-form {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+html[data-theme='dark'] .tiki-search-form input {
+  color: #f1f5f9 !important;
+}
+html[data-theme='dark'] .tiki-search-submit {
+  color: #60a5fa !important;
+}
+
+html[data-theme='dark'] .tiki-side-promo,
+html[data-theme='dark'] .tiki-side-card,
+html[data-theme='dark'] .tiki-side-seller,
+html[data-theme='dark'] .tiki-hero-card,
+html[data-theme='dark'] .tiki-shortcut-card,
+html[data-theme='dark'] .tiki-home .tiki-section-card {
+  background: linear-gradient(180deg, rgba(22, 32, 51, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .tiki-side-row:hover {
+  background: rgba(59, 130, 246, 0.12) !important;
+}
+html[data-theme='dark'] .tiki-side-row.is-active {
+  background: rgba(59, 130, 246, 0.22) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .tiki-hero-nav {
+  background: rgba(15, 23, 42, 0.86) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #93c5fd !important;
+}
+html[data-theme='dark'] .tiki-hero-dot {
+  background: rgba(148, 163, 184, 0.35);
+}
+html[data-theme='dark'] .tiki-hero-dot.is-active {
+  background: #3b82f6;
+}
+
+html[data-theme='dark'] .tiki-shortcut-frame.is-badge-art img {
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.55));
+}
+html[data-theme='dark'] .tiki-shortcut-badge {
+  border-color: #111827;
+}
+
+html[data-theme='dark'] .tiki-home .market-tile {
+  background: rgba(30, 41, 59, 0.52) !important;
+  border-color: transparent !important;
+}
+html[data-theme='dark'] .tiki-home .market-tile:hover {
+  background: rgba(30, 41, 59, 0.85) !important;
+  border-color: rgba(96, 165, 250, 0.4) !important;
+}
+html[data-theme='dark'] .tiki-home .market-shop-badge--mall {
+  background: rgba(59, 130, 246, 0.22) !important;
+  border-color: rgba(96, 165, 250, 0.4) !important;
+  color: #93c5fd !important;
+}
+html[data-theme='dark'] .tiki-home .market-tile-price {
+  color: #fb7185 !important;
+  text-shadow: none !important;
+}
+html[data-theme='dark'] .tiki-dock-promo {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Dark Mode for Flash Sale, Platform Vouchers & Sidebar Icons */
+html[data-theme='dark'] .tiki-home .flash-deal-card {
+  background: linear-gradient(180deg, rgba(22, 32, 51, 0.94) 0%, rgba(15, 23, 42, 0.98) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: #f1f5f9 !important;
+}
+html[data-theme='dark'] .tiki-home .flash-deal-card:hover {
+  border-color: rgba(96, 165, 250, 0.45) !important;
+  box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.75) !important;
+}
+html[data-theme='dark'] .tiki-home .flash-deal-media {
+  background: #162033 !important;
+}
+html[data-theme='dark'] .tiki-home .flash-deal-name {
+  color: #f1f5f9 !important;
+}
+html[data-theme='dark'] .tiki-home .flash-deal-shop {
+  color: #94a3b8 !important;
+}
+html[data-theme='dark'] .tiki-home .flash-deal-prices strong {
+  color: #fb7185 !important;
+}
+html[data-theme='dark'] .tiki-home .flash-deal-prices s {
+  color: #64748b !important;
+}
+html[data-theme='dark'] .tiki-home .home-flash-slot-btn {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #cbd5e1 !important;
+}
+html[data-theme='dark'] .tiki-home .home-flash-slot-btn.is-active {
+  background: #2563eb !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+html[data-theme='dark'] .tiki-home .pv-ticket {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #f1f5f9 !important;
+}
+html[data-theme='dark'] .tiki-home .pv-ticket-title {
+  color: #f1f5f9 !important;
+}
+html[data-theme='dark'] .tiki-home .pv-ticket-meta,
+html[data-theme='dark'] .tiki-home .pv-ticket-fund {
+  color: #94a3b8 !important;
+}
+html[data-theme='dark'] .tiki-side-icon {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 2px;
+}

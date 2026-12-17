@@ -1,0 +1,3572 @@
+/* ==========================================================================
+   DACN2 — GENTLE HERITAGE TẾT ĐINH MÙI 2027 & FROSTED GLASS ASTRYX SYSTEM
+   Inspired by Kinh Đô Tết Heritage + Cocoon/Marou Minimalism + Apple Liquid Glass
+   ========================================================================== */
+
+.sf26-root {
+  --sf26-accent: var(--color-accent, var(--shop-accent, #18181b));
+  --sf26-bg: var(--sf-bg-color, var(--color-background-body, #fbf8f1));
+  --sf26-surface: var(--color-background-surface, rgba(255, 255, 255, 0.72));
+  --sf26-card: var(--color-background-card, #ffffff);
+  --sf26-text: var(--color-text-primary, #1c1917);
+  --sf26-text-muted: var(--color-text-secondary, #57534e);
+  --sf26-border: var(--color-border, rgba(28, 25, 23, 0.09));
+  --sf26-border-strong: var(--color-border-emphasized, rgba(28, 25, 23, 0.18));
+  --sf26-glass-fill: rgba(255, 255, 255, 0.62);
+  --sf26-glass-stroke: rgba(255, 255, 255, 0.92);
+  --sf26-glass-shadow: 0 20px 48px -18px rgba(120, 53, 15, 0.11);
+  --sf26-radius: var(--radius-container, 22px);
+  --sf26-max-w: 1260px;
+  --sf26-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--sf26-bg);
+  background-image: var(--sf-bg-combined, none);
+  background-size: var(--sf-bg-fit, cover);
+  background-position: center top;
+  color: var(--sf26-text);
+  font-family: var(--font-family-body, 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif);
+  padding-bottom: 92px;
+}
+
+.sf26-root[data-color-mode='dark'] {
+  --sf26-bg: var(--sf-bg-color, #0c0c0f);
+  --sf26-surface: rgba(22, 22, 28, 0.76);
+  --sf26-card: #16161c;
+  --sf26-text: #fafaf9;
+  --sf26-text-muted: #a1a1aa;
+  --sf26-border: rgba(255, 255, 255, 0.1);
+  --sf26-border-strong: rgba(255, 255, 255, 0.2);
+  --sf26-glass-fill: rgba(24, 24, 31, 0.66);
+  --sf26-glass-stroke: rgba(255, 255, 255, 0.15);
+  --sf26-glass-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.45);
+}
+
+/* Gentle Sunlit Rice-Paper & Warm Apricot-Gold Palette for Tết Đinh Mùi 2027 */
+.sf26-root[data-atmosphere='SAKURA_TET'][data-color-mode='light'] {
+  --sf26-accent: #c81e1e;
+  --sf26-bg: #fbf8f1;
+  --sf26-surface: rgba(255, 253, 248, 0.72);
+  --sf26-card: rgba(255, 255, 255, 0.82);
+  --sf26-text: #292524;
+  --sf26-text-muted: #6b5e4c;
+  --sf26-border: rgba(180, 83, 9, 0.14);
+  --sf26-border-strong: rgba(200, 30, 30, 0.28);
+  --sf26-glass-fill: rgba(255, 253, 249, 0.64);
+  --sf26-glass-stroke: rgba(255, 255, 255, 0.94);
+  --sf26-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 20px 48px -18px rgba(146, 64, 14, 0.13);
+}
+
+/* Subtle Warm Ambient Paper Glow & Repeating Cement-Tile Watermark in Tết Mode */
+.sf26-tet-paper-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 14% 12%, rgba(253, 230, 138, 0.36) 0%, transparent 42%),
+    radial-gradient(circle at 86% 14%, rgba(254, 205, 211, 0.28) 0%, transparent 40%),
+    radial-gradient(circle at 50% 85%, rgba(254, 243, 199, 0.34) 0%, transparent 52%);
+}
+
+/* Font Archetypes (100% Vietnamese NFC Safe) */
+.sf26-root[data-font='LUXURY_SERIF'] {
+  --sf26-heading-font: 'Playfair Display', 'Cormorant Garamond', 'Be Vietnam Pro', serif;
+}
+.sf26-root[data-font='STREETWEAR'],
+.sf26-root[data-font='MODERN'] {
+  --sf26-heading-font: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+}
+.sf26-root[data-font='SOFT_BEAUTY'] {
+  --sf26-heading-font: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Content Widths */
+.sf26-root[data-content-width='COMPACT'] {
+  --sf26-max-w: 1040px;
+}
+.sf26-root[data-content-width='STANDARD'] {
+  --sf26-max-w: 1220px;
+}
+.sf26-root[data-content-width='WIDE'] {
+  --sf26-max-w: 1320px;
+}
+.sf26-root[data-content-width='FULL'] {
+  --sf26-max-w: 95vw;
+}
+
+.sf26-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--sf26-max-w);
+  margin: 0 auto;
+  padding: 0 var(--sf-side-padding, 24px);
+}
+
+/* ==========================================================================
+   1. WARM HONEY-GOLD STICKY HEADER (Inspired by Kinh Đô Warm Top Bar + Glass)
+   ========================================================================== */
+
+.sf26-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--sf26-border);
+}
+
+.sf26-root[data-color-mode='dark'] .sf26-sticky-header {
+  background: rgba(18, 18, 23, 0.88);
+}
+
+/* Warm Golden-Apricot Header Bar in Tết Light Mode (Echoing Kinh Đô Tết Top Bar!) */
+.sf26-root[data-atmosphere='SAKURA_TET'][data-color-mode='light'] .sf26-sticky-header {
+  background: linear-gradient(
+    90deg,
+    rgba(253, 224, 115, 0.94) 0%,
+    rgba(254, 240, 168, 0.94) 50%,
+    rgba(253, 224, 115, 0.94) 100%
+  );
+  border-bottom: 1px solid rgba(217, 119, 6, 0.28);
+  box-shadow: 0 6px 24px -10px rgba(180, 83, 9, 0.18);
+}
+
+.sf26-header-inner {
+  height: 62px;
+  max-width: min(1380px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sf26-header-left,
+.sf26-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sf26-header-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sf26-brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sf26-brand-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.sf26-brand-name {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--sf26-text);
+}
+
+.sf26-root[data-atmosphere='SAKURA_TET'][data-color-mode='light'] .sf26-brand-name {
+  color: #991b1b;
+}
+
+.sf26-nav-link {
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--sf26-text-muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 160ms ease;
+}
+
+.sf26-nav-subcat {
+  max-width: 136px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1300px) {
+  .sf26-nav-subcat {
+    display: none;
+  }
+}
+
+.sf26-root[data-atmosphere='SAKURA_TET'][data-color-mode='light'] .sf26-nav-link {
+  color: #991b1b;
+  letter-spacing: 0.02em;
+}
+
+.sf26-nav-link:hover {
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--sf26-accent);
+}
+
+.sf26-nav-link.is-active {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--sf26-accent);
+  box-shadow: 0 2px 10px -2px rgba(180, 83, 9, 0.14);
+}
+
+.sf26-root[data-color-mode='dark'] .sf26-nav-link.is-active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sf26-search-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.68);
+  width: 136px;
+  flex-shrink: 1;
+  transition: border-color 180ms ease, width 220ms var(--sf26-ease);
+}
+
+.sf26-root[data-color-mode='dark'] .sf26-search-box {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.sf26-search-box:focus-within {
+  width: 185px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.sf26-search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--sf26-text);
+  font-size: 12.5px;
+}
+
+.sf26-cart-trigger {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--sf26-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sf26-root[data-color-mode='dark'] .sf26-cart-trigger {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* ==========================================================================
+   2. POETIC CENTERED TẾT HERO WITH HERITAGE LINE-ART & FROSTED GLASS STAGE
+   ========================================================================== */
+
+.sf26-tet-poetic-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 44px 0 56px;
+}
+
+/* Vietnamese Old Quarter Architectural Line-Art Panorama along Horizon */
+.sf26-old-quarter-svg {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: min(1680px, 100%);
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.34;
+}
+
+/* Fixed Top-Left Peach & Cloud Crest + Top-Right Apricot Blossom Branch */
+.sf26-corner-botanical-left {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: min(320px, 26vw);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sf26-corner-botanical-right {
+  position: absolute;
+  top: -6px;
+  right: 0;
+  width: min(310px, 25vw);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Main Frosted-Glass Hero Frame ("Khung Kính Mờ" floating over Old Quarter Line-Art) */
+.sf26-tet-glass-hero-card {
+  position: relative;
+  z-index: 3;
+  max-width: 980px;
+  margin: 12px auto 0;
+  padding: clamp(28px, 4vw, 46px) clamp(24px, 4vw, 52px);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 24px 60px -20px rgba(146, 64, 14, 0.16);
+  text-align: center;
+}
+
+.sf26-tet-cloud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 14px -4px rgba(180, 83, 9, 0.14);
+}
+
+.sf26-tet-poetic-title {
+  margin: 0 auto 12px;
+  max-width: 760px;
+  font-family: var(--sf26-heading-font, 'Playfair Display', serif);
+  font-size: clamp(2rem, 3.8vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #b91c1c;
+  text-wrap: balance;
+}
+
+.sf26-tet-poetic-sub {
+  margin: 0 auto 24px;
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #57534e;
+}
+
+.sf26-tet-countdown-label {
+  font-family: var(--sf26-heading-font, 'Playfair Display', serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 12px;
+}
+
+/* 4 Classic Red & Gold Countdown Tiles (Inspired by Kinh Đô Reference) */
+.sf26-tet-countdown-row {
+  display: inline-grid;
+  grid-template-columns: repeat(4, minmax(76px, 92px));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.sf26-tet-cd-tile {
+  position: relative;
+  padding: 12px 8px 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
+  border: 1px solid #f59e0b;
+  box-shadow:
+    inset 0 0 0 3px rgba(254, 240, 138, 0.22),
+    0 10px 22px -8px rgba(185, 28, 28, 0.42);
+  color: #fef08a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sf26-tet-cd-num {
+  font-family: var(--sf26-heading-font, 'Playfair Display', serif);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: #fef08a;
+  text-shadow: 0 2px 6px rgba(69, 10, 10, 0.28);
+}
+
+.sf26-tet-cd-unit {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fffbeb;
+  opacity: 0.92;
+}
+
+/* Twin Frosted-Glass Cards inside Hero (Flanked by Delicate Mai & Đào Blossoms) */
+.sf26-tet-twin-cards {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 6px;
+  text-align: left;
+}
+
+.sf26-tet-mini-glass {
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: rgba(255, 251, 242, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(217, 119, 6, 0.22);
+  box-shadow: 0 10px 26px -12px rgba(120, 53, 15, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sf26-tet-mini-glass h4 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #78350f;
+}
+
+.sf26-tet-mini-glass p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #57534e;
+}
+
+/* Standard Non-Tết Split Hero (For Modern / Dark / Frost / Editorial Themes) */
+.sf26-hero-band {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: clamp(36px, 5vw, 64px) 0;
+}
+
+.sf26-hero-split {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(28px, 4vw, 52px);
+  align-items: center;
+  padding: clamp(24px, 3.5vw, 42px);
+  border-radius: 28px;
+  background: var(--sf26-glass-fill);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--sf26-glass-stroke);
+  box-shadow: var(--sf26-glass-shadow);
+}
+
+.sf26-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(127, 127, 127, 0.1);
+  color: var(--sf26-text);
+  margin-bottom: 14px;
+}
+
+.sf26-hero-headline {
+  margin: 0 0 14px;
+  font-family: var(--sf26-heading-font, 'Playfair Display', serif);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--sf26-text);
+  text-wrap: balance;
+}
+
+.sf26-hero-caption {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--sf26-text-muted);
+  max-width: 560px;
+}
+
+.sf26-hero-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.sf26-trust-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sf26-border);
+}
+
+.sf26-trust-metric span {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sf26-text-muted);
+  margin-bottom: 2px;
+}
+
+.sf26-trust-metric strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--sf26-text);
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sf26-hero-media-frame {
+  position: relative;
+  aspect-ratio: 4 / 3.3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--sf26-card);
+}
+
+.sf26-hero-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   3. FROSTED GLASS CONTENT PANELS (Single Clean Glass Layer — No Nested Borders!)
+   ========================================================================== */
+
+.sf26-stage-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 12px;
+}
+
+.sf26-glass-section {
+  padding: clamp(26px, 3.4vw, 40px);
+  border-radius: 28px;
+  background: var(--sf26-glass-fill);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1.5px solid var(--sf26-glass-stroke);
+  box-shadow: var(--sf26-glass-shadow);
+}
+
+.sf26-sec-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.sf26-sec-kicker {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--sf26-accent);
+  margin-bottom: 5px;
+}
+
+.sf26-sec-header h2,
+.sf26-sec-header h3 {
+  margin: 0;
+  font-family: var(--sf26-heading-font, 'Playfair Display', serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: var(--sf26-text);
+}
+
+.sf26-sec-header p {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: var(--sf26-text-muted);
+}
+
+/* ==========================================================================
+   4. CLEAN LÌ XÌ & VOUCHER TICKETS INSIDE GLASS PANEL
+   ========================================================================== */
+
+.sf26-voucher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 16px;
+}
+
+.sf26-voucher-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 22px -12px rgba(28, 25, 23, 0.1);
+  transition: transform 180ms var(--sf26-ease);
+}
+
+.sf26-root[data-color-mode='dark'] .sf26-voucher-ticket {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.sf26-voucher-ticket:hover {
+  transform: translateY(-2px);
+}
+
+.sf26-voucher-ticket.is-tet-lixi {
+  background: rgba(255, 252, 246, 0.92);
+  border: 1.5px solid rgba(200, 30, 43, 0.36);
+}
+
+.sf26-lixi-coin {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  border: 2px solid #fde68a;
+  color: #fef08a;
+  font-family: var(--sf26-heading-font, serif);
+  font-size: 12.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   5. BORDERLESS PRODUCT TILES INSIDE GLASS PANEL (Zero Box-in-Box!)
+   ========================================================================== */
+
+.sf26-prod-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 18px;
+}
+
+.sf26-prod-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.sf26-prod-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sf26-prod-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sf26-prod-media {
+  position: relative;
+  aspect-ratio: 3 / 3.55;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  display: block;
+}
+
+.sf26-prod-img-primary,
+.sf26-prod-img-secondary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 360ms var(--sf26-ease), transform 520ms var(--sf26-ease);
+}
+
+.sf26-prod-img-secondary {
+  opacity: 0;
+}
+
+.sf26-prod-card:hover .sf26-prod-img-secondary {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.sf26-prod-card:hover .sf26-prod-img-primary.is-single {
+  transform: scale(1.04);
+}
+
+.sf26-shield-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #065f46;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.sf26-shield-tag.is-warn {
+  color: #92400e;
+}
+
+.sf26-prod-hover-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(28, 25, 23, 0.84);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 200ms var(--sf26-ease);
+}
+
+.sf26-prod-card:hover .sf26-prod-hover-bar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sf26-prod-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sf26-prod-cat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sf26-text-muted);
+}
+
+.sf26-prod-title {
+  color: var(--sf26-text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sf26-prod-title:hover {
+  color: var(--sf26-accent);
+}
+
+.sf26-prod-price-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+.sf26-prod-price {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--sf26-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.sf26-root[data-color-mode='dark'] .sf26-prod-price {
+  color: #fafaf9;
+}
+
+/* ==========================================================================
+   6. SPOTLIGHT, LOOKBOOK, SHOP-THE-LOOK & STORY
+   ========================================================================== */
+
+.sf26-spotlight-runway {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 44px);
+  align-items: center;
+}
+
+.sf26-spotlight-frame {
+  aspect-ratio: 4 / 4;
+  max-height: 430px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.sf26-spotlight-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sf26-bento-lookbook {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  grid-auto-rows: 210px;
+  gap: 16px;
+}
+
+.sf26-bento-cell {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: #ffffff;
+  text-align: left;
+}
+
+.sf26-bento-cell:first-child {
+  grid-row: span 2;
+}
+
+.sf26-bento-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--sf26-ease);
+}
+
+.sf26-bento-cell:hover img {
+  transform: scale(1.04);
+}
+
+.sf26-bento-pill {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  color: #18181b;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.sf26-look-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.sf26-look-photo-wrap {
+  position: relative;
+  min-height: 400px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.sf26-look-photo-wrap.is-placing {
+  cursor: crosshair;
+}
+
+.sf26-look-photo-wrap > img {
+  width: 100%;
+  height: 100%;
+  max-height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.sf26-look-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  background: var(--sf26-accent);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 180ms var(--sf26-ease);
+  z-index: 4;
+}
+
+.sf26-look-dot.is-active,
+.sf26-look-dot:hover {
+  transform: translate(-50%, -50%) scale(1.16);
+}
+
+.sf26-look-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sf26-look-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 180ms var(--sf26-ease), border-color 180ms ease;
+}
+
+.sf26-root[data-color-mode='dark'] .sf26-look-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.sf26-look-card.is-active,
+.sf26-look-card:hover {
+  border-color: var(--sf26-accent);
+  transform: translateX(3px);
+}
+
+.sf26-look-card img {
+  width: 60px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sf26-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 34px;
+  align-items: center;
+}
+
+.sf26-story-media {
+  aspect-ratio: 16 / 11;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.sf26-story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sf26-story-checks {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.sf26-story-checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sf26-text);
+}
+
+.sf26-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--sf26-accent);
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.sf26-catalog-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--sf26-border);
+}
+
+.sf26-chip-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sf26-chip {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--sf26-border);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--sf26-text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.sf26-chip.is-active {
+  background: var(--sf26-accent);
+  border-color: var(--sf26-accent);
+  color: #ffffff;
+}
+
+.sf26-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 85;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #1c1917;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.28);
+}
+
+.sf26-root .ai-floating-fab {
+  background: var(--sf26-accent);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.28);
+}
+
+.sf26-root .ai-floating-fab strong,
+.sf26-root .ai-floating-fab small {
+  color: #ffffff;
+}
+
+@media (max-width: 1360px) {
+  .sf26-nav-subcat {
+    display: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .sf26-search-box {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .sf26-corner-botanical-left,
+  .sf26-corner-botanical-right {
+    display: none;
+  }
+  .sf26-header-inner {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .sf26-header-center {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    padding-top: 8px;
+    overflow-x: auto;
+  }
+  .sf26-hero-split,
+  .sf26-tet-twin-cards,
+  .sf26-spotlight-runway,
+  .sf26-look-stage,
+  .sf26-bento-lookbook,
+  .sf26-story-grid {
+    grid-template-columns: 1fr;
+  }
+  .sf26-prod-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================================================
+   DAC-46: 5-TIER FLAGSHIP SEASONAL CAMPAIGN STAGE (`3A + 5B`)
+   ========================================================================== */
+
+.sf26-nav-campaign {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 800 !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.sf26-nav-campaign-badge {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+/* Tier 1B: Top Announcement Ribbon */
+.sf26-campaign-ribbon {
+  width: 100%;
+  border: none;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: filter 160ms ease;
+}
+
+.sf26-campaign-ribbon:hover {
+  filter: brightness(0.96);
+}
+
+.sf26-campaign-ribbon-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
+  display: inline-block;
+  animation: sf26PulseDot 1.8s ease-in-out infinite;
+}
+
+.sf26-campaign-ribbon-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 900;
+}
+
+@keyframes sf26PulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.25); }
+}
+
+/* Main Stage Shell */
+.sf26-campaign-stage {
+  border-radius: 24px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 20px 50px -24px rgba(15, 23, 42, 0.22);
+}
+
+/* Tier 2: Full-Bleed Hero Banner */
+.sf26-sc-hero {
+  width: 100%;
+  background: #09090b;
+}
+
+.sf26-sc-hero-photo-wrap {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.sf26-sc-hero-photo {
+  width: 100%;
+  height: auto;
+  max-height: 460px;
+  object-fit: cover;
+  display: block;
+}
+
+.sf26-sc-hero-editorial {
+  position: relative;
+  padding: clamp(32px, 5vw, 56px) clamp(22px, 4.5vw, 52px);
+  background:
+    radial-gradient(ellipse 60% 70% at 85% 15%, var(--sc-accent) 0%, transparent 65%),
+    linear-gradient(125deg, var(--sc-bg-from) 0%, var(--sc-bg-to) 100%);
+  color: var(--sc-text-stage, #ffffff);
+  overflow: hidden;
+}
+
+.sf26-sc-hero-editorial::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 65%, rgba(0, 0, 0, 0.18) 100%);
+  pointer-events: none;
+}
+
+.sf26-sc-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sf26-sc-hero-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sf26-sc-date-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: var(--sc-accent);
+  color: var(--sc-on-accent);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sf26-sc-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sf26-sc-hero-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.8vw, 3.15rem);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.sf26-sc-hero-sub {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 560px;
+}
+
+.sf26-sc-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 6px;
+}
+
+.sf26-sc-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #09090b;
+  font-size: 12.5px;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.sf26-sc-btn-solid:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.sf26-sc-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.52);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.sf26-sc-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Tier 3 (3A): Half-Moon Notched Coupon Ticket Strip */
+.sf26-sc-coupon-band {
+  padding: 24px clamp(18px, 3vw, 34px);
+  background: #ffffff;
+  border-bottom: 1px solid #eceef2;
+}
+
+.sf26-sc-coupon-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sf26-sc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.sf26-sc-coupon-header h3 {
+  margin: 3px 0 0;
+  font-size: clamp(1.1rem, 1.8vw, 1.38rem);
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.015em;
+}
+
+.sf26-sc-save-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: none;
+  background: #111827;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.sf26-sc-save-all-btn.is-saved {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.sf26-sc-coupon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.sf26-sc-coupon-ticket {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border-radius: 14px;
+  background: var(--sc-surface-tint, #f8fafc);
+  border: 1.5px solid #e2e8f0;
+  overflow: hidden;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.sf26-sc-coupon-ticket:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 8px 20px -14px rgba(15, 23, 42, 0.25);
+}
+
+.sf26-sc-notch {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.sf26-sc-notch.is-left {
+  left: -8px;
+}
+
+.sf26-sc-notch.is-right {
+  right: -8px;
+}
+
+.sf26-sc-coupon-left {
+  min-width: 112px;
+  padding: 14px 16px;
+  background: var(--sc-accent);
+  color: var(--sc-on-accent);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 3px;
+}
+
+.sf26-sc-coupon-value {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.sf26-sc-coupon-cond {
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.88;
+}
+
+.sf26-sc-coupon-divider {
+  width: 1px;
+  border-left: 1.5px dashed rgba(15, 23, 42, 0.22);
+}
+
+.sf26-sc-coupon-right {
+  flex: 1;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sf26-sc-coupon-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sf26-sc-coupon-meta strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.sf26-sc-coupon-meta code {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.sf26-sc-coupon-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: none;
+  background: #111827;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.sf26-sc-coupon-btn.is-saved {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+/* Tier 4: Sleek Kinetic Marquee Ticker */
+.sf26-sc-marquee {
+  overflow: hidden;
+  background: #111315;
+  padding: 9px 0;
+  border-bottom: 1px solid #22262b;
+}
+
+.sf26-sc-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sf26ScMarquee 26s linear infinite;
+}
+
+.sf26-sc-marquee:hover .sf26-sc-marquee-track {
+  animation-play-state: paused;
+}
+
+.sf26-sc-marquee-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+}
+
+.sf26-sc-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--sc-accent);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@keyframes sf26ScMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Tier 5 (5B): Coolmate/Uniqlo Minimalist Deal Grid + Compact AOV Bundle Bar */
+.sf26-sc-deals-band {
+  padding: 26px clamp(18px, 3vw, 34px) 28px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.sf26-sc-deals-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.sf26-sc-deals-header h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.sf26-sc-deals-header p {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: #64748b;
+}
+
+.sf26-sc-filter-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sf26-sc-filter-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.sf26-sc-filter-pill.is-active {
+  background: #111827;
+  border-color: #111827;
+  color: #ffffff;
+}
+
+.sf26-sc-prod-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px 16px;
+}
+
+.sf26-sc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sf26-sc-card-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f4f5;
+}
+
+.sf26-sc-card-img-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.sf26-sc-img-primary,
+.sf26-sc-img-secondary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 320ms ease, transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sf26-sc-img-secondary {
+  opacity: 0;
+}
+
+.sf26-sc-card:hover .sf26-sc-img-secondary {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+.sf26-sc-card:hover .sf26-sc-img-primary.is-single {
+  transform: scale(1.04);
+}
+
+.sf26-sc-badge-tag {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 3;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--sc-accent);
+  color: var(--sc-on-accent);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.sf26-sc-quick-bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 4;
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.sf26-sc-card:hover .sf26-sc-quick-bar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sf26-sc-quick-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+  text-align: center;
+}
+
+.sf26-sc-quick-sizes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sf26-sc-size-btn {
+  min-width: 34px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.sf26-sc-size-btn:hover {
+  background: #111827;
+  border-color: #111827;
+  color: #ffffff;
+}
+
+.sf26-sc-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 2px;
+}
+
+.sf26-sc-card-toprow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.sf26-sc-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sf26-sc-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.2);
+}
+
+.sf26-sc-trust-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #059669;
+}
+
+.sf26-sc-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.sf26-sc-card-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  text-decoration: none;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sf26-sc-card-title:hover {
+  text-decoration: underline;
+}
+
+.sf26-sc-card-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sf26-sc-card-price-row strong {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.sf26-sc-price-old {
+  font-size: 12px;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.sf26-sc-price-hint {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #475569;
+}
+
+/* 5B Compact AOV Booster Pairing Strip */
+.sf26-sc-bundle-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--sc-surface-tint, #f8fafc);
+  border: 1.5px solid #e2e8f0;
+}
+
+.sf26-sc-bundle-items {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.sf26-sc-bundle-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 245px;
+}
+
+.sf26-sc-bundle-mini img {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.sf26-sc-bundle-mini > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.sf26-sc-bundle-role {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+.sf26-sc-bundle-mini strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sf26-sc-bundle-mini span:last-child {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.sf26-sc-bundle-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a;
+  flex-shrink: 0;
+}
+
+.sf26-sc-bundle-cta-box {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.sf26-sc-bundle-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 310px;
+}
+
+.sf26-sc-bundle-note {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.sf26-sc-bundle-totals {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sf26-sc-bundle-totals strong {
+  font-size: 17px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.sf26-sc-save-chip {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--sc-accent);
+  color: var(--sc-on-accent);
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.sf26-sc-bundle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #111827;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+.sf26-sc-bundle-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.sf26-sc-hero-editorial.has-bg-photo {
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  min-height: clamp(320px, 34vw, 430px);
+  display: flex;
+  align-items: center;
+}
+
+.sf26-sc-hero-editorial.has-bg-photo::before {
+  background: linear-gradient(
+    90deg,
+    rgba(42, 6, 8, 0.86) 0%,
+    rgba(42, 6, 8, 0.56) 46%,
+    rgba(42, 6, 8, 0.06) 76%,
+    transparent 100%
+  );
+}
+
+/* Tết Đinh Mùi 2027 Warm Lacquer & Champagne Gold Harmonization */
+.sf26-campaign-stage[data-season='TET'] {
+  background: #fffdf8;
+  border-color: rgba(217, 119, 6, 0.28);
+  box-shadow: 0 22px 52px -24px rgba(127, 29, 29, 0.24);
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-date-pill {
+  background: #fde047;
+  color: #450a0a;
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-hero-title {
+  font-family: var(--sf26-heading-font, 'Playfair Display', Georgia, serif);
+  color: #fffbeb;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-btn-solid {
+  background: #fde047;
+  color: #450a0a;
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-coupon-band,
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-deals-band {
+  background: #fffdf8;
+  border-color: rgba(217, 119, 6, 0.2);
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-eyebrow {
+  color: #b45309;
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-coupon-header h3,
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-deals-header h3 {
+  font-family: var(--sf26-heading-font, 'Playfair Display', Georgia, serif);
+  color: #450a0a;
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-coupon-ticket {
+  background: #fff9ee;
+  border-color: rgba(217, 119, 6, 0.32);
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-notch {
+  background: #fffdf8;
+  border-color: rgba(217, 119, 6, 0.32);
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-save-all-btn,
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-coupon-btn,
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-bundle-btn,
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-filter-pill.is-active {
+  background: #991b1b;
+  border-color: #991b1b;
+  color: #fef3c7;
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-coupon-btn.is-saved,
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-save-all-btn.is-saved {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-marquee {
+  background: #450a0a;
+  border-color: #7f1d1d;
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-marquee-item {
+  color: #fde047;
+}
+
+.sf26-campaign-stage[data-season='TET'] .sf26-sc-bundle-strip {
+  background: #fff9ee;
+  border-color: rgba(217, 119, 6, 0.32);
+}
+
+@media (max-width: 960px) {
+  .sf26-sc-prod-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .sf26-sc-prod-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sf26-sc-quick-bar {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   2026 PARISIAN MIDNIGHT NOEL & LIQUID GLASS THEME (`SNOW` + `NOEL`)
+   Midnight Navy + Champagne Gold + Velvet Cranberry + Warm Ivory Snow (Dior/Clarins 2026)
+   ========================================================================== */
+
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] {
+  --sf26-accent: #0077c8;
+  --sf26-noel-gold: #d4af68;
+  --sf26-noel-gold-soft: #f5d896;
+  --sf26-noel-cranberry: #9f1239;
+  --sf26-bg: #f8f6f1;
+  --sf26-surface: rgba(255, 253, 249, 0.82);
+  --sf26-card: rgba(255, 255, 255, 0.9);
+  --sf26-text: #071e3d;
+  --sf26-text-muted: #475569;
+  --sf26-border: rgba(180, 132, 54, 0.16);
+  --sf26-border-strong: rgba(180, 132, 54, 0.34);
+  --sf26-glass-fill: rgba(255, 254, 250, 0.78);
+  --sf26-glass-stroke: rgba(255, 255, 255, 0.96);
+  --sf26-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 22px 48px -20px rgba(7, 26, 51, 0.15);
+}
+
+.sf26-frost-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 56% 42% at 14% 6%, rgba(245, 216, 150, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 52% 40% at 86% 10%, rgba(186, 230, 253, 0.42) 0%, transparent 60%),
+    radial-gradient(ellipse 46% 38% at 50% 42%, rgba(254, 226, 226, 0.16) 0%, transparent 58%),
+    radial-gradient(ellipse 68% 48% at 50% 94%, rgba(224, 242, 254, 0.48) 0%, transparent 64%);
+}
+
+.sf26-snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sf26-snow-crystal {
+  position: absolute;
+  top: -20px;
+  filter: drop-shadow(0 0 6px rgba(125, 211, 252, 0.55));
+  animation: sf26SnowCrystalFall linear infinite;
+}
+
+.sf26-snow-dot {
+  position: absolute;
+  top: -12px;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.98) 0%, rgba(186, 230, 253, 0.68) 65%, transparent 100%);
+  box-shadow: 0 0 9px rgba(125, 211, 252, 0.7);
+  animation: sf26SnowFall linear infinite;
+}
+
+.sf26-snow-dot.is-gold {
+  background: radial-gradient(circle, rgba(255, 251, 235, 0.98) 0%, rgba(245, 216, 150, 0.72) 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(212, 175, 104, 0.72);
+}
+
+@keyframes sf26SnowFall {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+  50% {
+    transform: translate3d(20px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-14px, 106vh, 0);
+  }
+}
+
+@keyframes sf26SnowCrystalFall {
+  0% {
+    transform: translate3d(0, -24px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(24px, 50vh, 0) rotate(180deg);
+  }
+  100% {
+    transform: translate3d(-16px, 106vh, 0) rotate(360deg);
+  }
+}
+
+@keyframes sf26FairyTwinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.48;
+  }
+}
+
+.sf26-noel-fairy-bar {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: 30px;
+  margin-bottom: -16px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.sf26-noel-fairy-bar svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sf26-fairy-bulb {
+  animation: sf26FairyTwinkle 3.2s ease-in-out infinite;
+}
+
+.sf26-fairy-bulb.is-alt {
+  animation-delay: 1.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf26-snow-dot,
+  .sf26-snow-crystal,
+  .sf26-fairy-bulb {
+    animation: none;
+  }
+  .sf26-snow-dot,
+  .sf26-snow-crystal {
+    display: none;
+  }
+}
+
+/* Liquid Glass Warm Ivory-Frost Sticky Header in Noel Mode */
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-sticky-header {
+  background: linear-gradient(
+    90deg,
+    rgba(252, 249, 243, 0.94) 0%,
+    rgba(255, 255, 255, 0.94) 50%,
+    rgba(240, 247, 255, 0.94) 100%
+  );
+  border-bottom: 1px solid rgba(180, 132, 54, 0.24);
+  box-shadow: 0 8px 26px -14px rgba(7, 26, 51, 0.14);
+}
+
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-brand-name {
+  color: #071e3d;
+}
+
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-nav-link {
+  color: #1e3a5f;
+}
+
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-nav-link.is-active {
+  background: rgba(159, 18, 57, 0.08);
+  color: #9f1239;
+  box-shadow: inset 0 0 0 1px rgba(159, 18, 57, 0.24);
+}
+
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-nav-campaign-badge {
+  background: #9f1239 !important;
+  color: #fef3c7 !important;
+  box-shadow: 0 2px 8px rgba(159, 18, 57, 0.32);
+}
+
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-campaign-ribbon {
+  background: linear-gradient(90deg, #061428 0%, #0d325e 50%, #061428 100%) !important;
+  color: #fef3c7 !important;
+  border-bottom: 1px solid rgba(212, 175, 104, 0.34);
+}
+
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-campaign-ribbon-dot {
+  background: #f5d896;
+  box-shadow: 0 0 8px #f5d896;
+}
+
+/* 2026 Parisian Midnight Noel Editorial Hero Card + Pine & Bauble Side Branches */
+.sf26-noel-hero-band {
+  position: relative;
+  overflow: hidden;
+  padding-top: 26px;
+  padding-bottom: 14px;
+}
+
+.sf26-noel-corner-left,
+.sf26-noel-corner-right {
+  position: absolute;
+  top: 2px;
+  width: clamp(160px, 18vw, 255px);
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 20px rgba(7, 26, 51, 0.22));
+}
+
+.sf26-noel-corner-left {
+  left: -10px;
+}
+
+.sf26-noel-corner-right {
+  right: -10px;
+}
+
+@media (max-width: 1120px) {
+  .sf26-noel-corner-left,
+  .sf26-noel-corner-right {
+    width: 145px;
+    opacity: 0.78;
+  }
+}
+
+@media (max-width: 820px) {
+  .sf26-noel-corner-left,
+  .sf26-noel-corner-right {
+    display: none;
+  }
+}
+
+.sf26-noel-hero-card {
+  position: relative;
+  z-index: 2;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: #061428;
+  background-size: cover;
+  background-position: right center;
+  border: 1.5px solid rgba(212, 175, 104, 0.45);
+  box-shadow:
+    0 30px 68px -22px rgba(6, 20, 40, 0.46),
+    0 0 0 1px rgba(245, 216, 150, 0.16),
+    inset 0 1px 0 rgba(254, 243, 199, 0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 492px;
+}
+
+.sf26-noel-hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    96deg,
+    rgba(6, 20, 40, 0.9) 0%,
+    rgba(6, 20, 40, 0.72) 42%,
+    rgba(6, 20, 40, 0.16) 66%,
+    rgba(6, 20, 40, 0.02) 100%
+  );
+}
+
+.sf26-noel-hero-inner {
+  position: relative;
+  z-index: 2;
+  padding: clamp(34px, 4.4vw, 52px) clamp(26px, 4.5vw, 56px) 26px;
+}
+
+.sf26-noel-hero-copy {
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sf26-noel-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(159, 18, 57, 0.26);
+  border: 1px solid rgba(245, 216, 150, 0.44);
+  backdrop-filter: blur(12px);
+  color: #fef3c7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.sf26-noel-title {
+  margin: 0;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.9rem, 3.2vw, 2.82rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #fffdf8;
+  text-shadow: 0 6px 26px rgba(3, 12, 26, 0.55);
+}
+
+.sf26-noel-sub {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: rgba(241, 245, 249, 0.9);
+  max-width: 500px;
+}
+
+.sf26-noel-countdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.sf26-noel-cd-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #f5d896;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sf26-noel-cd-grid {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.sf26-noel-cd-box {
+  min-width: 64px;
+  padding: 9px 10px;
+  border-radius: 14px;
+  background: rgba(6, 20, 40, 0.52);
+  border: 1px solid rgba(245, 216, 150, 0.36);
+  backdrop-filter: blur(14px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: inset 0 1px 0 rgba(254, 243, 199, 0.2);
+}
+
+.sf26-noel-cd-box strong {
+  font-size: 20px;
+  font-weight: 900;
+  color: #fef3c7;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.sf26-noel-cd-box span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #d4af68;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.sf26-noel-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 4px;
+}
+
+.sf26-noel-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(254, 243, 199, 0.65);
+  background: linear-gradient(135deg, #f8e4b5 0%, #e1b869 100%);
+  color: #061428;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -10px rgba(212, 175, 104, 0.55);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.sf26-noel-btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.sf26-noel-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 216, 150, 0.46);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  color: #fffdf8;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.sf26-noel-btn-glass:hover {
+  background: rgba(245, 216, 150, 0.2);
+  transform: translateY(-1px);
+}
+
+.sf26-noel-slide-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(245, 216, 150, 0.3);
+  color: #fef3c7;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sf26-noel-slide-nav button {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Liquid Glass Footer Strip inside Noel Hero */
+.sf26-noel-glass-footer {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 15px clamp(20px, 4vw, 44px);
+  background: rgba(6, 20, 40, 0.66);
+  backdrop-filter: blur(20px) saturate(160%);
+  border-top: 1px solid rgba(212, 175, 104, 0.28);
+}
+
+.sf26-noel-perk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sf26-noel-perk strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fffdf8;
+}
+
+.sf26-noel-perk span {
+  display: block;
+  font-size: 11px;
+  color: rgba(245, 216, 150, 0.86);
+}
+
+/* Frosted Silver-Gold Voucher Ticket in Noel Mode */
+.sf26-voucher-ticket.is-noel-frost {
+  background: linear-gradient(135deg, rgba(255, 253, 249, 0.96) 0%, rgba(240, 247, 255, 0.94) 100%);
+  border: 1.5px solid rgba(180, 132, 54, 0.28);
+  box-shadow: 0 10px 26px -16px rgba(7, 26, 51, 0.24);
+}
+
+.sf26-noel-gift-coin {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #9f1239 0%, #be123c 100%);
+  color: #fef3c7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 16px -6px rgba(159, 18, 57, 0.45);
+}
+
+/* 5-Tier Campaign Stage (`data-season='NOEL'`) — Parisian Midnight Noel Boutique */
+.sf26-campaign-stage[data-season='NOEL'] {
+  background: rgba(255, 254, 250, 0.94);
+  backdrop-filter: blur(18px);
+  border-color: rgba(180, 132, 54, 0.28);
+  box-shadow: 0 24px 54px -24px rgba(7, 26, 51, 0.2);
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-hero-editorial.has-bg-photo {
+  min-height: clamp(275px, 27vw, 345px);
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-hero-copy {
+  max-width: 500px;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-hero-editorial.has-bg-photo::before {
+  background: linear-gradient(
+    94deg,
+    rgba(250, 247, 240, 0.98) 0%,
+    rgba(250, 247, 240, 0.9) 42%,
+    rgba(250, 247, 240, 0.14) 64%,
+    transparent 100%
+  );
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-date-pill {
+  background: #9f1239;
+  color: #fef3c7;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-brand-pill {
+  background: rgba(212, 175, 104, 0.16);
+  border-color: rgba(180, 132, 54, 0.36);
+  color: #071e3d;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-hero-title {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.75rem, 2.75vw, 2.55rem);
+  color: #071e3d;
+  text-shadow: none;
+  text-transform: none;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-hero-sub {
+  color: #334155;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-btn-solid {
+  background: #9f1239;
+  color: #fffdf8;
+  box-shadow: 0 10px 22px -10px rgba(159, 18, 57, 0.55);
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-btn-outline {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: #b48436;
+  color: #071e3d;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-coupon-band,
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-deals-band {
+  background: rgba(255, 254, 250, 0.96);
+  border-color: rgba(180, 132, 54, 0.18);
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-eyebrow {
+  color: #9f1239;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-coupon-header h3,
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-deals-header h3 {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  color: #071e3d;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-coupon-ticket {
+  background: linear-gradient(135deg, #fffdf9 0%, #f5f9ff 100%);
+  border-color: rgba(180, 132, 54, 0.34);
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-coupon-left {
+  background: linear-gradient(135deg, #061428 0%, #0d3666 100%);
+  color: #fef3c7;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-coupon-value {
+  color: #f5d896;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-coupon-cond {
+  color: #e0f2fe;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-coupon-divider {
+  border-color: rgba(180, 132, 54, 0.35);
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-notch {
+  background: #fffefa;
+  border-color: rgba(180, 132, 54, 0.34);
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-save-all-btn,
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-coupon-btn,
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-bundle-btn,
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-filter-pill.is-active {
+  background: #9f1239;
+  border-color: #9f1239;
+  color: #fffdf8;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-coupon-btn.is-saved,
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-save-all-btn.is-saved {
+  background: #fef3c7;
+  color: #78350f;
+  border: 1px solid #d4af68;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-marquee {
+  background: linear-gradient(90deg, #061428 0%, #0b2447 50%, #061428 100%);
+  border-color: rgba(212, 175, 104, 0.36);
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-marquee-item {
+  color: #f5d896;
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-badge-tag {
+  background: #9f1239;
+  color: #fef3c7;
+  box-shadow: 0 4px 12px rgba(159, 18, 57, 0.32);
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-bundle-strip {
+  background: linear-gradient(135deg, #fffdf9 0%, #f2f7fd 100%);
+  border-color: rgba(180, 132, 54, 0.34);
+}
+
+.sf26-campaign-stage[data-season='NOEL'] .sf26-sc-save-chip {
+  background: #fef3c7;
+  color: #9f1239;
+  border: 1px solid rgba(180, 132, 54, 0.42);
+}
+
+/* Cohesive Liquid Glass Polish for Lower Sections in Noel Mode */
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-glass-section,
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-spotlight-card,
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-story-card,
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-voucher-card {
+  background: rgba(255, 254, 250, 0.88);
+  backdrop-filter: blur(18px);
+  border-color: rgba(180, 132, 54, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 20px 44px -22px rgba(7, 26, 51, 0.15);
+}
+
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-prod-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(180, 132, 54, 0.18);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-prod-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(180, 132, 54, 0.48);
+  box-shadow: 0 20px 38px -18px rgba(7, 26, 51, 0.22);
+}
+
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-sec-kicker {
+  color: #9f1239;
+}
+
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-glass-section h3,
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-section-title,
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-spotlight-title,
+.sf26-root[data-atmosphere='SNOW'][data-color-mode='light'] .sf26-story-title {
+  color: #071e3d;
+}
+
+@media (max-width: 860px) {
+  .sf26-noel-glass-footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   2026 SUN-WASHED RIVIERA SUMMER THEME (`data-season-theme='SUMMER'`)
+   Inspired by Jacquemus Soleil × Kith Capri × Aesop × Rhode 2026
+   Soft Linen Sand (#F7F4EE) · Muted Saline Blue (#24506B) · Sun-Baked Terracotta (#C86442) · Rounded Pill Curves
+   ========================================================================== */
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] {
+  --sf26-accent: #c86442;
+  --sf26-summer-saline: #24506b;
+  --sf26-summer-mist: #eaf1f5;
+  --sf26-summer-dune: #efe8da;
+  --sf26-summer-ink: #1c252c;
+  --sf26-bg: #f7f4ee;
+  --sf26-surface: rgba(255, 255, 255, 0.88);
+  --sf26-card: #ffffff;
+  --sf26-text: #1c252c;
+  --sf26-text-muted: #5c6b77;
+  --sf26-border: rgba(36, 80, 107, 0.11);
+  --sf26-border-strong: rgba(36, 80, 107, 0.24);
+  --sf26-glass-fill: rgba(255, 255, 255, 0.86);
+  --sf26-glass-stroke: rgba(255, 255, 255, 0.96);
+  --sf26-glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 20px 46px -24px rgba(28, 37, 44, 0.12);
+}
+
+/* Soft Sunlit Frosted Sticky Header */
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-sticky-header {
+  background: rgba(247, 244, 238, 0.88);
+  backdrop-filter: blur(20px) saturate(145%);
+  border-bottom: 1px solid rgba(36, 80, 107, 0.1);
+  box-shadow: 0 6px 24px -16px rgba(28, 37, 44, 0.1);
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-brand-name {
+  color: #1c252c;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-nav-link {
+  color: #465766;
+  border-radius: 999px;
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-nav-link.is-active {
+  background: #efe8da;
+  color: #b85332;
+  box-shadow: inset 0 0 0 1px rgba(200, 100, 66, 0.22);
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-nav-campaign-badge {
+  background: #c86442 !important;
+  color: #fffdf9 !important;
+  border-radius: 999px;
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-campaign-ribbon {
+  background: linear-gradient(90deg, #1d3f55 0%, #2b5c7a 52%, #1d3f55 100%) !important;
+  color: #faf6ee !important;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-campaign-ribbon-dot {
+  background: #f3d19c;
+  box-shadow: 0 0 8px rgba(243, 209, 156, 0.8);
+}
+
+/* 2026 Soft Editorial Bento Hero (`62% 35mm Sunlit Photo + 38% Airy Bento Stack`) */
+.sf26-ss26-hero-band {
+  padding-top: 22px;
+  padding-bottom: 10px;
+}
+
+.sf26-ss26-bento-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+  background: #ffffff;
+  border: 1px solid rgba(36, 80, 107, 0.12);
+  border-radius: 26px 26px 0 0;
+  overflow: hidden;
+  min-height: 510px;
+  box-shadow: 0 24px 56px -28px rgba(28, 37, 44, 0.15);
+}
+
+.sf26-ss26-media-pane {
+  position: relative;
+  overflow: hidden;
+  background: #eae4d8;
+  min-height: 460px;
+}
+
+.sf26-ss26-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sf26-ss26-media-pane:hover .sf26-ss26-media-img {
+  transform: scale(1.03);
+}
+
+.sf26-ss26-media-top {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+}
+
+.sf26-ss26-coord-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  color: #24506b;
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px -8px rgba(28, 37, 44, 0.18);
+}
+
+.sf26-ss26-coord-tag svg {
+  color: #c86442;
+}
+
+.sf26-ss26-media-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 32px 20px 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(180deg, transparent 0%, rgba(28, 37, 44, 0.45) 100%);
+}
+
+.sf26-ss26-media-meta {
+  color: rgba(255, 253, 249, 0.94);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.sf26-ss26-slide-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(255, 253, 249, 0.22);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sf26-ss26-slide-ctrl button {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sf26-ss26-slide-ctrl button:hover {
+  background: rgba(255, 255, 255, 0.34);
+}
+
+/* Right Sun-Washed Airy Bento Column */
+.sf26-ss26-bento-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, #fffdf9 0%, #f8f5ef 100%);
+  border-left: 1px solid rgba(36, 80, 107, 0.08);
+}
+
+.sf26-ss26-manifesto-cell {
+  padding: 32px 30px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  justify-content: center;
+}
+
+.sf26-ss26-cell-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sf26-ss26-mono-index {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #24506b;
+}
+
+.sf26-ss26-clock-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #24506b;
+  padding: 4px 11px;
+  background: #f2ece1;
+  border-radius: 999px;
+}
+
+.sf26-ss26-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #b85332;
+}
+
+.sf26-ss26-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #c86442;
+  animation: sf26LivePulse 2s ease-in-out infinite;
+}
+
+@keyframes sf26LivePulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.82);
+  }
+}
+
+.sf26-ss26-clock-digits {
+  font-variant-numeric: tabular-nums;
+  color: #1c252c;
+}
+
+.sf26-ss26-title {
+  margin: 0;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.9rem, 2.75vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: #1c252c;
+}
+
+.sf26-ss26-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #5c6b77;
+}
+
+.sf26-ss26-cta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.sf26-ss26-btn-carbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #cf6c4a 0%, #b85332 100%);
+  color: #fffdf9;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 24px -10px rgba(184, 83, 50, 0.48);
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.sf26-ss26-btn-carbon:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.sf26-ss26-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(36, 80, 107, 0.24);
+  background: rgba(255, 255, 255, 0.85);
+  color: #24506b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.sf26-ss26-btn-outline:hover {
+  border-color: #24506b;
+  background: #eaf1f5;
+}
+
+/* Bottom Bento Cell: Soft Featured Piece Card */
+.sf26-ss26-featured-cell {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 26px;
+  border-top: 1px solid rgba(36, 80, 107, 0.09);
+  background: rgba(239, 232, 218, 0.44);
+  text-decoration: none;
+  color: inherit;
+  transition: background 180ms ease;
+}
+
+.sf26-ss26-featured-cell:hover {
+  background: rgba(239, 232, 218, 0.72);
+}
+
+.sf26-ss26-feat-thumb {
+  width: 72px;
+  height: 86px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid rgba(36, 80, 107, 0.1);
+  flex-shrink: 0;
+}
+
+.sf26-ss26-feat-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sf26-ss26-feat-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sf26-ss26-feat-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: #b85332;
+}
+
+.sf26-ss26-feat-info strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1c252c;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sf26-ss26-feat-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sf26-ss26-feat-price {
+  font-size: 14px;
+  font-weight: 800;
+  color: #24506b;
+}
+
+.sf26-ss26-feat-trust {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #5c6b77;
+}
+
+/* Bottom 4-Column Soft Spec Bar */
+.sf26-ss26-spec-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-left: 1px solid rgba(36, 80, 107, 0.12);
+  border-right: 1px solid rgba(36, 80, 107, 0.12);
+  border-bottom: 1px solid rgba(36, 80, 107, 0.12);
+  border-radius: 0 0 24px 24px;
+  overflow: hidden;
+  background: rgba(255, 253, 249, 0.92);
+  box-shadow: 0 18px 42px -28px rgba(28, 37, 44, 0.14);
+}
+
+.sf26-ss26-spec-item {
+  padding: 14px 20px;
+  border-right: 1px solid rgba(36, 80, 107, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  background: transparent;
+  border-top: none;
+  border-bottom: none;
+  border-left: none;
+}
+
+.sf26-ss26-spec-item:last-child {
+  border-right: none;
+}
+
+.sf26-ss26-spec-item.is-clickable {
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.sf26-ss26-spec-item.is-clickable:hover {
+  background: #f5efe4;
+}
+
+.sf26-ss26-spec-item span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7c8a;
+}
+
+.sf26-ss26-spec-item strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: #1c252c;
+}
+
+.sf26-ss26-spec-item.is-clickable strong {
+  color: #b85332;
+}
+
+/* 5-Tier Campaign Stage (`data-season='SUMMER'`) — Soft Sunlit Poolside Boutique */
+.sf26-campaign-stage[data-season='SUMMER'] {
+  background: rgba(255, 254, 251, 0.94);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(36, 80, 107, 0.12);
+  border-radius: 26px;
+  box-shadow: 0 22px 52px -26px rgba(28, 37, 44, 0.14);
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-hero-editorial.has-bg-photo {
+  min-height: clamp(270px, 27vw, 335px);
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-hero-copy {
+  max-width: 500px;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-hero-editorial.has-bg-photo::before {
+  background: linear-gradient(
+    94deg,
+    rgba(248, 244, 236, 0.97) 0%,
+    rgba(248, 244, 236, 0.9) 44%,
+    rgba(248, 244, 236, 0.18) 62%,
+    transparent 100%
+  );
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-date-pill {
+  background: #24506b;
+  color: #faf6ee;
+  border-radius: 999px;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-brand-pill {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(36, 80, 107, 0.18);
+  border-radius: 999px;
+  color: #24506b;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-hero-title {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.75rem, 2.65vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  text-wrap: balance;
+  color: #1c252c;
+  text-shadow: none;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-hero-sub {
+  color: #4f5f6d;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-btn-solid {
+  background: #c86442;
+  color: #fffdf9;
+  border-radius: 999px;
+  box-shadow: 0 10px 22px -10px rgba(184, 83, 50, 0.45);
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-hero-editorial.has-bg-photo .sf26-sc-btn-outline {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(36, 80, 107, 0.34);
+  border-radius: 999px;
+  color: #24506b;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-coupon-band,
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-deals-band {
+  background: #fffefb;
+  border-color: rgba(36, 80, 107, 0.09);
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-eyebrow {
+  color: #b85332;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-coupon-header h3,
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-deals-header h3 {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  text-transform: none;
+  color: #1c252c;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-coupon-ticket {
+  background: #faf7f1;
+  border-color: rgba(36, 80, 107, 0.16);
+  border-radius: 16px;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-coupon-left {
+  background: linear-gradient(135deg, #1d3f55 0%, #2d607e 100%);
+  color: #faf6ee;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-coupon-value {
+  color: #f6dfb8;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-coupon-cond {
+  color: #dbe8f0;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-coupon-divider {
+  border-color: rgba(36, 80, 107, 0.18);
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-notch {
+  background: #fffefb;
+  border-color: rgba(36, 80, 107, 0.16);
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-save-all-btn,
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-coupon-btn,
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-bundle-btn,
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-filter-pill.is-active {
+  background: #24506b;
+  border-color: #24506b;
+  border-radius: 999px;
+  color: #fffdf9;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-save-all-btn:hover,
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-coupon-btn:hover,
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-bundle-btn:hover {
+  background: #c86442;
+  border-color: #c86442;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-coupon-btn.is-saved,
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-save-all-btn.is-saved {
+  background: #efe8da;
+  color: #24506b;
+  border: 1px solid rgba(36, 80, 107, 0.24);
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-marquee {
+  background: #1d3f55;
+  border-color: #28526d;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-marquee-item {
+  color: #f6dfb8;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-card-media {
+  border-radius: 16px;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-filter-pill {
+  border-radius: 999px;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-badge-tag {
+  background: #c86442;
+  color: #fffdf9;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(184, 83, 50, 0.28);
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-bundle-strip {
+  background: #faf7f1;
+  border-color: rgba(36, 80, 107, 0.14);
+  border-radius: 18px;
+}
+
+.sf26-campaign-stage[data-season='SUMMER'] .sf26-sc-save-chip {
+  background: #efe8da;
+  color: #b85332;
+  border: 1px solid rgba(200, 100, 66, 0.28);
+  border-radius: 999px;
+}
+
+/* Soft Sunlit Gallery Polish for Shop The Look, Collection & Brand Story */
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-glass-section,
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-voucher-card {
+  background: rgba(255, 254, 251, 0.92);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(36, 80, 107, 0.11);
+  border-radius: 24px;
+  box-shadow: 0 20px 46px -26px rgba(28, 37, 44, 0.13);
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-look-photo-wrap,
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-story-media,
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-spotlight-frame {
+  border-radius: 18px;
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-look-dot {
+  background: #24506b;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 6px 16px rgba(28, 37, 44, 0.25);
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-look-dot.is-active,
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-look-dot:hover {
+  background: #c86442;
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-look-card {
+  background: #faf7f1;
+  border: 1px solid rgba(36, 80, 107, 0.12);
+  border-radius: 16px;
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-look-card.is-active,
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-look-card:hover {
+  border-color: #c86442;
+  background: #ffffff;
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-prod-card {
+  background: #ffffff;
+  border: 1px solid rgba(36, 80, 107, 0.1);
+  border-radius: 18px;
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-prod-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(36, 80, 107, 0.3);
+  box-shadow: 0 18px 36px -20px rgba(28, 37, 44, 0.18);
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-sec-kicker {
+  color: #b85332;
+}
+
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-glass-section h3,
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-section-title,
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-spotlight-title,
+.sf26-root[data-season-theme='SUMMER'][data-color-mode='light'] .sf26-story-title {
+  color: #1c252c;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 700;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf26-ss26-live-dot {
+    animation: none;
+  }
+  .sf26-ss26-media-pane:hover .sf26-ss26-media-img {
+    transform: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .sf26-ss26-bento-frame {
+    grid-template-columns: 1fr;
+  }
+  .sf26-ss26-bento-col {
+    border-left: none;
+    border-top: 1px solid rgba(36, 80, 107, 0.1);
+  }
+  .sf26-ss26-media-pane {
+    min-height: 360px;
+  }
+  .sf26-ss26-spec-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sf26-ss26-spec-item {
+    border-bottom: 1px solid rgba(36, 80, 107, 0.08);
+  }
+}

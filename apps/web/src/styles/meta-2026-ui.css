@@ -1,0 +1,437 @@
+/* ==========================================================================
+   MIXI — Meta 2026 Hybrid UI Design System
+   Buttons: Apple 2026 Tactile Liquid-Glass (specular top-rim, glass sheen, physics spring press)
+   Icons: 2026 Vibrant 3D Clay Super-App (Shopee / Tiki / Coolmate)
+   Seasonal Layer: Admin-controlled Christmas Noel 2026 (html[data-season="christmas"])
+   Scope: ALL Buyer-Facing Pages (Home, PDP, Compare, Cart, Checkout, Orders, Account, Campaigns, Shop, Auth, AI Drawer)
+   ========================================================================== */
+
+:root {
+  --m26-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --m26-blue-grad: linear-gradient(180deg, #125ee0 0%, #0a4fc4 56%, #083ea3 100%);
+  --m26-blue-grad-hover: linear-gradient(180deg, #1b69ec 0%, #0d57d4 56%, #0946b3 100%);
+  --m26-blue-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.38),
+    inset 0 -2px 0 rgba(0, 32, 108, 0.36),
+    0 8px 20px -8px rgba(10, 79, 196, 0.52);
+  --m26-blue-rim-hover:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.46),
+    inset 0 -2px 0 rgba(0, 32, 108, 0.4),
+    0 12px 26px -8px rgba(10, 79, 196, 0.62);
+
+  --m26-coral-grad: linear-gradient(180deg, #d91e36 0%, #be123c 56%, #9f1239 100%);
+  --m26-coral-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -2px 0 rgba(136, 19, 55, 0.38),
+    0 8px 20px -8px rgba(190, 18, 60, 0.48);
+
+  --m26-ai-dark-grad: linear-gradient(180deg, #2b3a52 0%, #131d31 58%, #0b1220 100%);
+  --m26-ai-dark-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 10px 22px -10px rgba(15, 23, 42, 0.58);
+
+  --m26-glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 247, 255, 0.88) 100%);
+  --m26-glass-rim:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(10, 104, 255, 0.1),
+    0 6px 16px -8px rgba(15, 23, 42, 0.14);
+}
+
+/* ---------- 1. Primary Liquid-Glass Cobalt CTAs (Global Buyer Scope) ---------- */
+.pdp-shopper .pdp-btn-buy,
+.home-camp-cta,
+.tiki-home .pv-ticket-btn:not(.is-claimed),
+.ai-exec-ask-btn,
+.compare-tryon-btn,
+.compare-dock-btn,
+.market-auth-pill--primary,
+.ai-drawer-send,
+.buyer-ai-overlay .ai-drawer-form button[type='submit'],
+.purchase-primary-btn,
+.btn-primary-accent,
+.btn-vnpay-ok,
+.account-btn-primary,
+.auth-submit-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px !important;
+  border: 1px solid rgba(10, 104, 255, 0.42) !important;
+  background: var(--m26-blue-grad) !important;
+  color: #ffffff !important;
+  box-shadow: var(--m26-blue-rim) !important;
+  transition:
+    transform 180ms var(--m26-spring),
+    box-shadow 180ms ease,
+    filter 180ms ease !important;
+}
+
+.pdp-shopper .pdp-btn-buy::before,
+.home-camp-cta::before,
+.tiki-home .pv-ticket-btn:not(.is-claimed)::before,
+.ai-exec-ask-btn::before,
+.compare-tryon-btn::before,
+.purchase-primary-btn::before,
+.account-btn-primary::before,
+.auth-submit-btn::before {
+  content: '';
+  position: absolute;
+  inset: 1px 10% auto 10%;
+  height: 44%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.pdp-shopper .pdp-btn-buy:hover:not(:disabled),
+.home-camp-cta:hover,
+.tiki-home .pv-ticket-btn:not(.is-claimed):hover:not([aria-disabled='true']),
+.ai-exec-ask-btn:hover,
+.compare-tryon-btn:hover,
+.compare-dock-btn:hover,
+.market-auth-pill--primary:hover,
+.purchase-primary-btn:hover:not(:disabled),
+.btn-primary-accent:hover:not(:disabled),
+.btn-vnpay-ok:hover:not(:disabled),
+.account-btn-primary:hover:not(:disabled),
+.auth-submit-btn:hover:not(:disabled) {
+  background: var(--m26-blue-grad-hover) !important;
+  box-shadow: var(--m26-blue-rim-hover) !important;
+  transform: translateY(-1.5px) !important;
+}
+
+.pdp-shopper .pdp-btn-buy:active:not(:disabled),
+.home-camp-cta:active,
+.tiki-home .pv-ticket-btn:not(.is-claimed):active:not([aria-disabled='true']),
+.ai-exec-ask-btn:active,
+.compare-tryon-btn:active,
+.purchase-primary-btn:active:not(:disabled),
+.account-btn-primary:active:not(:disabled),
+.auth-submit-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.982) !important;
+}
+
+/* ---------- 2. Secondary Frosted Liquid-Glass CTAs & Pills ---------- */
+.pdp-shopper .pdp-btn-cart,
+.pdp-header-cart,
+.pdp-quick-ask-chip,
+.mixi-ai-starter-chip,
+.ai-exec-radar-btn,
+.market-help,
+.buyer-orders-back,
+.pdp-shopper .pdp-back-btn,
+.compare-back-btn,
+.btn-outline,
+.account-btn-outline-sm,
+.account-btn-ghost,
+.auth-google-btn {
+  border-radius: 999px !important;
+  border: 1px solid rgba(10, 104, 255, 0.24) !important;
+  background: var(--m26-glass-bg) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #0046b8 !important;
+  box-shadow: var(--m26-glass-rim) !important;
+  transition:
+    transform 180ms var(--m26-spring),
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease !important;
+}
+
+.pdp-shopper .pdp-btn-cart:hover:not(:disabled),
+.pdp-header-cart:hover,
+.pdp-quick-ask-chip:hover,
+.mixi-ai-starter-chip:hover,
+.ai-exec-radar-btn:hover,
+.market-help:hover,
+.buyer-orders-back:hover,
+.pdp-shopper .pdp-back-btn:hover,
+.btn-outline:hover:not(:disabled),
+.account-btn-outline-sm:hover:not(:disabled),
+.account-btn-ghost:hover:not(:disabled),
+.auth-google-btn:hover:not(:disabled) {
+  border-color: rgba(10, 104, 255, 0.52) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e0efff 100%) !important;
+  color: #0a68ff !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 10px 22px -10px rgba(10, 104, 255, 0.34) !important;
+  transform: translateY(-1.5px) !important;
+}
+
+.pdp-shopper .pdp-btn-cart:active:not(:disabled),
+.pdp-quick-ask-chip:active,
+.mixi-ai-starter-chip:active,
+.ai-exec-radar-btn:active {
+  transform: translateY(1px) scale(0.98) !important;
+}
+
+/* ---------- 3. Signature Dark Liquid-Glass AI Feature Pills (TRY ON AI & AI Concierge) ---------- */
+.pdp-shopper .pdp-tryon-btn,
+.pdp-shopper .pdp-btn-ai,
+.market-tile-tryon-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px !important;
+  border: 1px solid rgba(148, 163, 184, 0.34) !important;
+  background: var(--m26-ai-dark-grad) !important;
+  color: #f8fafc !important;
+  box-shadow: var(--m26-ai-dark-rim) !important;
+  transition:
+    transform 180ms var(--m26-spring),
+    border-color 180ms ease,
+    box-shadow 180ms ease !important;
+}
+
+.pdp-shopper .pdp-tryon-btn svg,
+.pdp-shopper .pdp-btn-ai svg,
+.market-tile-tryon-btn svg {
+  color: #ffd43b !important;
+}
+
+.pdp-shopper .pdp-tryon-btn:hover,
+.pdp-shopper .pdp-btn-ai:hover,
+.market-tile-tryon-btn:hover {
+  border-color: rgba(255, 212, 59, 0.56) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.32),
+    0 12px 24px -10px rgba(10, 104, 255, 0.45),
+    0 0 0 2px rgba(255, 212, 59, 0.18) !important;
+  transform: translateY(-1.5px) !important;
+}
+
+.pdp-shopper .pdp-tryon-btn:active,
+.pdp-shopper .pdp-btn-ai:active,
+.market-tile-tryon-btn:active {
+  transform: translateY(1px) scale(0.975) !important;
+}
+
+/* ---------- 4. Promo / Deal / Flash Specular Coral Pills ---------- */
+.flash-deal-discount,
+.market-tile-deal-tag,
+.tiki-flash-cd b {
+  background: var(--m26-coral-grad) !important;
+  box-shadow: var(--m26-coral-rim) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- 5. Tactile Variant Toggles & Floating Bars (Coolmate + Liquid Glass 2026) ---------- */
+.pdp-shopper .pdp-variant-btn {
+  border-radius: 10px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 6px -3px rgba(15, 23, 42, 0.08);
+  transition: transform 150ms var(--m26-spring), border-color 150ms ease, box-shadow 150ms ease !important;
+}
+.pdp-shopper .pdp-variant-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(10, 104, 255, 0.45);
+}
+.pdp-shopper .pdp-variant-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.pdp-shopper .pdp-variant-btn.is-selected {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 2px rgba(10, 104, 255, 0.16),
+    0 6px 14px -8px rgba(10, 104, 255, 0.4) !important;
+}
+
+/* Vibrant 3D Clay Icon Presentation (Meta 2026 Year-Round Pack) */
+.tiki-shortcut-frame.is-clay-art {
+  width: 54px;
+  height: 54px;
+  padding: 5px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f6ff 100%);
+  border: 1px solid rgba(10, 104, 255, 0.14);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 8px 18px -10px rgba(15, 23, 42, 0.22);
+}
+.tiki-shortcut-frame.is-clay-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.14));
+}
+
+/* AI Studio & Drawer 3D Clay Icon Slots */
+.mixi-ai-card-icon.is-clay-slot {
+  width: 2.8rem !important;
+  height: 2.8rem !important;
+  padding: 4px;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%) !important;
+  border: 1px solid rgba(10, 104, 255, 0.14);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 6px 14px -8px rgba(15, 23, 42, 0.24);
+}
+.mixi-ai-card-icon.is-clay-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ai-drawer-icon.is-mascot-mark,
+.ai-fab-mark.is-mascot-mark {
+  background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%) !important;
+  border: 1px solid rgba(10, 104, 255, 0.22);
+  padding: 2px;
+  overflow: hidden;
+}
+.ai-drawer-icon.is-mascot-mark img,
+.ai-fab-mark.is-mascot-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Sidebar 3D Clay Thumbnails */
+.tiki-side-icon {
+  object-fit: contain !important;
+  padding: 2px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%) !important;
+  border: 1px solid rgba(10, 104, 255, 0.1);
+  box-shadow: 0 3px 8px -5px rgba(15, 23, 42, 0.22);
+}
+
+/* ---------- 6. Dark Mode Liquid-Glass Harmony ---------- */
+html[data-theme='dark'] .pdp-shopper .pdp-btn-cart,
+html[data-theme='dark'] .pdp-header-cart,
+html[data-theme='dark'] .pdp-quick-ask-chip,
+html[data-theme='dark'] .mixi-ai-starter-chip,
+html[data-theme='dark'] .ai-exec-radar-btn,
+html[data-theme='dark'] .market-help,
+html[data-theme='dark'] .buyer-orders-back,
+html[data-theme='dark'] .btn-outline,
+html[data-theme='dark'] .account-btn-outline-sm,
+html[data-theme='dark'] .account-btn-ghost,
+html[data-theme='dark'] .auth-google-btn {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.86) 100%) !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  color: #dbeafe !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 18px -10px rgba(0, 0, 0, 0.6) !important;
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-btn-cart:hover:not(:disabled),
+html[data-theme='dark'] .pdp-header-cart:hover,
+html[data-theme='dark'] .pdp-quick-ask-chip:hover,
+html[data-theme='dark'] .mixi-ai-starter-chip:hover,
+html[data-theme='dark'] .ai-exec-radar-btn:hover,
+html[data-theme='dark'] .market-help:hover {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.32) 0%, rgba(30, 58, 138, 0.42) 100%) !important;
+  border-color: rgba(147, 197, 253, 0.62) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .tiki-shortcut-frame.is-clay-art {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.94) 100%);
+  border-color: rgba(96, 165, 250, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 10px 20px -10px rgba(0, 0, 0, 0.68);
+}
+
+html[data-theme='dark'] .mixi-ai-card-icon.is-clay-slot {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.94) 0%, rgba(15, 23, 42, 0.96) 100%) !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 18px -10px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme='dark'] .tiki-side-icon {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.94) 100%) !important;
+  border-color: rgba(96, 165, 250, 0.22);
+}
+
+/* ---------- 7. Christmas Noel 2026 Seasonal Layer (Admin Controlled) ---------- */
+html[data-season='christmas'] .tiki-side-promo {
+  border-color: rgba(220, 38, 38, 0.26);
+  background:
+    radial-gradient(ellipse 65% 85% at 100% 0%, rgba(251, 191, 36, 0.14), transparent 60%),
+    linear-gradient(180deg, #fffafa 0%, #ffffff 100%);
+}
+html[data-season='christmas'] .tiki-side-promo-copy strong {
+  color: #b91c1c;
+}
+html[data-season='christmas'] .tiki-side-promo-pill {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+html[data-season='christmas'] .tiki-dock-blue {
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 52%, #0a68ff 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.36),
+    0 12px 28px -8px rgba(185, 28, 28, 0.45);
+}
+
+html[data-season='christmas'] .tiki-shortcut-card {
+  border-color: rgba(220, 38, 38, 0.16);
+  background:
+    radial-gradient(ellipse 40% 90% at 0% 0%, rgba(220, 38, 38, 0.045), transparent 65%),
+    radial-gradient(ellipse 40% 90% at 100% 0%, rgba(251, 191, 36, 0.065), transparent 65%),
+    var(--tiki-surface, #ffffff);
+}
+
+html[data-theme='dark'][data-season='christmas'] .tiki-side-promo {
+  border-color: rgba(248, 113, 113, 0.34) !important;
+  background:
+    radial-gradient(ellipse 65% 85% at 100% 0%, rgba(251, 191, 36, 0.14), transparent 60%),
+    linear-gradient(180deg, rgba(69, 10, 10, 0.55) 0%, rgba(17, 24, 39, 0.96) 100%) !important;
+}
+html[data-theme='dark'][data-season='christmas'] .tiki-side-promo-copy strong {
+  color: #fca5a5 !important;
+}
+
+/* 60fps Lightweight Non-Intrusive Snowfall Overlay */
+.mixi-snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mixi-snowflake {
+  position: absolute;
+  top: -14px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, rgba(186, 230, 253, 0.85) 70%, rgba(186, 230, 253, 0) 100%);
+  box-shadow: 0 0 6px rgba(147, 197, 253, 0.55);
+  animation-name: mixiSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes mixiSnowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(18px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-12px, 104vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mixi-snow-layer {
+    display: none !important;
+  }
+  .pdp-shopper .pdp-btn-buy,
+  .pdp-shopper .pdp-btn-cart,
+  .pdp-shopper .pdp-tryon-btn,
+  .pdp-shopper .pdp-btn-ai,
+  .market-tile-tryon-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}

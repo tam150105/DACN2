@@ -1,0 +1,1133 @@
+/* ============================================================================
+ * MIXI Seller Center — Operational Inventory & BamiBERT Procurement Center
+ * Unified with MIXI Royal Blue Buyer & Campaign Wizard Design System
+ * - Impeccable + Unslop + UI UX Pro Max craft floor
+ * - >= 11.5px font floor, >= 4.5:1 WCAG AA contrast, tabular-nums
+ * - Flat surface hierarchy, explicit transitions, Light + Dark parity
+ * ========================================================================== */
+
+.sic-root {
+  gap: 16px;
+}
+
+.sic-text-safe {
+  color: var(--sai-safe);
+}
+
+.sic-text-danger {
+  color: var(--sai-danger);
+}
+
+/* ============================================================================
+ * TAB 1: GROUPED PRODUCT -> COLOR x SIZE INVENTORY TABLE
+ * ========================================================================== */
+
+.sic-expand-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sic-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.sic-search-grow {
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+
+.sic-sentiment-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sic-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sic-po-minibar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--sai-surface-tint);
+  color: var(--sai-ink);
+}
+
+.sic-po-minibar-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-po-minibar-copy svg {
+  color: var(--sai-blue-text);
+  flex: none;
+}
+
+.sic-product-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sic-group-block {
+  border-radius: 14px;
+  background: var(--sai-surface-soft);
+  overflow: hidden;
+}
+
+.sic-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  flex-wrap: wrap;
+}
+
+.sic-group-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1 1 320px;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--sai-ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sic-caret {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--sai-surface);
+  color: var(--sai-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.sic-group-title-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sic-group-title-col strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sai-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sic-group-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-group-meta-row b {
+  color: var(--sai-ink);
+}
+
+.sic-group-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sic-group-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sic-variant-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--sai-surface);
+  border-top: 1px solid var(--sai-line);
+}
+
+.sic-variant-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sic-variant-table th {
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--sai-line);
+  background: var(--sai-surface-soft);
+  color: var(--sai-muted);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sic-variant-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--sai-line);
+  vertical-align: middle;
+}
+
+.sic-variant-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.sic-variant-table .is-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-sku-attr {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sai-ink);
+}
+
+.sic-sku-sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--sai-muted);
+}
+
+.sic-expiry-tag {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--sai-warn-soft);
+  color: var(--sai-warn);
+  font-weight: 700;
+}
+
+.sic-sent-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.sic-sent-cell small {
+  font-size: 11.5px;
+  color: var(--sai-muted);
+  line-height: 1.35;
+}
+
+.sic-muted-dash {
+  font-size: 12px;
+  color: var(--sai-muted);
+}
+
+.sic-stock-cell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sic-stock-cell strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--sai-ink);
+}
+
+.sic-stock-cell strong.sic-zero-stock {
+  color: var(--sai-danger);
+}
+
+.sic-edit-stock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--sai-line);
+  background: var(--sai-surface-soft);
+  color: var(--sai-muted);
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.sic-edit-stock-btn:hover {
+  border-color: var(--sai-blue);
+  color: var(--sai-blue-text);
+}
+
+.sic-inline-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sic-mini-input {
+  width: 68px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  border: 1.5px solid var(--sai-blue);
+  background: var(--sai-surface);
+  color: var(--sai-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-mini-save,
+.sic-mini-cancel {
+  padding: 4px 8px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sic-mini-save {
+  border: 0;
+  background: var(--sai-blue);
+  color: #ffffff;
+}
+
+.sic-mini-cancel {
+  border: 1px solid var(--sai-line);
+  background: var(--sai-surface-soft);
+  color: var(--sai-muted);
+}
+
+.sic-vel-cell,
+.sic-cost-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.sic-vel-cell strong,
+.sic-cost-cell strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sai-ink);
+}
+
+.sic-vel-cell span,
+.sic-cost-cell span {
+  font-size: 11.5px;
+  color: var(--sai-muted);
+}
+
+.sic-cover-text {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-cover-text.is-danger {
+  color: var(--sai-danger);
+}
+
+.sic-cover-text.is-warn {
+  color: var(--sai-warn);
+}
+
+.sic-cover-text.is-safe {
+  color: var(--sai-safe);
+}
+
+.sic-cover-text.is-neutral {
+  color: var(--sai-muted);
+  font-weight: 500;
+}
+
+.sic-order-by {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-po-add-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--sai-line);
+  background: var(--sai-surface-soft);
+  color: var(--sai-blue-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.sic-po-add-btn:hover {
+  border-color: var(--sai-blue);
+  background: var(--sai-surface-tint);
+}
+
+.sic-po-add-btn.is-added {
+  border-color: var(--sai-safe);
+  background: var(--sai-safe-soft);
+  color: var(--sai-safe);
+}
+
+/* ============================================================================
+ * TAB 2: AI BAMIBERT PRAISE/CRITICISM BOARD + SIZE CURVE + STICKY PO CART
+ * ========================================================================== */
+
+.sic-procurement-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sic-sentiment-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.sic-sentiment-col {
+  padding: 16px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sic-sentiment-col.is-praised {
+  background: var(--sai-safe-soft);
+}
+
+.sic-sentiment-col.is-criticized {
+  background: var(--sai-danger-soft);
+}
+
+.sic-sentiment-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sic-sentiment-col-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--sai-ink);
+}
+
+.sic-sentiment-col.is-praised .sic-sentiment-col-title svg {
+  color: var(--sai-safe);
+}
+
+.sic-sentiment-col.is-criticized .sic-sentiment-col-title svg {
+  color: var(--sai-danger);
+}
+
+.sic-insight-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.sic-insight-card {
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: var(--sai-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sic-insight-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sic-insight-title-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sic-insight-title-col strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sai-ink);
+  line-height: 1.35;
+}
+
+.sic-insight-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.sic-style-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--sai-surface-soft);
+  color: var(--sai-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sic-aspect-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--sai-muted);
+}
+
+.sic-aspect-chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sic-aspect-chip.is-pos {
+  background: var(--sai-safe-soft);
+  color: var(--sai-safe);
+}
+
+.sic-aspect-chip.is-neg {
+  background: var(--sai-danger-soft);
+  color: var(--sai-danger);
+}
+
+.sic-insight-quote {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--sai-surface-soft);
+  color: var(--sai-muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.sic-insight-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+  border-top: 1px solid var(--sai-line);
+}
+
+.sic-insight-note {
+  font-size: 12px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-insight-note b {
+  color: var(--sai-ink);
+}
+
+/* Procurement 2-Column Workspace */
+.sic-procurement-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(330px, 0.9fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.sic-curve-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sic-curve-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sic-curve-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sic-curve-head strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sai-ink);
+}
+
+.sic-curve-head p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--sai-muted);
+}
+
+.sic-curve-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sic-curve-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sic-curve-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-curve-row-top strong {
+  color: var(--sai-ink);
+}
+
+.sic-curve-nums b {
+  color: var(--sai-blue-text);
+}
+
+.sic-curve-note {
+  font-size: 11.5px;
+  color: var(--sai-warn);
+  font-weight: 600;
+}
+
+/* Sticky Purchase Order Draft Cart */
+.sic-po-sticky {
+  position: sticky;
+  top: 76px;
+}
+
+.sic-po-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sic-po-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.sic-po-item {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sic-po-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sic-po-item-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sic-po-item-copy strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sai-ink);
+  line-height: 1.35;
+}
+
+.sic-po-item-copy span {
+  font-size: 12px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-po-remove {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--sai-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sic-po-remove:hover {
+  background: var(--sai-danger-soft);
+  color: var(--sai-danger);
+}
+
+.sic-po-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--sai-danger-soft);
+  color: var(--sai-danger);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sic-po-warn svg {
+  margin-top: 1px;
+  flex: none;
+}
+
+.sic-po-item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sic-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9px;
+  border: 1px solid var(--sai-line);
+  background: var(--sai-surface);
+  overflow: hidden;
+}
+
+.sic-qty-stepper button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: var(--sai-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sic-qty-stepper button:hover {
+  background: var(--sai-surface-soft);
+}
+
+.sic-qty-stepper input {
+  width: 52px;
+  height: 30px;
+  border: 0;
+  border-left: 1px solid var(--sai-line);
+  border-right: 1px solid var(--sai-line);
+  background: transparent;
+  color: var(--sai-ink);
+  text-align: center;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-po-line-cost {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--sai-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-po-totals {
+  padding-top: 10px;
+  border-top: 1px solid var(--sai-line);
+}
+
+.sic-budget-fit {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-budget-fit.is-ok {
+  background: var(--sai-safe-soft);
+  color: var(--sai-safe);
+}
+
+.sic-budget-fit.is-over {
+  background: var(--sai-warn-soft);
+  color: var(--sai-warn);
+}
+
+.sic-po-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sic-po-export-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sic-po-empty {
+  padding: 24px 16px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  color: var(--sai-muted);
+}
+
+.sic-po-empty svg {
+  color: var(--sai-blue-text);
+}
+
+.sic-po-empty strong {
+  font-size: 14px;
+  color: var(--sai-ink);
+}
+
+.sic-po-empty p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* ============================================================================
+ * TAB 3: DEAD-STOCK CAPITAL RADAR, CLEARANCE PRICING & REAL-PHOTO SMART COMBOS
+ * ========================================================================== */
+
+.sic-sim-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sic-sim-metric-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sic-sim-metric-box span {
+  font-size: 12px;
+  color: var(--sai-muted);
+}
+
+.sic-sim-metric-box strong {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--sai-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-deadstock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sic-deadstock-row {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sic-deadstock-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.sic-deadstock-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sic-deadstock-copy strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sai-ink);
+  line-height: 1.35;
+}
+
+.sic-deadstock-copy span {
+  font-size: 12px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-deadstock-copy b {
+  color: var(--sai-ink);
+}
+
+.sic-deadstock-capital {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-deadstock-capital span {
+  font-size: 11.5px;
+  color: var(--sai-muted);
+}
+
+.sic-deadstock-capital strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--sai-danger);
+}
+
+.sic-capital-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-capital-bar-row .sai-bar-track {
+  flex: 1;
+}
+
+.sai-bar-fill.is-warn {
+  background: var(--sai-warn);
+}
+
+.sic-clearance-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sic-clearance-price-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-clearance-price-line svg {
+  color: var(--sai-blue-text);
+  flex: none;
+}
+
+.sic-clearance-price-line b {
+  color: var(--sai-ink);
+}
+
+.sic-deadstock-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--sai-line);
+}
+
+.sic-price-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sai-surface);
+  border: 1px solid var(--sai-line);
+}
+
+.sic-price-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sic-price-edit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sic-price-input {
+  flex: 1 1 140px;
+  min-width: 130px;
+}
+
+.sic-margin-hint {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sic-margin-hint.is-safe {
+  color: var(--sai-safe);
+}
+
+.sic-margin-hint.is-loss {
+  color: var(--sai-danger);
+}
+
+.sic-combo-visual {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sic-combo-thumb-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+.sic-combo-plus {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--sai-surface);
+  color: var(--sai-blue-text);
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sic-combo-names {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sic-combo-trust {
+  font-size: 12px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .sic-sentiment-board,
+  .sic-procurement-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sic-po-sticky {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .sic-sim-metrics,
+  .sic-po-export-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sic-combo-visual {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

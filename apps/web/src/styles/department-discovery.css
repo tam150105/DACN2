@@ -1,0 +1,638 @@
+/* ==========================================================================
+   MIXI (Muala.me) — Coolmate-Style Department Discovery, Smart Shop Wall & Left Filter Sidebar
+   Full Light Mode + 2026 Midnight Slate Dark Mode Support
+   ========================================================================== */
+
+.dept-discovery-top {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.dept-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.dept-section-head h2 {
+  margin: 0;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--market-ink, #0f172a);
+}
+
+.dept-section-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dept-section-sub {
+  font-size: 0.82rem;
+  color: var(--market-muted, #64748b);
+}
+
+.dept-clear-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--market-plum, #2563eb);
+  background: var(--market-rose, #eff6ff);
+  color: var(--market-ink-plum, #1e3a8a);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- 1. Coolmate-style Visual Subcategory Cards ---------- */
+.dept-cat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
+  gap: 12px;
+}
+
+.dept-cat-card {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 220ms ease;
+}
+
+.dept-cat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.22);
+}
+
+.dept-cat-card.is-active {
+  border-color: var(--market-plum, #2563eb);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+}
+
+.dept-cat-card-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--market-lilac, #eaf2ff);
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.dept-cat-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dept-cat-card:hover .dept-cat-card-media img {
+  transform: scale(1.06);
+}
+
+.dept-cat-card-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--market-muted, #64748b);
+}
+
+.dept-cat-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0) 42%, rgba(11, 17, 32, 0.84) 100%);
+  pointer-events: none;
+}
+
+.dept-cat-card-count {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(11, 17, 32, 0.62);
+  backdrop-filter: blur(6px);
+  color: #f8fafc;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.dept-cat-card-label {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  color: #ffffff;
+  font-family: var(--font-display, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- 2. Smart Gender-Aware Brand / Shop Logo Wall (2 Rows) ---------- */
+.dept-brand-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dept-scroll-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--market-line, #dce7f5);
+  background: var(--market-paper, #ffffff);
+  color: var(--market-ink, #0f172a);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.dept-scroll-btn:hover {
+  border-color: var(--market-plum, #2563eb);
+  color: var(--market-plum, #2563eb);
+}
+
+.dept-brand-grid-wrap {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 6px;
+}
+
+.dept-brand-grid {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(76px, auto));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(158px, 178px);
+  gap: 10px;
+}
+
+.dept-brand-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--market-line, #dce7f5);
+  background: var(--market-paper, #ffffff);
+  color: var(--market-ink, #0f172a);
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.dept-brand-tile:hover {
+  border-color: var(--market-plum, #2563eb);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.25);
+}
+
+.dept-brand-tile.is-active {
+  border-color: var(--market-plum, #2563eb);
+  background: var(--market-rose, #eff6ff);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+.dept-brand-logo {
+  height: 36px;
+  max-width: 118px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.dept-brand-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.dept-brand-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.dept-brand-name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--market-ink, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dept-brand-count {
+  flex: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--market-muted, #64748b);
+}
+
+/* ---------- 3. Coolmate-style 2-Column Layout (Left Filter Sidebar + Grid) ---------- */
+.dept-catalog-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.dept-catalog-main {
+  min-width: 0;
+}
+
+.dept-results-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--market-line, #dce7f5);
+}
+
+.dept-results-title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.dept-results-title h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--market-ink, #0f172a);
+}
+
+.dept-results-count {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--market-muted, #64748b);
+}
+
+.dept-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--market-muted, #475569);
+}
+
+.dept-sort-wrap select {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--market-line, #dce7f5);
+  background: var(--market-paper, #ffffff);
+  color: var(--market-ink, #0f172a);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* Sidebar */
+.dept-sidebar {
+  position: sticky;
+  top: 96px;
+  background: var(--market-paper, #ffffff);
+  border: 1px solid var(--market-line, #dce7f5);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.dept-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--market-line, #dce7f5);
+  margin-bottom: 6px;
+}
+
+.dept-sidebar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--market-ink, #0f172a);
+}
+
+.dept-sidebar-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dept-sidebar-reset {
+  border: 0;
+  background: transparent;
+  color: var(--market-plum, #2563eb);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dept-mobile-toggle {
+  display: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--market-line, #dce7f5);
+  background: var(--market-canvas, #f5f9ff);
+  color: var(--market-ink, #0f172a);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dept-filter-group {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--market-line, #dce7f5);
+}
+
+.dept-filter-group:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+.dept-filter-group-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0;
+  margin-bottom: 10px;
+  border: 0;
+  background: transparent;
+  color: var(--market-ink, #0f172a);
+  font-size: 0.84rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.dept-filter-group-head svg {
+  transition: transform 180ms ease;
+  color: var(--market-muted, #64748b);
+}
+
+.dept-filter-group-head svg.is-open {
+  transform: rotate(180deg);
+}
+
+/* Radio & Checkbox Lists */
+.dept-radio-list,
+.dept-check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dept-radio-list.is-scrollable {
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.dept-radio-item,
+.dept-check-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--market-muted, #475569);
+  font-size: 0.82rem;
+  text-align: left;
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.dept-radio-item:hover,
+.dept-check-item:hover {
+  color: var(--market-ink, #0f172a);
+}
+
+.dept-radio-item.is-active,
+.dept-check-item.is-active {
+  color: var(--market-plum, #2563eb);
+  font-weight: 700;
+}
+
+.dept-radio-dot {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid var(--market-muted, #94a3b8);
+  position: relative;
+}
+
+.dept-radio-item.is-active .dept-radio-dot {
+  border-color: var(--market-plum, #2563eb);
+  box-shadow: inset 0 0 0 3.5px var(--market-paper, #ffffff);
+  background: var(--market-plum, #2563eb);
+}
+
+.dept-radio-label {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dept-radio-count {
+  font-size: 0.72rem;
+  color: var(--market-muted, #94a3b8);
+}
+
+.dept-checkbox-box {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1.5px solid var(--market-muted, #94a3b8);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+}
+
+.dept-check-item.is-active .dept-checkbox-box {
+  border-color: var(--market-plum, #2563eb);
+  background: var(--market-plum, #2563eb);
+}
+
+/* Size Grid */
+.dept-size-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dept-size-pill {
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--market-line, #dce7f5);
+  background: var(--market-paper, #ffffff);
+  color: var(--market-ink, #0f172a);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.dept-size-pill:hover {
+  border-color: var(--market-plum, #2563eb);
+}
+
+.dept-size-pill.is-active {
+  border-color: var(--market-plum, #2563eb);
+  background: var(--market-plum, #2563eb);
+  color: #ffffff;
+}
+
+/* Color Swatch Grid */
+.dept-color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 6px;
+}
+
+.dept-color-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dept-color-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+  display: grid;
+  place-items: center;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.dept-color-item:hover .dept-color-circle {
+  transform: scale(1.1);
+}
+
+.dept-color-item.is-active .dept-color-circle {
+  box-shadow: 0 0 0 2px var(--market-paper, #ffffff), 0 0 0 4px var(--market-plum, #2563eb);
+}
+
+.dept-color-name {
+  font-size: 0.68rem;
+  color: var(--market-muted, #64748b);
+  text-align: center;
+  line-height: 1.15;
+}
+
+.dept-color-item.is-active .dept-color-name {
+  color: var(--market-plum, #2563eb);
+  font-weight: 700;
+}
+
+.dept-visit-shop-link {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--market-plum, #2563eb);
+  text-decoration: none;
+}
+
+.dept-visit-shop-link:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 4. 2026 Dark Mode Alignment ---------- */
+html[data-theme='dark'] .dept-brand-tile {
+  background: linear-gradient(180deg, rgba(22, 32, 51, 0.9) 0%, rgba(15, 23, 42, 0.96) 100%);
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+html[data-theme='dark'] .dept-brand-logo {
+  background: #ffffff;
+  padding: 4px 8px;
+}
+
+html[data-theme='dark'] .dept-sidebar {
+  background: linear-gradient(180deg, rgba(22, 32, 51, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+html[data-theme='dark'] .dept-size-pill {
+  background: #162033;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] .dept-size-pill.is-active {
+  background: #3b82f6;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+/* ---------- 5. Responsive Mobile ---------- */
+@media (max-width: 920px) {
+  .dept-catalog-layout {
+    grid-template-columns: 1fr;
+  }
+  .dept-sidebar {
+    position: static;
+  }
+  .dept-mobile-toggle {
+    display: inline-flex;
+  }
+  .dept-sidebar-body {
+    display: none;
+  }
+  .dept-sidebar-body.is-open {
+    display: block;
+  }
+  .dept-cat-cards {
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  }
+}

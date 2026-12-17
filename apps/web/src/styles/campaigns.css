@@ -1,0 +1,2974 @@
+/* ============================================================================
+ * DACN2 Mức 3: Hybrid Atelier Home Campaign Showcase & Dynamic-Skin Landing Page
+ * + 60fps Motion Pack: Marquee Ticker, Ken Burns, Gold Shimmer, Bokeh & Candy Bar
+ * ========================================================================== */
+
+@keyframes campMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes campKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.065) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes campShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  45%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes campBeaconPulse {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(253, 230, 138, 0.75);
+  }
+  70% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 8px rgba(253, 230, 138, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(253, 230, 138, 0);
+  }
+}
+
+@keyframes campLiveDotRed {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.72);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes campSparkleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(8px, -16px, 0) scale(1.25);
+    opacity: 0.85;
+  }
+}
+
+@keyframes campBarStripes {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 28px 0;
+  }
+}
+
+@keyframes campCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes campFlameTilt {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.12) rotate(-6deg);
+  }
+}
+
+.home-camp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-bottom: 1.85rem;
+}
+
+/* Shell wrapping Hero + Integrated Marquee Ribbon */
+.home-camp-hero-shell {
+  border-radius: 1.05rem;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(30, 58, 138, 0.14);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  background: #1e3a8a;
+}
+
+/* Full-Art Graphic Poster Banner Mode (zero overlapping text & zero cropping of poster art) */
+.home-camp-poster-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: linear-gradient(90deg, #0f2a5c 0%, #1d4ed8 45%, #2563eb 78%, #38bdf8 100%);
+  overflow: hidden;
+  text-decoration: none;
+}
+.home-camp-poster-img {
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home-camp-poster-stage:hover .home-camp-poster-img {
+  transform: scale(1.02);
+}
+.home-camp-poster-topbar {
+  position: absolute;
+  top: 0.85rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+.home-camp-poster-bar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+.home-camp-poster-cd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(24, 8, 17, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(253, 230, 138, 0.36);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+}
+.home-camp-poster-cd-pill strong {
+  color: #fde68a;
+}
+.home-camp-poster-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.44rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #1e3a8a;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.home-camp-poster-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(191, 219, 254, 0.75), transparent);
+  animation: campShimmerSweep 3.8s ease-in-out infinite;
+}
+.home-camp-poster-cta:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+/* Home Editorial Campaign Hero (Zendo Light Blue refined framing) */
+.home-camp-hero {
+  position: relative;
+  min-height: 15.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.35rem, 3vw, 2.25rem) clamp(1.4rem, 3.4vw, 2.6rem);
+  color: #fff;
+  background: linear-gradient(120deg, #0f2a5c 0%, #1d4ed8 58%, #38bdf8 100%);
+  overflow: hidden;
+}
+.home-camp-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  animation: campKenBurns 22s ease-in-out infinite;
+  will-change: transform;
+}
+.home-camp-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    92deg,
+    rgba(15, 38, 84, 0.92) 0%,
+    rgba(29, 78, 216, 0.78) 48%,
+    rgba(37, 99, 235, 0.28) 76%,
+    rgba(37, 99, 235, 0.08) 100%
+  );
+}
+.home-camp-hero-shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.home-camp-hero-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(253, 230, 138, 0.14) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: campShimmerSweep 7.5s ease-in-out infinite;
+}
+
+/* Floating ambient champagne bokeh orbs */
+.home-camp-bokeh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.home-camp-bokeh span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.92) 0%, rgba(253, 230, 138, 0) 72%);
+  animation: campSparkleFloat 5.6s ease-in-out infinite;
+}
+.home-camp-bokeh span:nth-child(1) {
+  width: 12px;
+  height: 12px;
+  top: 22%;
+  right: 34%;
+  animation-duration: 5.2s;
+}
+.home-camp-bokeh span:nth-child(2) {
+  width: 18px;
+  height: 18px;
+  top: 62%;
+  right: 26%;
+  animation-delay: 1.4s;
+  animation-duration: 6.4s;
+}
+.home-camp-bokeh span:nth-child(3) {
+  width: 9px;
+  height: 9px;
+  top: 36%;
+  right: 14%;
+  animation-delay: 2.3s;
+  animation-duration: 4.8s;
+}
+.home-camp-bokeh span:nth-child(4) {
+  width: 14px;
+  height: 14px;
+  top: 74%;
+  right: 42%;
+  animation-delay: 0.7s;
+  animation-duration: 7.1s;
+}
+
+.home-camp-hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.home-camp-hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.home-camp-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(252, 165, 165, 0.45);
+  color: #fecaca;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.home-camp-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: campLiveDotRed 1.8s infinite;
+}
+.home-camp-badge {
+  position: relative;
+  overflow: hidden;
+  padding: 0.24rem 0.72rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fde68a 0%, #f5c969 100%);
+  color: #4a1833;
+  font-size: 0.72rem;
+  font-weight: 840;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 10px rgba(253, 230, 138, 0.3);
+}
+.home-camp-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: campShimmerSweep 4.5s ease-in-out infinite;
+}
+.home-camp-trust-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.72rem;
+  font-weight: 650;
+  color: #fff;
+}
+.home-camp-hero-copy h2 {
+  margin: 0;
+  font-size: clamp(1.48rem, 2.75vw, 2.25rem);
+  font-weight: 820;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-shadow: 0 2px 14px rgba(18, 5, 13, 0.35);
+}
+.home-camp-hero-copy p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.9);
+}
+.home-camp-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  flex-wrap: wrap;
+  margin-top: 0.35rem;
+}
+.home-camp-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.3rem;
+  border-radius: 999px;
+  background: #fff;
+  color: #1e3a8a;
+  text-decoration: none;
+  font-size: 0.87rem;
+  font-weight: 780;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.home-camp-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(191, 219, 254, 0.65), transparent);
+  animation: campShimmerSweep 3.8s ease-in-out infinite;
+}
+.home-camp-cta:hover {
+  background: #eff6ff;
+  color: #2563eb;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+}
+.home-camp-cta svg {
+  transition: transform 0.18s ease;
+}
+.home-camp-cta:hover svg {
+  transform: translateX(3px);
+}
+
+.home-camp-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+}
+.home-camp-cd-box {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.9rem;
+  height: 1.8rem;
+  padding-inline: 0.28rem;
+  border-radius: 0.4rem;
+  background: rgba(15, 7, 14, 0.62);
+  border: 1px solid rgba(253, 230, 138, 0.34);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 820;
+  color: #fde68a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.home-camp-cd-box.is-sec {
+  animation: campBeaconPulse 2s ease-in-out infinite;
+}
+
+/* Campaign Switcher Pills (when multiple campaigns are LIVE) */
+.home-camp-switcher {
+  position: relative;
+  z-index: 2;
+  align-self: flex-end;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: flex-end;
+}
+.home-camp-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(19, 8, 16, 0.56);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.86);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 720;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-decoration: none;
+}
+.home-camp-switch-btn:hover,
+.home-camp-switch-btn.is-active {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: #ffffff;
+  color: #1e3a8a;
+}
+
+/* Seamless 60fps Infinite Running Marquee Ticker ("Chữ chạy") */
+.camp-marquee-bar {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #0f2a5c 0%, #1e40af 50%, #0f2a5c 100%);
+  border-top: 1px solid rgba(191, 219, 254, 0.25);
+  color: #fff;
+  padding-block: 0.5rem;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+.camp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: campMarquee 32s linear infinite;
+  will-change: transform;
+}
+.camp-marquee-bar:hover .camp-marquee-track {
+  animation-play-state: paused;
+}
+.camp-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding-right: 1.6rem;
+  white-space: nowrap;
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+.camp-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.94);
+}
+.camp-marquee-item strong {
+  color: #fde68a;
+  font-weight: 820;
+}
+.camp-marquee-sep {
+  color: rgba(253, 230, 138, 0.65);
+  font-size: 0.65rem;
+}
+
+/* Platform & Co-Funded Voucher Strip (Notched Tickets + Hover Sheen) */
+.home-voucher-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem 1.2rem;
+  border-radius: 0.9rem;
+  background: #fff;
+  border: 1px solid #dce7f5;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.home-voucher-strip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.home-voucher-strip-head h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 780;
+  color: #0f172a;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.home-voucher-strip-head span {
+  font-size: 0.78rem;
+  color: #475569;
+}
+.home-voucher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 0.85rem;
+}
+.pv-ticket {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.78rem 0.95rem;
+  border-radius: 0.75rem;
+  border: 0;
+  background: #eef5ff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+.pv-ticket::before,
+.pv-ticket::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateY(-50%);
+}
+.pv-ticket::before {
+  left: -7px;
+}
+.pv-ticket::after {
+  right: -7px;
+}
+.pv-ticket:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(7, 82, 199, 0.12);
+}
+.pv-ticket.is-cofund {
+  background: #fef7e0;
+}
+.pv-ticket.is-cofund::before,
+.pv-ticket.is-cofund::after {
+  border-color: #ebd4a0;
+}
+.pv-ticket.is-cofund:hover {
+  border-color: #b45309;
+  box-shadow: 0 10px 22px rgba(180, 83, 9, 0.11);
+}
+.pv-ticket-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+  flex: 1;
+}
+.pv-ticket-top {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.pv-ticket-code {
+  font-size: 0.72rem;
+  font-weight: 840;
+  padding: 0.1rem 0.46rem;
+  border-radius: 0.32rem;
+  background: #2563eb;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+.pv-ticket.is-cofund .pv-ticket-code {
+  background: #92400e;
+}
+.pv-ticket-fund {
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #475569;
+}
+.pv-ticket-title {
+  font-size: 0.85rem;
+  font-weight: 760;
+  color: #0f172a;
+  line-height: 1.26;
+}
+.pv-ticket-meta {
+  font-size: 0.72rem;
+  color: #475569;
+}
+.pv-ticket-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.14);
+  overflow: hidden;
+  margin-top: 0.15rem;
+}
+.pv-ticket.is-cofund .pv-ticket-bar {
+  background: rgba(180, 83, 9, 0.14);
+}
+.pv-ticket-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+.pv-ticket.is-cofund .pv-ticket-bar > i {
+  background: linear-gradient(90deg, #b45309, #f59e0b);
+}
+.pv-ticket-btn {
+  position: relative;
+  overflow: hidden;
+  align-self: center;
+  flex: none;
+  padding: 0.48rem 0.88rem;
+  border-radius: 0.55rem;
+  border: 1px solid #2563eb;
+  background: #2563eb;
+  color: #fff;
+  font: inherit;
+  font-size: 0.77rem;
+  font-weight: 760;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+.pv-ticket-btn:hover {
+  background: #1d4ed8;
+  transform: scale(1.03);
+}
+.pv-ticket-btn.is-claimed {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+/* Home Flash Sale 3-Slot Section */
+.home-flash-section {
+  padding: 1.2rem 1.25rem 1.3rem;
+  border-radius: 0.95rem;
+  background: #fff;
+  border: 1px solid #dce7f5;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.home-flash-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+.home-flash-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.home-flash-title h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 840;
+  color: #1e3a8a;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  letter-spacing: -0.02em;
+}
+.home-flash-bolt {
+  animation: campFlameTilt 1.6s ease-in-out infinite;
+}
+.home-flash-slot-cd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.56rem;
+  border-radius: 0.45rem;
+  background: #0f172a;
+  color: #bae6fd;
+  font-size: 0.74rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.home-flash-slot-tabs {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.home-flash-slot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.44rem 0.95rem;
+  border-radius: 0.62rem;
+  border: 1px solid #dce7f5;
+  background: #f5f9ff;
+  color: #475569;
+  font: inherit;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.home-flash-slot-btn:hover {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+.home-flash-slot-btn strong {
+  font-size: 0.9rem;
+  font-weight: 820;
+  color: #0f172a;
+}
+.home-flash-slot-btn span {
+  font-size: 0.7rem;
+  font-weight: 660;
+}
+.home-flash-slot-btn.is-active {
+  background: linear-gradient(135deg, #0b57d0 0%, #125ee0 100%);
+  border-color: #0b57d0;
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(11, 87, 208, 0.24);
+}
+.home-flash-slot-btn.is-active strong,
+.home-flash-slot-btn.is-active span {
+  color: #fff;
+}
+.home-flash-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #2563eb;
+  text-decoration: none;
+  font-size: 0.83rem;
+  font-weight: 760;
+}
+.home-flash-more:hover {
+  text-decoration: underline;
+}
+
+.flash-deals-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+.flash-deal-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ece5ef;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  animation: campCardEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.flash-deal-card:nth-child(2) {
+  animation-delay: 45ms;
+}
+.flash-deal-card:nth-child(3) {
+  animation-delay: 90ms;
+}
+.flash-deal-card:nth-child(4) {
+  animation-delay: 135ms;
+}
+.flash-deal-card:nth-child(5) {
+  animation-delay: 180ms;
+}
+.flash-deal-card:hover {
+  transform: translateY(-4px);
+  border-color: #c887a3;
+  box-shadow: 0 14px 28px rgba(82, 34, 61, 0.12);
+}
+.flash-deal-media {
+  position: relative;
+  aspect-ratio: 1;
+  background: #f3eff6;
+  overflow: hidden;
+}
+.flash-deal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flash-deal-card:hover .flash-deal-media img {
+  transform: scale(1.06);
+}
+.flash-deal-discount {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 0.36rem;
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  color: #fff;
+  font-size: 0.73rem;
+  font-weight: 840;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+}
+.flash-deal-trust {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 0.45rem;
+  padding: 0.15rem 0.46rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(4px);
+  color: #047857;
+  font-size: 0.7rem;
+  font-weight: 760;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+.flash-deal-body {
+  padding: 0.7rem 0.76rem 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  flex: 1;
+}
+.flash-deal-shop {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  color: #475569;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.flash-deal-name {
+  font-size: 0.84rem;
+  font-weight: 670;
+  color: #0f172a;
+  line-height: 1.32;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.flash-deal-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 0.44rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.flash-deal-prices strong {
+  font-size: 1.02rem;
+  font-weight: 840;
+  color: #2563eb;
+  font-variant-numeric: tabular-nums;
+}
+.flash-deal-prices s {
+  font-size: 0.76rem;
+  color: #5c6678;
+  font-variant-numeric: tabular-nums;
+}
+
+/* High-contrast Sold Progress Bar (readable at 0%..100%) */
+.flash-deal-bar {
+  position: relative;
+  height: 1.32rem;
+  border-radius: 999px;
+  background: #1e3a8a;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  margin-top: 0.22rem;
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.25);
+}
+.flash-deal-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0b57d0 0%, #2563eb 100%);
+}
+.flash-deal-bar span {
+  position: relative;
+  z-index: 1;
+  font-size: 0.7rem;
+  font-weight: 760;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(15, 23, 42, 0.55);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Product tile campaign price overlay on BuyerCatalogPage */
+.market-tile-deal-tag {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  padding: 0.16rem 0.46rem;
+  border-radius: 0.32rem;
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+  font-size: 0.67rem;
+  font-weight: 820;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+}
+.market-tile-price-old {
+  margin-left: 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+/* ============================================================================
+ * MIXI 2026 Full Super-App Hybrid Campaign Landing Page (/campaigns/:slug)
+ * 6 High-Contrast 2026 Skins + Multi-Image Hero Carousel + 3D Ribbons
+ * + Sticky Waypoints + Notched Voucher Vault + Brand Spotlight + Full Footer
+ * ========================================================================== */
+
+.camp26-page {
+  --cp-bg: #0b0912;
+  --cp-bg-glow: radial-gradient(circle at 50% 0%, rgba(245, 201, 105, 0.16) 0%, transparent 55%);
+  --cp-surface: #161221;
+  --cp-surface-alt: #211b30;
+  --cp-card-bg: #1a1526;
+  --cp-card-ink: #faf6ee;
+  --cp-card-muted: #bfb4c7;
+  --cp-ink: #faf6ee;
+  --cp-muted: #c2b6cb;
+  --cp-line: rgba(245, 201, 105, 0.22);
+  --cp-accent: #f5c969;
+  --cp-accent-2: #d99a38;
+  --cp-on-accent: #181104;
+  --cp-accent-soft: rgba(245, 201, 105, 0.14);
+  --cp-gold: #fde68a;
+  --cp-hero-bg: linear-gradient(125deg, #0b0812 0%, #1d1527 55%, #3a2a14 100%);
+  --cp-hero-scrim: linear-gradient(
+    95deg,
+    rgba(10, 8, 16, 0.94) 0%,
+    rgba(22, 16, 26, 0.78) 48%,
+    rgba(28, 20, 12, 0.24) 78%,
+    rgba(16, 12, 22, 0.08) 100%
+  );
+  --cp-marquee-bg: linear-gradient(90deg, #171222 0%, #2d2116 50%, #171222 100%);
+  --cp-waypoint-bg: rgba(18, 14, 28, 0.92);
+  --cp-ribbon-bg: linear-gradient(135deg, #1b1424 0%, #312315 52%, #1b1424 100%);
+  --cp-ribbon-border: #f5c969;
+  --cp-ribbon-ink: #fef08a;
+  --cp-bar-track: #2b2238;
+  --cp-bar-fill: #d99a38;
+
+  min-height: 100dvh;
+  background-color: var(--cp-bg);
+  background-image: var(--cp-bg-glow);
+  color: var(--cp-ink);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Skin 1: MIDNIGHT_GOLD (Default — Obsidian Black & Liquid Gold) */
+.camp26-page[data-campaign-skin='MIDNIGHT_GOLD'] {
+  --cp-bg: #0b0912;
+  --cp-bg-glow: radial-gradient(circle at 50% 0%, rgba(245, 201, 105, 0.18) 0%, transparent 52%);
+}
+
+/* Skin 2: TIKI_CYBER_BLUE (Authentic Tiki Mùa Sale Huyền Thoại 2026) */
+.camp26-page[data-campaign-skin='TIKI_CYBER_BLUE'] {
+  --cp-bg: #000b8c;
+  --cp-bg-glow: radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.26) 0%, transparent 50%);
+  --cp-surface: rgba(7, 25, 162, 0.92);
+  --cp-surface-alt: #0f2bb8;
+  --cp-card-bg: #ffffff;
+  --cp-card-ink: #0f172a;
+  --cp-card-muted: #475569;
+  --cp-ink: #ffffff;
+  --cp-muted: #c7dcff;
+  --cp-line: rgba(56, 189, 248, 0.34);
+  --cp-accent: #00d4ff;
+  --cp-accent-2: #0a68ff;
+  --cp-on-accent: #03153a;
+  --cp-accent-soft: rgba(0, 212, 255, 0.16);
+  --cp-gold: #ffd43b;
+  --cp-hero-bg: linear-gradient(125deg, #000766 0%, #0023b8 55%, #0088ff 100%);
+  --cp-hero-scrim: linear-gradient(
+    95deg,
+    rgba(0, 10, 110, 0.94) 0%,
+    rgba(0, 32, 168, 0.76) 50%,
+    rgba(0, 82, 217, 0.18) 82%,
+    rgba(0, 104, 255, 0.06) 100%
+  );
+  --cp-marquee-bg: linear-gradient(90deg, #00086b 0%, #0039c6 50%, #00086b 100%);
+  --cp-waypoint-bg: rgba(0, 14, 130, 0.94);
+  --cp-ribbon-bg: linear-gradient(135deg, #0284c7 0%, #0052d9 52%, #002080 100%);
+  --cp-ribbon-border: #38bdf8;
+  --cp-ribbon-ink: #ffffff;
+  --cp-bar-track: #dbeafe;
+  --cp-bar-fill: #ff424e;
+}
+
+/* Skin 3: MEGA_CRIMSON (Shopee Săn Deal Siêu Hot 12.12 — Crimson & Gold) */
+.camp26-page[data-campaign-skin='MEGA_CRIMSON'] {
+  --cp-bg: #fff4ef;
+  --cp-bg-glow: radial-gradient(circle at 50% 0%, rgba(238, 45, 36, 0.16) 0%, transparent 45%);
+  --cp-surface: #ffffff;
+  --cp-surface-alt: #fff7f4;
+  --cp-card-bg: #ffffff;
+  --cp-card-ink: #241112;
+  --cp-card-muted: #6e4a4c;
+  --cp-ink: #241112;
+  --cp-muted: #6e4a4c;
+  --cp-line: #f6d5cd;
+  --cp-accent: #ee2d24;
+  --cp-accent-2: #ff6b00;
+  --cp-on-accent: #ffffff;
+  --cp-accent-soft: #fee8e5;
+  --cp-gold: #fde047;
+  --cp-hero-bg: linear-gradient(125deg, #8a0f14 0%, #dc2626 52%, #f97316 100%);
+  --cp-hero-scrim: linear-gradient(
+    95deg,
+    rgba(116, 14, 16, 0.94) 0%,
+    rgba(185, 28, 28, 0.74) 48%,
+    rgba(220, 38, 38, 0.18) 80%,
+    rgba(234, 88, 12, 0.06) 100%
+  );
+  --cp-marquee-bg: linear-gradient(90deg, #881317 0%, #c81e1e 50%, #881317 100%);
+  --cp-waypoint-bg: rgba(255, 255, 255, 0.95);
+  --cp-ribbon-bg: linear-gradient(135deg, #b91c1c 0%, #ee2d24 52%, #ea580c 100%);
+  --cp-ribbon-border: #fbbf24;
+  --cp-ribbon-ink: #fef08a;
+  --cp-bar-track: #fee2e2;
+  --cp-bar-fill: #ee2d24;
+}
+
+/* Skin 4: TIKI_WARM_MARKET (Tiki Đại Siêu Thị Online — Warm Cream & Cobalt) */
+.camp26-page[data-campaign-skin='TIKI_WARM_MARKET'] {
+  --cp-bg: #f3dfc8;
+  --cp-bg-glow: radial-gradient(circle at 50% 0%, rgba(10, 104, 255, 0.1) 0%, transparent 48%);
+  --cp-surface: #fffdf9;
+  --cp-surface-alt: #fbf4ea;
+  --cp-card-bg: #ffffff;
+  --cp-card-ink: #1e293b;
+  --cp-card-muted: #5b6472;
+  --cp-ink: #1e293b;
+  --cp-muted: #5c5146;
+  --cp-line: #e7d1b7;
+  --cp-accent: #0a68ff;
+  --cp-accent-2: #0046b8;
+  --cp-on-accent: #ffffff;
+  --cp-accent-soft: #e6f0ff;
+  --cp-gold: #fde68a;
+  --cp-hero-bg: linear-gradient(125deg, #123678 0%, #0a68ff 60%, #38bdf8 100%);
+  --cp-hero-scrim: linear-gradient(
+    95deg,
+    rgba(14, 34, 72, 0.92) 0%,
+    rgba(18, 56, 130, 0.72) 50%,
+    rgba(10, 104, 255, 0.16) 82%,
+    rgba(10, 104, 255, 0.05) 100%
+  );
+  --cp-marquee-bg: linear-gradient(90deg, #0d3b8a 0%, #0a68ff 50%, #0d3b8a 100%);
+  --cp-waypoint-bg: rgba(255, 252, 247, 0.95);
+  --cp-ribbon-bg: linear-gradient(135deg, #0052d9 0%, #0a68ff 52%, #2563eb 100%);
+  --cp-ribbon-border: #93c5fd;
+  --cp-ribbon-ink: #ffffff;
+  --cp-bar-track: #dbeafe;
+  --cp-bar-fill: #0a68ff;
+}
+
+/* Skin 5: NOEL_FESTIVE (Giáng Sinh Noel 2026 — Deep Velvet Crimson & Pine) */
+.camp26-page[data-campaign-skin='NOEL_FESTIVE'] {
+  --cp-bg: #3e0a14;
+  --cp-bg-glow: radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.16) 0%, transparent 52%);
+  --cp-surface: #55101e;
+  --cp-surface-alt: #681425;
+  --cp-card-bg: #ffffff;
+  --cp-card-ink: #1e1215;
+  --cp-card-muted: #644b50;
+  --cp-ink: #fff8f0;
+  --cp-muted: #f5cfd6;
+  --cp-line: rgba(253, 230, 138, 0.3);
+  --cp-accent: #facc15;
+  --cp-accent-2: #dc2626;
+  --cp-on-accent: #2c070e;
+  --cp-accent-soft: rgba(250, 204, 21, 0.16);
+  --cp-gold: #fde68a;
+  --cp-hero-bg: linear-gradient(125deg, #4b0914 0%, #8f1426 52%, #14532d 100%);
+  --cp-hero-scrim: linear-gradient(
+    95deg,
+    rgba(64, 7, 17, 0.94) 0%,
+    rgba(116, 15, 31, 0.76) 50%,
+    rgba(20, 83, 45, 0.24) 82%,
+    rgba(20, 83, 45, 0.08) 100%
+  );
+  --cp-marquee-bg: linear-gradient(90deg, #14532d 0%, #8f1426 50%, #14532d 100%);
+  --cp-waypoint-bg: rgba(68, 10, 22, 0.94);
+  --cp-ribbon-bg: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 50%, #166534 100%);
+  --cp-ribbon-border: #fde68a;
+  --cp-ribbon-ink: #fffbeb;
+  --cp-bar-track: #fee2e2;
+  --cp-bar-fill: #dc2626;
+}
+
+/* Skin 6: ATELIER_PLUM (True Editorial Deep Plum & Champagne Gold) */
+.camp26-page[data-campaign-skin='ATELIER_PLUM'] {
+  --cp-bg: #faf2f7;
+  --cp-bg-glow: radial-gradient(circle at 50% 0%, rgba(126, 29, 84, 0.12) 0%, transparent 48%);
+  --cp-surface: #ffffff;
+  --cp-surface-alt: #fdf7fb;
+  --cp-card-bg: #ffffff;
+  --cp-card-ink: #27121f;
+  --cp-card-muted: #6b4d60;
+  --cp-ink: #27121f;
+  --cp-muted: #6b4d60;
+  --cp-line: #ebd6e3;
+  --cp-accent: #7e1d54;
+  --cp-accent-2: #4a1033;
+  --cp-on-accent: #ffffff;
+  --cp-accent-soft: #f8e8f1;
+  --cp-gold: #f5d68e;
+  --cp-hero-bg: linear-gradient(125deg, #2d0920 0%, #6d1849 58%, #a6346d 100%);
+  --cp-hero-scrim: linear-gradient(
+    95deg,
+    rgba(45, 9, 32, 0.94) 0%,
+    rgba(97, 21, 64, 0.74) 50%,
+    rgba(126, 29, 84, 0.16) 82%,
+    rgba(126, 29, 84, 0.06) 100%
+  );
+  --cp-marquee-bg: linear-gradient(90deg, #350b25 0%, #6d1849 50%, #350b25 100%);
+  --cp-waypoint-bg: rgba(255, 255, 255, 0.95);
+  --cp-ribbon-bg: linear-gradient(135deg, #3b0d2c 0%, #7e1d54 55%, #551238 100%);
+  --cp-ribbon-border: #f3d28e;
+  --cp-ribbon-ink: #fef3c7;
+  --cp-bar-track: #f3dce9;
+  --cp-bar-fill: #7e1d54;
+}
+
+/* Global Dark Mode override for light-canvas skins */
+html[data-theme='dark'] .camp26-page[data-campaign-skin='MEGA_CRIMSON'],
+html[data-theme='dark'] .camp26-page[data-campaign-skin='TIKI_WARM_MARKET'],
+html[data-theme='dark'] .camp26-page[data-campaign-skin='ATELIER_PLUM'] {
+  --cp-bg: #0f1420;
+  --cp-surface: #171f2e;
+  --cp-surface-alt: #1f293c;
+  --cp-card-bg: #182131;
+  --cp-card-ink: #f1f5f9;
+  --cp-card-muted: #94a3b8;
+  --cp-ink: #f8fafc;
+  --cp-muted: #cbd5e1;
+  --cp-line: rgba(148, 163, 184, 0.22);
+  --cp-waypoint-bg: rgba(15, 23, 42, 0.94);
+}
+html[data-theme='dark'] .camp26-page[data-campaign-skin='TIKI_CYBER_BLUE'],
+html[data-theme='dark'] .camp26-page[data-campaign-skin='NOEL_FESTIVE'] {
+  --cp-card-bg: #141c2f;
+  --cp-card-ink: #f8fafc;
+  --cp-card-muted: #cbd5e1;
+}
+
+/* Centered 1240px Layout Container (fixes 1440px alignment!) */
+.camp26-wrap {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding-inline: 16px;
+  box-sizing: border-box;
+}
+
+.camp26-site-header {
+  --tiki-canvas: #f5f5fa;
+  --tiki-surface: #ffffff;
+  --tiki-ink: #27272a;
+  --tiki-muted: #64748b;
+  --tiki-line: #ebebf0;
+  --tiki-input-line: #dddde3;
+  --tiki-blue: #0a68ff;
+  --tiki-navy: #003ea1;
+  --tiki-blue-soft: #ebf5ff;
+  --tiki-red: #ff424e;
+  --tiki-gold: #ffc400;
+  position: relative !important;
+  z-index: 35;
+  background: var(--tiki-surface) !important;
+  color: var(--tiki-ink) !important;
+}
+html[data-theme='dark'] .camp26-site-header {
+  --tiki-canvas: #0b1120;
+  --tiki-surface: #111827;
+  --tiki-ink: #f8fafc;
+  --tiki-muted: #94a3b8;
+  --tiki-line: #1e293b;
+  --tiki-input-line: #334155;
+  --tiki-blue: #38bdf8;
+  --tiki-navy: #e0f2fe;
+  --tiki-blue-soft: rgba(56, 189, 248, 0.14);
+}
+.camp26-site-header .tiki-deliver-row {
+  color: var(--tiki-muted) !important;
+}
+.camp26-site-header .tiki-deliver-row a {
+  color: var(--tiki-ink) !important;
+}
+.camp26-site-header .tiki-commit-bar {
+  background: var(--tiki-surface) !important;
+  border-top: 1px solid var(--tiki-line) !important;
+  border-bottom: 1px solid var(--tiki-line) !important;
+}
+.camp26-site-header .tiki-commit-inner {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.camp26-site-header .tiki-commit-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.camp26-state-box {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding-block: 4rem;
+}
+.camp26-loading-card {
+  padding: 2.5rem 2rem;
+  border-radius: 1.1rem;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-line);
+  color: var(--cp-ink);
+  text-align: center;
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.camp26-loading-card h2,
+.camp26-loading-card p {
+  margin: 0;
+  color: var(--cp-ink);
+}
+.camp26-loading-card p {
+  color: var(--cp-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- HERO CAROUSEL STAGE ---------- */
+.camp26-hero-band {
+  padding-top: 1.15rem;
+  padding-bottom: 0.35rem;
+}
+.camp26-hero-shell {
+  position: relative;
+  border-radius: 1.2rem;
+  overflow: hidden;
+  border: 1px solid var(--cp-line);
+  box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.45);
+  background: var(--cp-hero-bg);
+}
+
+.camp26-hero-poster-block {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--cp-hero-bg);
+}
+.camp26-hero-poster-stage {
+  position: relative;
+  width: 100%;
+  background: var(--cp-hero-bg);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.camp26-hero-poster-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 44rem;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.camp26-poster-infobar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  flex-wrap: wrap;
+  padding: 0.72rem 1.15rem;
+  background: linear-gradient(90deg, rgba(11, 27, 74, 0.96) 0%, rgba(23, 58, 152, 0.94) 55%, rgba(15, 23, 42, 0.96) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+.camp26-poster-infobar-left,
+.camp26-poster-infobar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+.camp26-poster-infobar-name {
+  font-size: 0.94rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+.camp26-poster-stat-chip {
+  font-size: 0.78rem;
+  color: rgba(226, 232, 240, 0.92);
+}
+.camp26-poster-stat-chip strong {
+  color: #fde68a;
+  font-weight: 800;
+}
+.camp26-poster-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+.camp26-poster-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.camp26-poster-cta.is-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+.camp26-poster-cta.is-ghost:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+.home-camp-live-pill.is-solid {
+  background: rgba(15, 10, 20, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.camp26-hero-editorial {
+  position: relative;
+  min-height: 22rem;
+  padding: clamp(1.6rem, 3.4vw, 2.75rem) clamp(3.5rem, 5vw, 4.4rem);
+  display: flex;
+  align-items: center;
+  background: var(--cp-hero-bg);
+  overflow: hidden;
+}
+.camp26-hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  animation: campKenBurns 24s ease-in-out infinite;
+}
+.camp26-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--cp-hero-scrim);
+}
+.camp26-hero-body {
+  position: relative;
+  z-index: 2;
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  color: #ffffff;
+}
+.camp26-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.78rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+  color: #2b1404;
+  font-size: 0.74rem;
+  font-weight: 860;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.34);
+}
+/* Explicit high-contrast white H1 — permanently fixes dark-on-dark bug */
+.camp26-hero-title {
+  margin: 0 !important;
+  font-size: clamp(1.72rem, 3.2vw, 2.65rem) !important;
+  font-weight: 860 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff !important;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.52);
+}
+.camp26-hero-subtitle {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92) !important;
+  max-width: 39rem;
+}
+
+.camp26-hero-countdown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-size: 0.82rem;
+  font-weight: 720;
+  color: rgba(255, 255, 255, 0.95);
+}
+.camp26-hero-countdown em {
+  font-style: normal;
+  font-weight: 850;
+  color: var(--cp-gold);
+}
+.camp26-cd-box {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.05rem;
+  height: 1.9rem;
+  padding-inline: 0.32rem;
+  border-radius: 0.45rem;
+  background: rgba(10, 8, 18, 0.74);
+  border: 1px solid rgba(253, 230, 138, 0.44);
+  color: #fde68a;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.86rem;
+  font-weight: 860;
+}
+.camp26-cd-box.is-sec {
+  animation: campBeaconPulse 2s ease-in-out infinite;
+}
+
+.camp26-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.15rem;
+}
+.camp26-hero-cta-primary,
+.camp26-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.68rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: linear-gradient(180deg, var(--cp-accent) 0%, var(--cp-accent-2) 100%);
+  color: var(--cp-on-accent) !important;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 820;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
+    0 10px 24px -10px rgba(0, 0, 0, 0.5);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+.camp26-hero-cta-primary:hover,
+.camp26-primary-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+.camp26-hero-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.66rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 760;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.camp26-hero-cta-ghost:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-2px);
+}
+.camp26-secondary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.66rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--cp-line);
+  background: var(--cp-surface-alt);
+  color: var(--cp-ink);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 740;
+}
+
+.camp26-hero-stats {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-top: 0.2rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+.camp26-hero-stats strong {
+  color: var(--cp-gold);
+  font-weight: 840;
+}
+
+.camp26-hero-nav {
+  position: absolute;
+  top: 46%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(10, 12, 24, 0.62);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.camp26-hero-nav:hover {
+  background: rgba(10, 12, 24, 0.88);
+  transform: translateY(-50%) scale(1.06);
+}
+.camp26-hero-nav.is-prev {
+  left: 10px;
+}
+.camp26-hero-nav.is-next {
+  right: 10px;
+}
+.camp26-hero-dots {
+  position: absolute;
+  bottom: 46px;
+  right: 20px;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+}
+.camp26-hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  transition: width 200ms ease, background-color 200ms ease;
+}
+.camp26-hero-dot.is-active {
+  width: 24px;
+  background: var(--cp-gold);
+}
+
+.camp26-page .camp-marquee-bar {
+  background: var(--cp-marquee-bg);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- STICKY WAYPOINT ANCHOR BAR (SHOPEE PATTERN) ---------- */
+.camp26-waypoint-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--cp-waypoint-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cp-line);
+  margin-top: 0.85rem;
+  box-shadow: 0 8px 22px -14px rgba(0, 0, 0, 0.36);
+}
+.camp26-waypoint-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding-block: 0.65rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.camp26-waypoint-row::-webkit-scrollbar {
+  display: none;
+}
+.camp26-waypoint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.46rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--cp-line);
+  background: transparent;
+  color: var(--cp-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 740;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+.camp26-waypoint-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--cp-accent-soft);
+  color: var(--cp-accent);
+  display: grid;
+  place-items: center;
+}
+.camp26-waypoint-btn:hover {
+  border-color: var(--cp-accent);
+  transform: translateY(-1px);
+}
+.camp26-waypoint-btn.is-active {
+  background: linear-gradient(180deg, var(--cp-accent) 0%, var(--cp-accent-2) 100%);
+  border-color: transparent;
+  color: var(--cp-on-accent);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.42);
+}
+.camp26-waypoint-btn.is-active .camp26-waypoint-ico {
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--cp-on-accent);
+}
+
+/* ---------- MAIN STACK & NOTICE ---------- */
+.camp26-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 4rem;
+}
+.camp26-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  scroll-margin-top: 76px;
+}
+
+.camp26-notice {
+  padding: 0.82rem 1.05rem;
+  border-radius: 0.85rem;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-accent);
+  color: var(--cp-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  font-weight: 660;
+}
+.camp26-notice-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.camp26-notice-copy svg {
+  color: var(--cp-accent);
+  flex: none;
+}
+.camp26-notice-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.camp26-notice-link {
+  color: var(--cp-accent);
+  font-weight: 800;
+  text-decoration: none;
+}
+.camp26-notice-link:hover {
+  text-decoration: underline;
+}
+.camp26-notice-close {
+  border: 0;
+  background: transparent;
+  color: var(--cp-muted);
+  cursor: pointer;
+  display: inline-flex;
+}
+
+/* ---------- 3D GRAPHIC SECTION RIBBON HEADERS ---------- */
+.camp-ribbon-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.camp-ribbon-fullart-img {
+  width: min(100%, 820px);
+  max-height: 150px;
+  object-fit: contain;
+  display: block;
+  border-radius: 0.85rem;
+}
+.camp-ribbon-plate-stage {
+  position: relative;
+  width: min(100%, 760px);
+  aspect-ratio: 4.85 / 1;
+  min-height: 92px;
+  display: grid;
+  place-items: center;
+  padding: 0.9rem clamp(3.6rem, 15%, 10.5rem) 0.5rem;
+  box-sizing: border-box;
+}
+.camp-ribbon-plate-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.32));
+}
+.camp-ribbon-plate-copy {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.08rem;
+  max-width: 100%;
+}
+.camp-ribbon-plate-title {
+  margin: 0 !important;
+  font-size: clamp(0.92rem, 1.9vw, 1.32rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.035em !important;
+  text-transform: uppercase;
+  color: #ffffff !important;
+  line-height: 1.12 !important;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.78),
+    0 0 2px rgba(0, 0, 0, 0.92);
+}
+.camp-ribbon-plate-sub {
+  font-size: 0.68rem;
+  font-weight: 740;
+  color: #fef08a;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
+  line-height: 1.2;
+}
+
+.camp-ribbon-css-bar {
+  width: min(100%, 720px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.72rem 1.5rem;
+  border-radius: 999px;
+  background: var(--cp-ribbon-bg);
+  border: 2px solid var(--cp-ribbon-border);
+  color: var(--cp-ribbon-ink);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    0 12px 26px -12px rgba(0, 0, 0, 0.42);
+}
+.camp-ribbon-css-chev {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--cp-gold);
+  opacity: 0.86;
+}
+.camp-ribbon-css-core {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: center;
+}
+.camp-ribbon-css-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--cp-gold);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.camp-ribbon-css-text h2 {
+  margin: 0 !important;
+  font-size: clamp(1rem, 2vw, 1.32rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--cp-ribbon-ink) !important;
+}
+.camp-ribbon-css-text p {
+  margin: 0.12rem 0 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+/* ---------- SHARED SECTION PANEL ---------- */
+.camp26-panel {
+  padding: 1.25rem;
+  border-radius: 1.05rem;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-line);
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.camp26-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+.camp26-panel-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--cp-muted);
+}
+.camp26-panel-lead svg {
+  color: var(--cp-accent);
+  flex: none;
+}
+.camp26-panel-lead strong {
+  color: var(--cp-ink);
+}
+
+.camp26-save-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--cp-accent);
+  background: linear-gradient(180deg, var(--cp-accent) 0%, var(--cp-accent-2) 100%);
+  color: var(--cp-on-accent);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 820;
+  cursor: pointer;
+  transition: transform 150ms ease, filter 150ms ease;
+}
+.camp26-save-all-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.camp26-save-all-btn.is-claimed {
+  background: var(--cp-accent-soft);
+  color: var(--cp-accent);
+}
+
+/* ---------- PERFORATED TIKI/SHOPEE VOUCHER VAULT ---------- */
+.camp26-voucher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 0.95rem;
+}
+.camp26-ticket {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: var(--cp-card-bg);
+  color: var(--cp-card-ink);
+  border: 1px solid var(--cp-line);
+  box-shadow: 0 8px 20px -14px rgba(0, 0, 0, 0.32);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+.camp26-ticket:hover {
+  transform: translateY(-3px);
+  border-color: var(--cp-accent);
+}
+.camp26-ticket-stub {
+  width: 108px;
+  flex: none;
+  padding: 0.85rem 0.6rem;
+  background: linear-gradient(155deg, var(--cp-accent) 0%, var(--cp-accent-2) 100%);
+  color: var(--cp-on-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.16rem;
+}
+.camp26-ticket.is-cofund .camp26-ticket-stub {
+  background: linear-gradient(155deg, #f59e0b 0%, #b45309 100%);
+  color: #ffffff;
+}
+.camp26-ticket-tag {
+  font-size: 0.62rem;
+  font-weight: 860;
+  letter-spacing: 0.04em;
+  padding: 0.12rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+}
+.camp26-ticket-stub strong {
+  font-size: 1.38rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.camp26-ticket-stub em {
+  font-style: normal;
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.92;
+}
+.camp26-ticket-seam {
+  width: 0;
+  border-left: 2px dashed var(--cp-line);
+  position: relative;
+}
+.camp26-ticket-seam::before,
+.camp26-ticket-seam::after {
+  content: '';
+  position: absolute;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-line);
+}
+.camp26-ticket-seam::before {
+  top: -8px;
+}
+.camp26-ticket-seam::after {
+  bottom: -8px;
+}
+.camp26-ticket-body {
+  flex: 1;
+  min-width: 0;
+  padding: 0.78rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.26rem;
+}
+.camp26-ticket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+.camp26-ticket-code {
+  font-size: 0.72rem;
+  font-weight: 860;
+  padding: 0.12rem 0.48rem;
+  border-radius: 0.35rem;
+  background: var(--cp-accent-soft);
+  color: var(--cp-accent);
+  border: 1px solid var(--cp-line);
+}
+.camp26-ticket-exp {
+  font-size: 0.68rem;
+  color: var(--cp-card-muted);
+  font-weight: 600;
+}
+.camp26-ticket-title {
+  font-size: 0.86rem;
+  font-weight: 780;
+  color: var(--cp-card-ink);
+  line-height: 1.28;
+}
+.camp26-ticket-meta {
+  font-size: 0.73rem;
+  color: var(--cp-card-muted);
+}
+.camp26-ticket-meta b {
+  color: var(--cp-card-ink);
+}
+.camp26-ticket-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--cp-bar-track);
+  overflow: hidden;
+  margin-top: 0.12rem;
+}
+.camp26-ticket-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cp-accent-2), var(--cp-accent));
+}
+.camp26-ticket-act {
+  padding: 0.75rem 0.85rem 0.75rem 0.2rem;
+  display: flex;
+  align-items: center;
+}
+.camp26-ticket-btn {
+  padding: 0.5rem 0.92rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(180deg, var(--cp-accent) 0%, var(--cp-accent-2) 100%);
+  color: var(--cp-on-accent);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 840;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.4);
+  transition: transform 140ms ease, filter 140ms ease;
+}
+.camp26-ticket-btn:hover:not(:disabled) {
+  transform: scale(1.04);
+  filter: brightness(1.06);
+}
+.camp26-ticket-btn.is-claimed {
+  background: var(--cp-accent-soft);
+  color: var(--cp-accent);
+  border-color: var(--cp-line);
+  box-shadow: none;
+}
+
+/* ---------- MULTI-IMAGE PROMO POSTERS & 2/3-COL GRIDS ---------- */
+.camp26-promo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  scroll-margin-top: 76px;
+}
+.camp26-promo-grid {
+  display: grid;
+  gap: 1rem;
+}
+.camp26-promo-grid.is-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.camp26-promo-grid.is-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.camp26-promo-btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  display: block;
+}
+.camp26-promo-card {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--cp-line);
+  background: var(--cp-surface);
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.42);
+  transition: transform 200ms ease, border-color 200ms ease;
+}
+.camp26-promo-card.is-clickable:hover {
+  transform: translateY(-3px);
+  border-color: var(--cp-accent);
+}
+.camp26-promo-card.is-full {
+  min-height: 13.5rem;
+}
+.camp26-promo-card.is-grid {
+  min-height: 12.5rem;
+}
+.camp26-promo-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 450ms ease;
+}
+.camp26-promo-card.is-fullart {
+  min-height: 0;
+}
+.camp26-promo-card.is-fullart img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 36rem;
+  object-fit: cover;
+  object-position: center;
+}
+.camp26-promo-card.is-clickable:hover img {
+  transform: scale(1.03);
+}
+.camp26-promo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    92deg,
+    rgba(10, 12, 24, 0.88) 0%,
+    rgba(10, 12, 24, 0.56) 54%,
+    rgba(10, 12, 24, 0.14) 100%
+  );
+}
+.camp26-promo-copy {
+  position: relative;
+  z-index: 2;
+  padding: 1.55rem 1.75rem;
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  color: #ffffff;
+}
+.camp26-promo-copy h3 {
+  margin: 0 !important;
+  font-size: clamp(1.06rem, 1.9vw, 1.48rem) !important;
+  font-weight: 860 !important;
+  color: #ffffff !important;
+  line-height: 1.18;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.camp26-promo-copy p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.42;
+}
+.camp26-promo-pill {
+  margin-top: 0.35rem;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--cp-accent) 0%, var(--cp-accent-2) 100%);
+  color: var(--cp-on-accent);
+  font-size: 0.76rem;
+  font-weight: 840;
+}
+
+/* ---------- FLASH SALE SLOT HEADER & COUNTDOWN ---------- */
+.camp26-flash-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.camp26-flash-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.camp26-flash-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  background: var(--cp-accent-soft);
+  border: 1px solid var(--cp-line);
+  color: var(--cp-accent);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+.camp26-flash-cd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.78rem;
+  font-weight: 720;
+  color: var(--cp-muted);
+}
+.camp26-flash-cd b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75rem;
+  height: 1.65rem;
+  padding-inline: 0.25rem;
+  border-radius: 0.38rem;
+  background: #ff424e;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 860;
+  font-variant-numeric: tabular-nums;
+}
+.camp26-flash-cd i {
+  font-style: normal;
+  font-weight: 900;
+  color: var(--cp-ink);
+}
+
+.camp26-slot-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.camp26-slot-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.48rem 1.05rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--cp-line);
+  background: var(--cp-surface-alt);
+  color: var(--cp-muted);
+  font: inherit;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.camp26-slot-btn strong {
+  font-size: 0.96rem;
+  font-weight: 860;
+  color: var(--cp-ink);
+}
+.camp26-slot-btn span {
+  font-size: 0.7rem;
+  font-weight: 660;
+}
+.camp26-slot-btn.is-empty {
+  opacity: 0.72;
+}
+.camp26-slot-btn:hover {
+  border-color: var(--cp-accent);
+}
+.camp26-slot-btn.is-active {
+  background: linear-gradient(180deg, var(--cp-accent) 0%, var(--cp-accent-2) 100%);
+  border-color: transparent;
+  color: var(--cp-on-accent);
+  opacity: 1;
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.45);
+}
+.camp26-slot-btn.is-active strong,
+.camp26-slot-btn.is-active span {
+  color: var(--cp-on-accent);
+}
+
+/* ---------- UPGRADED 5-COL DEAL GRID & CARDS ---------- */
+.camp26-deals-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.camp26-deal-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.88rem;
+  overflow: hidden;
+  background: var(--cp-card-bg);
+  color: var(--cp-card-ink);
+  border: 1px solid var(--cp-line);
+  text-decoration: none;
+  box-shadow: 0 6px 18px -14px rgba(0, 0, 0, 0.35);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.camp26-deal-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cp-accent);
+  box-shadow: 0 16px 32px -18px rgba(0, 0, 0, 0.45);
+}
+.camp26-deal-media {
+  position: relative;
+  aspect-ratio: 1;
+  background: rgba(148, 163, 184, 0.1);
+  overflow: hidden;
+}
+.camp26-deal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+.camp26-deal-card:hover .camp26-deal-media img {
+  transform: scale(1.06);
+}
+.camp26-deal-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--cp-card-muted);
+}
+.camp26-deal-discount {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.2rem 0.52rem;
+  border-radius: 0.4rem;
+  background: linear-gradient(180deg, #ff5d67 0%, #ee2d24 100%);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 880;
+  box-shadow: 0 4px 12px rgba(238, 45, 36, 0.42);
+}
+.camp26-deal-trust {
+  position: absolute;
+  bottom: 0.45rem;
+  left: 0.45rem;
+  padding: 0.16rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #047857;
+  font-size: 0.68rem;
+  font-weight: 820;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+.camp26-deal-body {
+  padding: 0.72rem 0.76rem 0.82rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  flex: 1;
+}
+.camp26-deal-shop {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  color: var(--cp-card-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.camp26-deal-name {
+  margin: 0 !important;
+  font-size: 0.84rem !important;
+  font-weight: 700 !important;
+  color: var(--cp-card-ink) !important;
+  line-height: 1.32 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.camp26-deal-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.camp26-deal-prices strong {
+  font-size: 1.04rem;
+  font-weight: 880;
+  color: #ff424e;
+  font-variant-numeric: tabular-nums;
+}
+.camp26-page[data-campaign-skin='MIDNIGHT_GOLD'] .camp26-deal-prices strong {
+  color: #f5c969;
+}
+.camp26-deal-prices s {
+  font-size: 0.74rem;
+  color: var(--cp-card-muted);
+  font-variant-numeric: tabular-nums;
+}
+.camp26-deal-eta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.68rem;
+  font-weight: 660;
+  color: #10b981;
+}
+.camp26-deal-bar {
+  position: relative;
+  height: 1.28rem;
+  border-radius: 999px;
+  background: var(--cp-bar-track);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.camp26-deal-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background-color: var(--cp-bar-fill);
+}
+.camp26-deal-bar.is-upcoming .camp26-deal-bar-fill {
+  background-color: #0752c7;
+}
+.camp26-deal-bar.is-hot .camp26-deal-bar-fill {
+  background-color: #c81e2b;
+}
+.camp26-deal-bar span {
+  position: relative;
+  z-index: 1;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+}
+.camp26-deal-cta {
+  margin-top: 0.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.42rem 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--cp-accent) 0%, var(--cp-accent-2) 100%);
+  color: var(--cp-on-accent);
+  font-size: 0.75rem;
+  font-weight: 820;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+/* ---------- SUPER BRAND / PARTICIPATING SHOPS SPOTLIGHT ---------- */
+.camp26-brands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 0.95rem;
+}
+.camp26-brand-card {
+  padding: 1rem;
+  border-radius: 0.95rem;
+  background: var(--cp-card-bg);
+  color: var(--cp-card-ink);
+  border: 1px solid var(--cp-line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+.camp26-brand-card:hover,
+.camp26-brand-card.is-selected {
+  transform: translateY(-2px);
+  border-color: var(--cp-accent);
+}
+.camp26-brand-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.camp26-brand-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--cp-line);
+  background: var(--cp-surface-alt);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--cp-accent);
+}
+.camp26-brand-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.camp26-brand-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+.camp26-brand-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.camp26-brand-ai {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #059669;
+  background: rgba(16, 185, 129, 0.14);
+  padding: 0.1rem 0.42rem;
+  border-radius: 999px;
+}
+.camp26-brand-info h3 {
+  margin: 0 !important;
+  font-size: 0.92rem !important;
+  font-weight: 820 !important;
+  color: var(--cp-card-ink) !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.camp26-brand-info p {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--cp-card-muted);
+}
+.camp26-brand-info p strong {
+  color: var(--cp-card-ink);
+}
+.camp26-brand-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+.camp26-brand-filter-btn {
+  padding: 0.4rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--cp-line);
+  background: var(--cp-accent-soft);
+  color: var(--cp-accent);
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 780;
+  cursor: pointer;
+}
+.camp26-brand-filter-btn.is-active {
+  background: linear-gradient(180deg, var(--cp-accent) 0%, var(--cp-accent-2) 100%);
+  color: var(--cp-on-accent);
+  border-color: transparent;
+}
+.camp26-brand-visit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.76rem;
+  font-weight: 780;
+  color: var(--cp-card-ink);
+  text-decoration: none;
+}
+.camp26-brand-visit-link:hover {
+  color: var(--cp-accent);
+}
+
+/* ---------- DEAL FILTER TOOLBAR & EMPTY STATE ---------- */
+.camp26-filter-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--cp-line);
+}
+.camp26-filter-row,
+.camp26-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.camp26-filter-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  font-weight: 740;
+  color: var(--cp-ink);
+}
+.camp26-filter-title svg {
+  color: var(--cp-accent);
+}
+.camp26-filter-pills,
+.camp26-price-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+.camp26-filter-pill,
+.camp26-price-pill {
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--cp-line);
+  background: var(--cp-surface-alt);
+  color: var(--cp-ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 740;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+.camp26-price-pill {
+  padding: 0.32rem 0.78rem;
+  font-size: 0.75rem;
+}
+.camp26-filter-pill:hover,
+.camp26-price-pill:hover {
+  border-color: var(--cp-accent);
+}
+.camp26-filter-pill.is-active,
+.camp26-price-pill.is-active {
+  background: linear-gradient(180deg, var(--cp-accent) 0%, var(--cp-accent-2) 100%);
+  border-color: transparent;
+  color: var(--cp-on-accent);
+}
+.camp26-mall-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 760;
+  color: var(--cp-ink);
+  cursor: pointer;
+}
+.camp26-mall-check svg {
+  color: var(--cp-accent);
+}
+.camp26-price-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 740;
+  color: var(--cp-muted);
+}
+.camp26-active-shop-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--cp-accent);
+  background: var(--cp-accent-soft);
+  color: var(--cp-accent);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 780;
+  cursor: pointer;
+}
+.camp26-clear-filters {
+  border: 0;
+  background: transparent;
+  color: var(--cp-accent);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.camp26-empty-box {
+  padding: 2.2rem 1.25rem;
+  border-radius: 0.9rem;
+  background: var(--cp-surface-alt);
+  border: 1px dashed var(--cp-line);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--cp-ink);
+}
+.camp26-empty-box svg {
+  color: var(--cp-accent);
+}
+.camp26-empty-box h4 {
+  margin: 0 !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  color: var(--cp-ink) !important;
+}
+.camp26-empty-box p {
+  margin: 0;
+  max-width: 30rem;
+  font-size: 0.84rem;
+  color: var(--cp-muted);
+}
+.camp26-empty-actions {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.4rem;
+}
+
+/* ---------- FULL MIXI FOOTER ---------- */
+.camp26-footer {
+  margin-top: auto;
+  background: #ffffff;
+  color: #0f172a;
+  border-top: 1px solid #e2e8f0;
+}
+html[data-theme='dark'] .camp26-footer,
+.camp26-page[data-campaign-skin='MIDNIGHT_GOLD'] .camp26-footer {
+  background: #0d111c;
+  color: #f1f5f9;
+  border-top-color: rgba(245, 201, 105, 0.2);
+}
+.camp26-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.5fr) repeat(3, minmax(150px, 1fr));
+  gap: 2rem;
+  padding-block: 2.25rem;
+}
+.camp26-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.camp26-footer-brand p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #475569;
+}
+html[data-theme='dark'] .camp26-footer-brand p,
+.camp26-page[data-campaign-skin='MIDNIGHT_GOLD'] .camp26-footer-brand p {
+  color: #94a3b8;
+}
+.camp26-footer-trust {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+  font-weight: 740;
+  color: #0a68ff;
+}
+.camp26-footer-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+.camp26-footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.camp26-footer-col h4 {
+  margin: 0 0 0.25rem !important;
+  font-size: 0.88rem !important;
+  font-weight: 820 !important;
+  color: inherit !important;
+}
+.camp26-footer-col a {
+  font-size: 0.82rem;
+  color: #475569;
+  text-decoration: none;
+}
+html[data-theme='dark'] .camp26-footer-col a,
+.camp26-page[data-campaign-skin='MIDNIGHT_GOLD'] .camp26-footer-col a {
+  color: #94a3b8;
+}
+.camp26-footer-col a:hover {
+  color: #0a68ff;
+}
+.camp26-footer-bottom {
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  padding-block: 0.9rem;
+  font-size: 0.76rem;
+  color: #64748b;
+}
+.camp26-footer-bottom .camp26-wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- FLOATING RIGHT UTILITY STACK ---------- */
+.camp26-float-stack {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.camp26-float-btn {
+  width: 58px;
+  padding: 8px 4px;
+  border-radius: 16px;
+  border: 1px solid var(--cp-line);
+  background: var(--cp-surface);
+  color: var(--cp-ink);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  font: inherit;
+  font-size: 0.64rem;
+  font-weight: 780;
+  cursor: pointer;
+  transition: transform 150ms ease, border-color 150ms ease;
+}
+.camp26-float-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--cp-accent);
+}
+.camp26-float-btn.is-ai {
+  background: linear-gradient(180deg, #1d76ff 0%, #0a58e6 100%);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+}
+.camp26-float-btn.is-ai img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-camp-hero-bg,
+  .camp26-hero-bg-img,
+  .home-camp-hero-shimmer::after,
+  .home-camp-badge::after,
+  .home-camp-cta::after,
+  .home-camp-bokeh span,
+  .home-camp-live-dot,
+  .home-camp-cd-box.is-sec,
+  .camp26-cd-box.is-sec,
+  .camp-marquee-track,
+  .home-flash-bolt,
+  .flash-deal-bar-fill,
+  .camp26-deal-bar-fill,
+  .flash-deal-card {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 86rem) {
+  .camp26-float-stack {
+    right: 8px;
+    bottom: 14px;
+  }
+  .camp26-float-btn {
+    width: 48px;
+    padding: 6px 3px;
+    font-size: 0.6rem;
+  }
+  .camp26-float-btn.is-ai img {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+@media (max-width: 68rem) {
+  .flash-deals-grid,
+  .camp26-deals-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .camp26-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 52rem) {
+  .flash-deals-grid,
+  .camp26-deals-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .camp26-promo-grid.is-cols-2,
+  .camp26-promo-grid.is-cols-3 {
+    grid-template-columns: 1fr;
+  }
+  .home-camp-switcher {
+    display: none;
+  }
+}
+@media (max-width: 40rem) {
+  .flash-deals-grid,
+  .camp26-deals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .camp26-voucher-grid {
+    grid-template-columns: 1fr;
+  }
+  .camp26-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .camp26-hero-editorial {
+    min-height: 16rem;
+    padding: 1.25rem;
+  }
+  .camp26-promo-copy {
+    max-width: 100%;
+  }
+  .camp-ribbon-plate-stage {
+    padding: 0.55rem 1.4rem;
+    min-height: 64px;
+  }
+  .camp26-float-stack {
+    right: 10px;
+    bottom: 14px;
+  }
+  .home-camp-hero {
+    min-height: 12.5rem;
+    padding: 1.15rem;
+  }
+}

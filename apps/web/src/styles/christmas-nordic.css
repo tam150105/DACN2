@@ -1,0 +1,497 @@
+/* ============================================================================
+ * MIXI Winter 2026 — Nordic Frost Christmas Atmosphere (Light & Dark Mode)
+ * Brand Identity: MIXI Royal Blue (#0b57d0) × Champagne Gold (#f59e0b)
+ *                 × Velvet Crimson (#c81e3a) × Deep Pine (#14532d)
+ * ========================================================================== */
+
+/* ---------- 1. 60fps Multi-Depth Crystal Snowfall Canvas ---------- */
+.mixi-snow-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+/* ---------- 2. Nordic Midnight Christmas Countdown Top Ribbon ---------- */
+.xmas-top-ribbon {
+  position: relative;
+  z-index: 42;
+  background: linear-gradient(90deg, #091d42 0%, #0b3c8a 46%, #0c4b5c 100%);
+  color: #f8fafc;
+  border-bottom: 1px solid rgba(186, 230, 253, 0.22);
+}
+
+.xmas-top-ribbon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding-block: 5px;
+  flex-wrap: wrap;
+}
+
+.xmas-ribbon-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.xmas-ribbon-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #fde68a;
+}
+
+.xmas-ribbon-brand strong {
+  font-weight: 800;
+}
+
+.xmas-spin-soft {
+  color: #bae6fd;
+  animation: xmasSlowSpin 14s linear infinite;
+}
+
+@keyframes xmasSlowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.xmas-ribbon-delivery {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(110, 231, 183, 0.32);
+  color: #d1fae5;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.xmas-ribbon-center {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.xmas-cd-label {
+  font-weight: 600;
+  color: #dbeafe;
+}
+
+.xmas-cd-label.is-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.xmas-cd-units {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.xmas-cd-day {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(253, 230, 138, 0.36);
+  color: #fde68a;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.xmas-cd-sep {
+  color: rgba(186, 230, 253, 0.6);
+}
+
+.xmas-cd-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.xmas-cd-colon {
+  color: #fde68a;
+  font-weight: 700;
+}
+
+.xmas-ribbon-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xmas-ribbon-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 230, 138, 0.65);
+  background: #f59e0b;
+  color: #0f172a;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.xmas-ribbon-cta:hover {
+  background: #fbbf24;
+  transform: translateY(-1px);
+}
+
+.xmas-effects-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 230, 253, 0.32);
+  background: rgba(255, 255, 255, 0.1);
+  color: #e0f2fe;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.xmas-effects-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(186, 230, 253, 0.56);
+}
+
+.xmas-effects-toggle.is-on {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(125, 211, 252, 0.52);
+  color: #ffffff;
+}
+
+/* ---------- 3. Header Bottom Fairy Lights & Interactive Pine Ornaments ---------- */
+.xmas-lights-garland {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 22px;
+  pointer-events: none;
+  z-index: 39;
+  overflow: visible;
+}
+
+.xmas-garland-wire {
+  width: 100%;
+  height: 22px;
+  display: block;
+  color: rgba(20, 83, 45, 0.34);
+}
+
+.xmas-bulbs-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.xmas-bulb {
+  position: absolute;
+  width: 6.5px;
+  height: 8.5px;
+  border-radius: 3.5px 3.5px 4.5px 4.5px;
+  transform: translateX(-50%);
+  animation-name: xmasBulbTwinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.xmas-bulb::before {
+  content: '';
+  position: absolute;
+  top: -2.5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 2.5px;
+  border-radius: 1px;
+  background: #14532d;
+}
+
+.xmas-bulb.is-gold {
+  background: #f59e0b;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.62);
+}
+
+.xmas-bulb.is-ice {
+  background: #0ea5e9;
+  box-shadow: 0 2px 8px rgba(14, 165, 233, 0.55);
+}
+
+.xmas-bulb.is-crimson {
+  background: #dc2626;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.54);
+}
+
+.xmas-bulb.is-warm {
+  background: #eab308;
+  box-shadow: 0 2px 8px rgba(234, 179, 8, 0.58);
+}
+
+@keyframes xmasBulbTwinkle {
+  0%, 100% {
+    opacity: 0.96;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: translateX(-50%) scale(0.86);
+  }
+}
+
+/* Interactive Pine Sprig + Hanging Bauble Corners */
+.xmas-corner-ornament {
+  position: absolute;
+  top: -2px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  transform-origin: top center;
+  transition: filter 160ms ease;
+}
+
+.xmas-corner-ornament svg {
+  display: block;
+  width: 88px;
+  height: 48px;
+  overflow: visible;
+}
+
+.xmas-corner-ornament.is-left {
+  left: 2px;
+}
+
+.xmas-corner-ornament.is-right {
+  right: 2px;
+}
+
+.xmas-corner-ornament:hover {
+  filter: drop-shadow(0 4px 10px rgba(11, 87, 208, 0.24));
+}
+
+.xmas-bauble-pendulum {
+  animation: xmasGentleSway 4.8s ease-in-out infinite;
+}
+
+.xmas-bauble-mini {
+  animation: xmasGentleSway 3.9s ease-in-out -1.2s infinite;
+}
+
+.xmas-corner-ornament.is-jingled .xmas-bauble-pendulum {
+  animation: xmasJingleSwing 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.xmas-corner-ornament.is-jingled .xmas-bauble-mini {
+  animation: xmasJingleSwing 1.15s cubic-bezier(0.22, 1, 0.36, 1) 60ms forwards;
+}
+
+@keyframes xmasGentleSway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3.2deg); }
+}
+
+@keyframes xmasJingleSwing {
+  0%   { transform: rotate(0deg); }
+  18%  { transform: rotate(15deg); }
+  38%  { transform: rotate(-12deg); }
+  58%  { transform: rotate(8deg); }
+  78%  { transform: rotate(-4deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ---------- 4. Homepage Ambient Nordic Frost Canvas & Section Frost Caps ---------- */
+.tiki-home.is-xmas-active {
+  background-image:
+    radial-gradient(ellipse 84% 460px at 50% 0%, rgba(186, 230, 253, 0.42), rgba(219, 234, 254, 0.16) 56%, transparent 100%);
+  background-repeat: no-repeat;
+}
+
+.tiki-home.is-xmas-active .tiki-header {
+  box-shadow: 0 1px 0 rgba(59, 130, 246, 0.18);
+}
+
+.tiki-home.is-xmas-active .tiki-main {
+  padding-top: 24px;
+}
+
+.xmas-frosted-card {
+  position: relative;
+}
+
+.tiki-home.is-xmas-active .xmas-frosted-card {
+  border-color: rgba(59, 130, 246, 0.22);
+}
+
+.xmas-frost-cap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 16px;
+  pointer-events: none;
+  z-index: 6;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.xmas-frost-edge {
+  position: absolute;
+  top: 0;
+  color: rgba(219, 234, 254, 0.88);
+  filter: drop-shadow(0 1px 2px rgba(59, 130, 246, 0.16));
+}
+
+.xmas-frost-edge.is-left {
+  left: 0;
+}
+
+.xmas-frost-edge.is-right {
+  right: 0;
+}
+
+.xmas-frost-cap.is-hero .xmas-frost-edge {
+  color: rgba(255, 255, 255, 0.82);
+  filter: drop-shadow(0 2px 4px rgba(11, 87, 208, 0.18));
+}
+
+/* ---------- 5. Dark Mode — Winter Midnight Sky & Luminous Fairy Lights ---------- */
+html[data-theme='dark'] .xmas-top-ribbon {
+  background: linear-gradient(90deg, #06132b 0%, #0b2d68 48%, #0a3642 100%);
+  border-bottom-color: rgba(125, 211, 252, 0.24);
+}
+
+html[data-theme='dark'] .tiki-home.is-xmas-active {
+  background-image:
+    radial-gradient(ellipse 80% 480px at 50% 0%, rgba(14, 116, 144, 0.26), rgba(29, 78, 216, 0.18) 54%, transparent 100%);
+}
+
+html[data-theme='dark'] .tiki-home.is-xmas-active .tiki-header {
+  box-shadow: 0 1px 0 rgba(125, 211, 252, 0.2);
+}
+
+html[data-theme='dark'] .xmas-garland-wire {
+  color: rgba(148, 163, 184, 0.36);
+}
+
+html[data-theme='dark'] .xmas-bulb.is-gold {
+  background: #fde68a;
+  box-shadow: 0 0 10px rgba(253, 230, 138, 0.85), 0 2px 12px rgba(245, 158, 11, 0.72);
+}
+
+html[data-theme='dark'] .xmas-bulb.is-ice {
+  background: #7dd3fc;
+  box-shadow: 0 0 10px rgba(125, 211, 252, 0.82);
+}
+
+html[data-theme='dark'] .xmas-bulb.is-crimson {
+  background: #fb7185;
+  box-shadow: 0 0 10px rgba(244, 63, 94, 0.8);
+}
+
+html[data-theme='dark'] .xmas-bulb.is-warm {
+  background: #fef9c3;
+  box-shadow: 0 0 10px rgba(254, 240, 138, 0.82);
+}
+
+html[data-theme='dark'] .tiki-home.is-xmas-active .xmas-frosted-card {
+  border-color: rgba(125, 211, 252, 0.24);
+}
+
+html[data-theme='dark'] .xmas-frost-edge {
+  color: rgba(186, 230, 253, 0.24);
+  filter: drop-shadow(0 1px 4px rgba(56, 189, 248, 0.24));
+}
+
+html[data-theme='dark'] .xmas-frost-cap.is-hero .xmas-frost-edge {
+  color: rgba(224, 242, 254, 0.36);
+}
+
+/* ---------- 6. Responsive & Reduced Motion ---------- */
+@media (max-width: 1220px) {
+  .xmas-corner-ornament {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .xmas-ribbon-delivery {
+    display: none;
+  }
+
+  .xmas-top-ribbon-inner {
+    justify-content: center;
+    gap: 8px 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  .xmas-cd-label {
+    display: none;
+  }
+
+  .xmas-ribbon-cta {
+    display: none;
+  }
+
+  .xmas-lights-garland {
+    height: 16px;
+  }
+
+  .xmas-garland-wire {
+    height: 16px;
+  }
+
+  .tiki-home.is-xmas-active .tiki-main {
+    padding-top: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mixi-snow-canvas {
+    display: none !important;
+  }
+
+  .xmas-spin-soft,
+  .xmas-bulb,
+  .xmas-bauble-pendulum,
+  .xmas-bauble-mini {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,1383 @@
+/* ============================================================================
+ * MIXI Seller Center — AI Intelligence Suite (Inventory, Listing Doctor, Radar)
+ * Unified with MIXI Royal Blue Buyer & Campaign Wizard Design System
+ * - Impeccable + Unslop + UI UX Pro Max craft floor
+ * - >= 12px font floor, >= 4.5:1 WCAG AA contrast, tabular-nums
+ * - Flat surface hierarchy, explicit property transitions, Light + Dark parity
+ * ========================================================================== */
+
+.sai-root {
+  /* Inherited shared --scw-* tokens so .scw-card / .scw-btn-* / .scw-input work natively */
+  --scw-bg: #f5f7fb;
+  --scw-surface: #ffffff;
+  --scw-surface-soft: #f3f6fc;
+  --scw-surface-tint: #eff6ff;
+  --scw-ink: #0f172a;
+  --scw-muted: #475569;
+  --scw-line: #dce7f5;
+  --scw-blue: #0b57d0;
+  --scw-blue-hover: #0946ab;
+  --scw-blue-text: #0752c7;
+  --scw-safe: #047857;
+  --scw-safe-soft: #ecfdf5;
+  --scw-warn: #b45309;
+  --scw-warn-soft: #fffbeb;
+  --scw-danger: #c81e2b;
+  --scw-danger-soft: #fef2f2;
+
+  /* Suite-specific semantic & chart tokens */
+  --sai-surface: var(--scw-surface);
+  --sai-surface-soft: var(--scw-surface-soft);
+  --sai-surface-tint: var(--scw-surface-tint);
+  --sai-ink: var(--scw-ink);
+  --sai-muted: var(--scw-muted);
+  --sai-line: var(--scw-line);
+  --sai-blue: var(--scw-blue);
+  --sai-blue-text: var(--scw-blue-text);
+  --sai-safe: var(--scw-safe);
+  --sai-safe-soft: var(--scw-safe-soft);
+  --sai-warn: var(--scw-warn);
+  --sai-warn-soft: var(--scw-warn-soft);
+  --sai-danger: var(--scw-danger);
+  --sai-danger-soft: var(--scw-danger-soft);
+  --sai-chart-line: #0b57d0;
+  --sai-chart-area: rgba(11, 87, 208, 0.16);
+  --sai-chart-base: #64748b;
+  --sai-chart-base-area: rgba(100, 116, 139, 0.14);
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 32px;
+  color: var(--sai-ink);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+html[data-theme='dark'] .sai-root,
+[data-astryx-theme='dark'] .sai-root {
+  --scw-bg: #080e1d;
+  --scw-surface: #0f172a;
+  --scw-surface-soft: #162138;
+  --scw-surface-tint: rgba(59, 130, 246, 0.18);
+  --scw-ink: #f8fafc;
+  --scw-muted: #cbd5e1;
+  --scw-line: #22304a;
+  --scw-blue: #1d4ed8;
+  --scw-blue-hover: #1e40af;
+  --scw-blue-text: #93c5fd;
+  --scw-safe: #34d399;
+  --scw-safe-soft: rgba(16, 185, 129, 0.16);
+  --scw-warn: #fbbf24;
+  --scw-warn-soft: rgba(245, 158, 11, 0.16);
+  --scw-danger: #fb7185;
+  --scw-danger-soft: rgba(244, 63, 94, 0.16);
+
+  --sai-chart-line: #60a5fa;
+  --sai-chart-area: rgba(96, 165, 250, 0.22);
+  --sai-chart-base: #94a3b8;
+  --sai-chart-base-area: rgba(148, 163, 184, 0.16);
+}
+
+.sai-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sai-text-blue {
+  color: var(--sai-blue-text);
+}
+
+.sai-title-icon-blue {
+  vertical-align: -3px;
+  margin-right: 4px;
+  color: var(--sai-blue-text);
+}
+
+.sai-title-icon-danger {
+  vertical-align: -3px;
+  margin-right: 4px;
+  color: var(--sai-danger);
+}
+
+/* ============================================================================
+ * TOP 4 WAREHOUSE HEALTH KPI FILTER CARDS (INVENTORY)
+ * ========================================================================== */
+
+.sai-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sai-kpi-card {
+  text-align: left;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--sai-line);
+  background: var(--sai-surface);
+  color: var(--sai-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.sai-kpi-card:hover {
+  border-color: var(--sai-blue);
+  background: var(--sai-surface-soft);
+}
+
+.sai-kpi-card.is-active {
+  border-color: var(--sai-blue);
+  background: var(--sai-surface-tint);
+}
+
+.sai-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sai-kpi-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sai-ink);
+}
+
+.sai-chip-active {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sai-blue);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sai-kpi-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-kpi-value strong {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--sai-ink);
+}
+
+.sai-kpi-card.is-danger .sai-kpi-value strong {
+  color: var(--sai-danger);
+}
+
+.sai-kpi-card.is-warn .sai-kpi-value strong {
+  color: var(--sai-warn);
+}
+
+.sai-kpi-card.is-safe .sai-kpi-value strong {
+  color: var(--sai-safe);
+}
+
+.sai-kpi-card.is-info .sai-kpi-value strong {
+  color: var(--sai-blue-text);
+}
+
+.sai-kpi-value span {
+  font-size: 12.5px;
+  color: var(--sai-muted);
+  font-weight: 500;
+}
+
+.sai-kpi-hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--sai-muted);
+}
+
+/* ============================================================================
+ * CLEAN 2-TASK SEGMENTED SUB-TABS (INVENTORY & DOCTOR)
+ * ========================================================================== */
+
+.sai-subtabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 14px;
+  border: 1px solid var(--sai-line);
+  background: var(--sai-surface);
+  align-self: flex-start;
+}
+
+.sai-subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--sai-muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sai-subtab-btn:hover {
+  background: var(--sai-surface-soft);
+  color: var(--sai-ink);
+}
+
+.sai-subtab-btn.is-active,
+.sai-subtab-btn.is-active:hover {
+  background: var(--sai-blue);
+  color: #ffffff;
+}
+
+.sai-subtab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--sai-surface-soft);
+  color: var(--sai-ink);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-subtab-btn.is-active .sai-subtab-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+/* ============================================================================
+ * SHARED GRIDS, BADGES, THUMBNAILS & CALLOUTS
+ * ========================================================================== */
+
+.sai-grid-2col {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.sai-grid-2col.is-simulate {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+}
+
+.sai-grid-2col.is-radar {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+}
+
+.sai-stack-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.sai-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-status-badge.is-safe {
+  background: var(--sai-safe-soft);
+  color: var(--sai-safe);
+}
+
+.sai-status-badge.is-warn {
+  background: var(--sai-warn-soft);
+  color: var(--sai-warn);
+}
+
+.sai-status-badge.is-danger {
+  background: var(--sai-danger-soft);
+  color: var(--sai-danger);
+}
+
+.sai-status-badge.is-info {
+  background: var(--sai-surface-tint);
+  color: var(--sai-blue-text);
+}
+
+.sai-status-badge.is-neutral {
+  background: var(--sai-surface-soft);
+  color: var(--sai-muted);
+}
+
+.sai-tech-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: var(--sai-surface-tint);
+  color: var(--sai-blue-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--sai-surface-soft);
+  color: var(--sai-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.sai-thumb.is-lg {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+
+.sai-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sai-empty-callout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+  color: var(--sai-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.sai-empty-callout svg {
+  color: var(--sai-safe);
+  flex: none;
+}
+
+/* ============================================================================
+ * INVENTORY TAB — BUDGET PLANNER, TABLE, SEARCHABLE SKU LIST & SIMULATOR
+ * ========================================================================== */
+
+.sai-budget-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sai-budget-bar .scw-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.sai-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sai-preset-chip {
+  min-height: 34px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--sai-line);
+  background: var(--sai-surface-soft);
+  color: var(--sai-ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.sai-preset-chip:hover {
+  border-color: var(--sai-blue);
+  color: var(--sai-blue-text);
+}
+
+.sai-preset-chip.is-active {
+  background: var(--sai-blue);
+  border-color: var(--sai-blue);
+  color: #ffffff;
+}
+
+.sai-capital-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--sai-surface-tint);
+  font-size: 13px;
+  color: var(--sai-muted);
+}
+
+.sai-capital-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sai-capital-summary strong {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--sai-blue-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sai-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sai-table th {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--sai-line);
+  color: var(--sai-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sai-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--sai-line);
+  vertical-align: middle;
+}
+
+.sai-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.sai-table .is-num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-table-name {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sai-ink);
+  line-height: 1.35;
+}
+
+.sai-table-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-qty-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--sai-safe-soft);
+  color: var(--sai-safe);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sai-money-cell {
+  font-weight: 700;
+  color: var(--sai-ink);
+}
+
+/* Search & SKU List */
+.sai-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--sai-line);
+  background: var(--sai-surface-soft);
+  color: var(--sai-muted);
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.sai-search-box:focus-within {
+  border-color: var(--sai-blue);
+  background: var(--sai-surface);
+}
+
+.sai-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sai-ink);
+  font: inherit;
+  font-size: 13.5px;
+  outline: none;
+}
+
+.sai-sku-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.sai-sku-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+  transition: background-color 140ms ease;
+}
+
+.sai-sku-row.is-selected {
+  background: var(--sai-surface-tint);
+}
+
+.sai-sku-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sai-sku-copy strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sai-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sai-sku-copy span {
+  font-size: 12px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-sku-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.sai-link-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--sai-line);
+  background: var(--sai-surface);
+  color: var(--sai-blue-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.sai-link-action:hover {
+  border-color: var(--sai-blue);
+  background: var(--sai-surface-tint);
+}
+
+/* Sub-tab 2: Simulator & Combos */
+.sai-full-select {
+  width: 100%;
+  min-height: 40px;
+  font-size: 13.5px;
+}
+
+.sai-slider-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sai-slider-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+}
+
+.sai-slider-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--sai-muted);
+}
+
+.sai-slider-top strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--sai-blue-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-slider-card input[type='range'] {
+  width: 100%;
+  accent-color: var(--sai-blue);
+  cursor: pointer;
+}
+
+.sai-slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-chart-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sai-chart-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sai-chart-title strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--sai-ink);
+}
+
+.sai-updating-tag {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sai-blue-text);
+}
+
+.sai-verdict {
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.sai-verdict.is-safe {
+  background: var(--sai-surface-tint);
+  color: var(--sai-ink);
+}
+
+.sai-verdict.is-warn {
+  background: var(--sai-warn-soft);
+  color: var(--sai-warn);
+  font-weight: 600;
+}
+
+.sai-chart-frame {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+}
+
+.sai-fan-svg {
+  width: 100%;
+  height: 176px;
+  display: block;
+}
+
+.sai-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+  color: var(--sai-muted);
+}
+
+.sai-chart-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sai-legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+}
+
+.sai-legend-swatch.is-line {
+  background: var(--sai-chart-line);
+}
+
+.sai-legend-swatch.is-dashed {
+  background: transparent;
+  border-top: 2px dashed var(--sai-chart-base);
+  height: 0;
+}
+
+.sai-legend-swatch.is-area {
+  height: 10px;
+  border-radius: 3px;
+  background: var(--sai-chart-area);
+}
+
+.sai-combo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sai-combo-row {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sai-combo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sai-combo-discount {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--sai-blue-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-combo-pair {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sai-ink);
+  line-height: 1.4;
+}
+
+.sai-combo-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--sai-muted);
+}
+
+/* ============================================================================
+ * LISTING DOCTOR TAB — MASTER-DETAIL + EDITABLE REVIEW REPLIES
+ * ========================================================================== */
+
+.sai-master-detail {
+  display: grid;
+  grid-template-columns: minmax(290px, 0.88fr) minmax(0, 1.38fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.sai-master-col {
+  position: sticky;
+  top: 76px;
+}
+
+.sai-master-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sai-master-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 540px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.sai-master-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  background: var(--sai-surface-soft);
+  color: var(--sai-ink);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.sai-master-item:hover {
+  border-color: var(--sai-line);
+}
+
+.sai-master-item.is-selected {
+  border-color: var(--sai-blue);
+  background: var(--sai-surface-tint);
+}
+
+.sai-master-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sai-master-copy strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sai-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sai-master-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--sai-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-master-meta b {
+  color: var(--sai-blue-text);
+}
+
+.sai-gain-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--sai-safe-soft);
+  color: var(--sai-safe);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.sai-detail-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sai-detail-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sai-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sai-pillar-cell {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sai-pillar-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--sai-ink);
+}
+
+.sai-pillar-top strong {
+  font-weight: 800;
+  color: var(--sai-blue-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-bar-track {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--sai-line);
+  overflow: hidden;
+}
+
+.sai-bar-track.is-bench {
+  overflow: visible;
+}
+
+.sai-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sai-blue);
+  transition: width 220ms ease;
+}
+
+.sai-fix-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sai-fix-row {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sai-fix-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sai-fix-head strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--sai-ink);
+}
+
+.sai-fix-preview {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--sai-muted);
+  white-space: pre-line;
+}
+
+.sai-fix-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.sai-btn-done {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 16px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--sai-safe-soft);
+  color: var(--sai-safe);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: default;
+}
+
+/* Reviews Sub-Tab */
+.sai-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sai-review-row {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--sai-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sai-review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sai-review-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--sai-ink);
+}
+
+.sai-star-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sai-warn-soft);
+  color: var(--sai-warn);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-review-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sai-review-quote {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--sai-surface);
+  color: var(--sai-ink);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.sai-reply-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sai-reply-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sai-reply-label-row label {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--sai-ink);
+}
+
+.sai-reset-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--sai-blue-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sai-reset-link:hover {
+  text-decoration: underline;
+}
+
+/* ============================================================================
+ * COMPETITIVE RADAR TAB — ROYAL BLUE CHART, ACTIONS & 8-AXIS COMPARISON
+ * ========================================================================== */
+
+.sai-radar-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--sai-surface-soft);
+}
+
+.sai-radar-svg {
+  width: 100%;
+  max-width: 400px;
+  max-height: 272px;
+  display: block;
+}
+
+.sai-price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sai-price-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--sai-surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sai-price-box span {
+  font-size: 12px;
+  color: var(--sai-muted);
+}
+
+.sai-price-box strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--sai-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-sw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sai-sw-box {
+  padding: 14px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sai-sw-box.is-strength {
+  background: var(--sai-safe-soft);
+}
+
+.sai-sw-box.is-weakness {
+  background: var(--sai-danger-soft);
+}
+
+.sai-sw-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.sai-sw-box.is-strength .sai-sw-head {
+  color: var(--sai-safe);
+}
+
+.sai-sw-box.is-weakness .sai-sw-head {
+  color: var(--sai-danger);
+}
+
+.sai-sw-box ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sai-sw-box li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--sai-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-sw-box.is-strength li b {
+  color: var(--sai-safe);
+}
+
+.sai-sw-box.is-weakness li b {
+  color: var(--sai-danger);
+}
+
+.sai-sw-empty {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--sai-muted);
+}
+
+.sai-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sai-radar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sai-radar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sai-radar-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sai-radar-item-label {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--sai-ink);
+}
+
+.sai-radar-item-nums {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sai-radar-item-nums strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--sai-ink);
+}
+
+.sai-delta-text {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sai-delta-text.is-pos {
+  color: var(--sai-safe);
+}
+
+.sai-delta-text.is-neg {
+  color: var(--sai-danger);
+}
+
+.sai-delta-text.is-neutral {
+  color: var(--sai-muted);
+}
+
+.sai-bench-marker {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--sai-ink);
+  transform: translateX(-50%);
+}
+
+/* Focus rings & Reduced motion */
+.sai-root :focus-visible {
+  outline: 2px solid var(--sai-blue);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1120px) {
+  .sai-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sai-grid-2col,
+  .sai-grid-2col.is-simulate,
+  .sai-grid-2col.is-radar,
+  .sai-master-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sai-master-col {
+    position: static;
+  }
+}
+
+@media (max-width: 720px) {
+  .sai-kpi-grid,
+  .sai-slider-grid,
+  .sai-pillars-grid,
+  .sai-price-grid,
+  .sai-sw-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sai-budget-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sai-sku-row {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sai-root * {
+    transition: none !important;
+  }
+}

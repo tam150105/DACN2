@@ -1,0 +1,1369 @@
+/* ==========================================================================
+   Zendo (Muala.me) — 2026 Modern Dark Mode
+   Palette: 3-Layer Midnight Slate (#0b1120 -> #111827 -> #1e293b) + Electric Blue (#3b82f6)
+   Transition: View Transitions API Circular Ripple Expansion (520ms)
+   ========================================================================== */
+
+/* ---------- 1. View Transitions API (Circular Ripple from toggle button) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* ---------- 2. Theme Toggle Button (Light & Dark) ---------- */
+.zendo-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border, #dce7f5);
+  background: var(--surface, #ffffff);
+  color: var(--ink-soft, #1e293b);
+  font-family: var(--font-sans, 'Be Vietnam Pro', system-ui, sans-serif);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease;
+}
+
+.zendo-theme-toggle.is-compact {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+}
+
+.zendo-theme-toggle.has-label {
+  padding: 0 13px;
+}
+
+.zendo-theme-toggle:hover {
+  border-color: var(--brand-rose, #2563eb);
+  color: var(--brand-rose, #2563eb);
+  background: var(--brand-rose-soft, #eff6ff);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14);
+}
+
+.zendo-theme-toggle:active {
+  transform: scale(0.95);
+}
+
+.zendo-theme-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zendo-theme-toggle:hover .zendo-theme-toggle-icon {
+  transform: rotate(18deg) scale(1.06);
+}
+
+html[data-theme='dark'] .zendo-theme-toggle {
+  background: rgba(30, 41, 59, 0.78);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #fbbf24;
+}
+
+html[data-theme='dark'] .zendo-theme-toggle:hover {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #fde68a;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.22);
+}
+
+/* ---------- 3. Core 2026 Dark Mode Semantic Tokens ---------- */
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* 3-Layer Tonal Elevation (Midnight Slate) */
+  --canvas: #0b1120;
+  --surface: #111827;
+  --surface-elevated: #1e293b;
+  --surface-muted: #162033;
+
+  /* Soft Off-White Text Hierarchy (Zero Halation) */
+  --ink: #f1f5f9;
+  --ink-soft: #e2e8f0;
+  --ink-muted: #94a3b8;
+  --ink-subtle: #64748b;
+
+  /* Surgical Electric Blue Accent */
+  --brand-rose: #3b82f6;
+  --brand-rose-hover: #60a5fa;
+  --brand-rose-soft: rgba(59, 130, 246, 0.16);
+  --brand-rose-border: rgba(96, 165, 250, 0.34);
+
+  /* Crisp 1px Structural Borders */
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+
+  /* Semantic Status */
+  --success: #34d399;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --success-border: rgba(52, 211, 153, 0.3);
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(251, 191, 36, 0.3);
+  --danger: #fb7185;
+  --danger-bg: rgba(244, 63, 94, 0.14);
+
+  /* Subtle Dark Elevation Shadows */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 16px 36px -8px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(96, 165, 250, 0.25);
+  --shadow-modal: 0 32px 72px -12px rgba(0, 0, 0, 0.78);
+
+  /* Astryx Layer 2 Token Alignment */
+  --color-canvas: #0b1120;
+  --color-surface: #111827;
+  --color-surfaceElevated: #1e293b;
+  --color-surfaceSubtle: #162033;
+  --color-textPrimary: #f1f5f9;
+  --color-textSecondary: #94a3b8;
+  --color-textTertiary: #64748b;
+  --color-accent: #3b82f6;
+  --color-accentContrast: #ffffff;
+  --color-accentSoft: rgba(59, 130, 246, 0.16);
+  --color-border: rgba(148, 163, 184, 0.16);
+  --color-borderStrong: rgba(148, 163, 184, 0.28);
+  --color-divider: rgba(148, 163, 184, 0.12);
+  --color-hoverOverlay: rgba(148, 163, 184, 0.08);
+  --color-ring: #60a5fa;
+
+  /* Admin Console Token Alignment */
+  --adm-canvas: #0b1120;
+  --adm-surface: #111827;
+  --adm-line: rgba(148, 163, 184, 0.16);
+  --adm-ink: #f1f5f9;
+  --adm-muted: #94a3b8;
+  --adm-subtle: #64748b;
+  --adm-plum: #3b82f6;
+  --adm-plum-dark: #2563eb;
+  --adm-rose: rgba(59, 130, 246, 0.16);
+}
+
+html[data-theme='dark'] body {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+/* ---------- 4. Glassmorphism 2.0 Headers & Navigation ---------- */
+html[data-theme='dark'] .market-header,
+html[data-theme='dark'] .pdp-header,
+html[data-theme='dark'] .adm-topbar,
+html[data-theme='dark'] .top-channel-bar {
+  background: rgba(11, 17, 32, 0.82) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(148, 163, 184, 0.16) !important;
+  color: var(--ink) !important;
+}
+
+html[data-theme='dark'] .market-utility-bar,
+html[data-theme='dark'] .announcement-bar {
+  background: #070c17 !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  color: #cbd5e1 !important;
+}
+
+html[data-theme='dark'] .market-search,
+html[data-theme='dark'] .market-search-bar {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: var(--ink) !important;
+}
+
+html[data-theme='dark'] .market-search input,
+html[data-theme='dark'] .market-search-bar input {
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+
+html[data-theme='dark'] .market-header-actions > button,
+html[data-theme='dark'] .market-header-actions > a,
+html[data-theme='dark'] .market-account-trigger {
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] .market-header-actions > button:hover,
+html[data-theme='dark'] .market-header-actions > a:hover,
+html[data-theme='dark'] .market-account-trigger:hover {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93c5fd;
+}
+
+html[data-theme='dark'] .market-account-menu,
+html[data-theme='dark'] .market-popover,
+html[data-theme='dark'] .market-dropdown {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow: var(--shadow-modal) !important;
+  color: var(--ink) !important;
+}
+
+html[data-theme='dark'] .market-account-link {
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] .market-account-link:hover {
+  background: rgba(59, 130, 246, 0.14);
+  color: #93c5fd;
+}
+
+/* ---------- 5. Cards, Surfaces & 2026 Product Image Dimming ---------- */
+html[data-theme='dark'] .market-card,
+html[data-theme='dark'] .product-card,
+html[data-theme='dark'] .home-flash-card,
+html[data-theme='dark'] .home-camp-voucher,
+html[data-theme='dark'] .camp-card,
+html[data-theme='dark'] .camp-voucher-card,
+html[data-theme='dark'] .camp-deal-card,
+html[data-theme='dark'] .pdp-card,
+html[data-theme='dark'] .pdp-panel,
+html[data-theme='dark'] .review-card,
+html[data-theme='dark'] .order-card,
+html[data-theme='dark'] .account-card,
+html[data-theme='dark'] .compare-card,
+html[data-theme='dark'] .seller-card,
+html[data-theme='dark'] .adm-card,
+html[data-theme='dark'] .adm-kpi-card,
+html[data-theme='dark'] .adm-table-wrap,
+html[data-theme='dark'] .adm-panel,
+html[data-theme='dark'] .modal-card,
+html[data-theme='dark'] .checkout-card,
+html[data-theme='dark'] .cart-shop-card,
+html[data-theme='dark'] .auth-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--ink) !important;
+}
+
+html[data-theme='dark'] .market-card:hover,
+html[data-theme='dark'] .product-card:hover,
+html[data-theme='dark'] .home-flash-card:hover {
+  background: #162033 !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  box-shadow: var(--shadow-card-hover) !important;
+}
+
+/* 2026 E-commerce White-Background Product Image Containment & Gentle Dimming */
+html[data-theme='dark'] .market-card-media,
+html[data-theme='dark'] .home-flash-media,
+html[data-theme='dark'] .pdp-gallery-main,
+html[data-theme='dark'] .pdp-thumb {
+  background: #182235 !important;
+  border-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+html[data-theme='dark'] .market-card-media img,
+html[data-theme='dark'] .home-flash-media img,
+html[data-theme='dark'] .pdp-gallery-main img,
+html[data-theme='dark'] .cart-item-thumb img,
+html[data-theme='dark'] .order-item-img {
+  filter: brightness(0.94) contrast(1.02);
+  transition: filter 200ms ease, transform 300ms ease;
+}
+
+html[data-theme='dark'] .market-card:hover .market-card-media img {
+  filter: brightness(0.98) contrast(1.02);
+}
+
+/* ---------- 6. Filters, Pills, Inputs, Tables & Forms ---------- */
+html[data-theme='dark'] input:not([type='checkbox']):not([type='radio']):not([type='range']),
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea {
+  background-color: #162033;
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
+  color: #64748b;
+}
+
+html[data-theme='dark'] .market-cat-pill,
+html[data-theme='dark'] .market-filter-pill,
+html[data-theme='dark'] .home-cat-pill,
+html[data-theme='dark'] .camp-filter-chip,
+html[data-theme='dark'] .pdp-variant-btn,
+html[data-theme='dark'] .adm-pill-btn {
+  background: #162033;
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+}
+
+html[data-theme='dark'] .market-cat-pill:hover,
+html[data-theme='dark'] .market-filter-pill:hover,
+html[data-theme='dark'] .pdp-variant-btn:hover {
+  background: #1e293b;
+  border-color: rgba(96, 165, 250, 0.4);
+  color: #f1f5f9;
+}
+
+html[data-theme='dark'] .market-cat-pill.is-active,
+html[data-theme='dark'] .market-filter-pill.is-active,
+html[data-theme='dark'] .pdp-variant-btn.is-active {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: #3b82f6;
+  color: #93c5fd;
+}
+
+html[data-theme='dark'] table th {
+  background: #162033 !important;
+  color: #94a3b8 !important;
+  border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html[data-theme='dark'] table td {
+  border-bottom-color: rgba(148, 163, 184, 0.12) !important;
+  color: #e2e8f0;
+}
+
+html[data-theme='dark'] table tr:hover td {
+  background: rgba(59, 130, 246, 0.06);
+}
+
+/* ---------- 7. Campaigns, Auth, AI Drawer, Seller & Admin Specifics ---------- */
+
+/* 7a. Buyer Home (.market-home scoped tokens in buyer-home.css) */
+html[data-theme='dark'] .market-home {
+  --market-paper: #111827;
+  --market-canvas: #0b1120;
+  --market-ink: #f1f5f9;
+  --market-muted: #94a3b8;
+  --market-line: rgba(148, 163, 184, 0.16);
+  --market-plum: #3b82f6;
+  --market-ink-plum: #93c5fd;
+  --market-rose: rgba(59, 130, 246, 0.16);
+  --market-lilac: rgba(59, 130, 246, 0.22);
+  background: var(--market-canvas) !important;
+  color: var(--market-ink) !important;
+}
+
+html[data-theme='dark'] .market-home .market-header-actions .market-cart,
+html[data-theme='dark'] .market-home .market-auth-link,
+html[data-theme='dark'] .market-home .market-campaign-cta {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .market-home .market-header-actions .market-cart:hover,
+html[data-theme='dark'] .market-home .market-auth-link:hover {
+  background: #1e293b !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .market-shop-badge--mall {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .market-shop-badge--preferred {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #fcd34d !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+html[data-theme='dark'] .market-tile-media img {
+  filter: brightness(0.94) contrast(1.02);
+  transition: filter 200ms ease, transform 300ms ease;
+}
+
+html[data-theme='dark'] .market-tile:hover .market-tile-media img {
+  filter: brightness(0.98) contrast(1.02);
+}
+
+/* 7b. Product Detail Page (.pdp-shopper scoped tokens in product-detail.css) */
+html[data-theme='dark'] .pdp-shopper {
+  --pdp-accent: #3b82f6;
+  --pdp-accent-dark: #60a5fa;
+  --pdp-tint: #162033;
+  --pdp-line: rgba(148, 163, 184, 0.18);
+  background: #0b1120 !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .pdp-store-header {
+  background: rgba(11, 17, 32, 0.86) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html[data-theme='dark'] .pdp-header-cart,
+html[data-theme='dark'] .pdp-shop-link {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-title,
+html[data-theme='dark'] .pdp-shopper .pdp-content-title,
+html[data-theme='dark'] .pdp-shopper .pdp-shopee-bar-title,
+html[data-theme='dark'] .pdp-shopper .pdp-ed-sec-title,
+html[data-theme='dark'] .pdp-shopper .pdp-ed-lead,
+html[data-theme='dark'] .pdp-shopper h1,
+html[data-theme='dark'] .pdp-shopper h2,
+html[data-theme='dark'] .pdp-shopper h3 {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .pdp-shopee-bar {
+  background: rgba(30, 41, 59, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html[data-theme='dark'] .pdp-specs-ai-btn,
+html[data-theme='dark'] .pdp-desc-toggle-btn,
+html[data-theme='dark'] .pdp-ed-jump-pill {
+  background: #162033 !important;
+  border-color: rgba(96, 165, 250, 0.32) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .pdp-specs-ai-btn:hover,
+html[data-theme='dark'] .pdp-desc-toggle-btn:hover,
+html[data-theme='dark'] .pdp-ed-jump-pill:hover {
+  background: rgba(59, 130, 246, 0.28) !important;
+  border-color: rgba(96, 165, 250, 0.7) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .pdp-shopee-specs-grid {
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  background: rgba(148, 163, 184, 0.14) !important;
+}
+
+html[data-theme='dark'] .pdp-shopee-spec-cell {
+  background: #111a2e !important;
+}
+
+html[data-theme='dark'] .pdp-shopee-spec-cell.is-full {
+  background: #162033 !important;
+}
+
+html[data-theme='dark'] .pdp-shopee-spec-cell dt,
+html[data-theme='dark'] .pdp-ed-shade-sub,
+html[data-theme='dark'] .pdp-ed-footnote,
+html[data-theme='dark'] .pdp-ed-glance-row dt {
+  color: #94a3b8 !important;
+}
+
+html[data-theme='dark'] .pdp-shopee-spec-cell dd,
+html[data-theme='dark'] .pdp-ed-para,
+html[data-theme='dark'] .pdp-ed-bullet-card,
+html[data-theme='dark'] .pdp-ed-step-text,
+html[data-theme='dark'] .pdp-ed-shade-name,
+html[data-theme='dark'] .pdp-ed-shades-intro,
+html[data-theme='dark'] .pdp-ed-glance-row dd {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .pdp-ed-bullet-lead {
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .pdp-spec-breadcrumb a {
+  color: #60a5fa !important;
+}
+
+html[data-theme='dark'] .pdp-ed-section {
+  border-bottom-color: rgba(148, 163, 184, 0.14) !important;
+}
+
+html[data-theme='dark'] .pdp-ed-section.is-kind-brand,
+html[data-theme='dark'] .pdp-ed-visual-card {
+  background: linear-gradient(180deg, rgba(22, 32, 51, 0.85) 0%, rgba(15, 23, 42, 0.92) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html[data-theme='dark'] .pdp-ed-sec-icon,
+html[data-theme='dark'] .pdp-ed-shade-code,
+html[data-theme='dark'] .pdp-ed-shades-count {
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .pdp-ed-bullet-card,
+html[data-theme='dark'] .pdp-ed-step-text,
+html[data-theme='dark'] .pdp-ed-shades-wrap {
+  background: rgba(22, 32, 51, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html[data-theme='dark'] .pdp-ed-shade-chip {
+  background: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html[data-theme='dark'] .pdp-ed-shade-dot {
+  border-color: #1e293b !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22) !important;
+}
+
+html[data-theme='dark'] .pdp-ed-shade-badge.is-new {
+  background: rgba(59, 130, 246, 0.24) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .pdp-ed-shade-badge.is-hot {
+  background: rgba(239, 68, 68, 0.22) !important;
+  color: #fca5a5 !important;
+}
+
+html[data-theme='dark'] .pdp-ed-step-item:not(:last-child)::after {
+  background: rgba(96, 165, 250, 0.28) !important;
+}
+
+html[data-theme='dark'] .pdp-ed-table-wrap {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+html[data-theme='dark'] .pdp-ed-size-table thead th,
+html[data-theme='dark'] .pdp-ed-size-table tbody th {
+  background: #162033 !important;
+  color: #93c5fd !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html[data-theme='dark'] .pdp-ed-size-table tbody td {
+  background: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+html[data-theme='dark'] .pdp-ed-callout.is-tip {
+  background: rgba(37, 99, 235, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  color: #dbeafe !important;
+}
+
+html[data-theme='dark'] .pdp-ed-callout.is-note {
+  background: rgba(245, 158, 11, 0.14) !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+  color: #fef3c7 !important;
+}
+
+html[data-theme='dark'] .pdp-ed-glance-card {
+  background: linear-gradient(160deg, rgba(22, 32, 51, 0.92) 0%, rgba(30, 58, 138, 0.24) 100%) !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+
+html[data-theme='dark'] .pdp-ed-glance-row {
+  border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html[data-theme='dark'] .pdp-ed-visual-frame,
+html[data-theme='dark'] .pdp-ed-visual-thumb {
+  background: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+html[data-theme='dark'] .pdp-desc-fade {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, #0f172a 86%) !important;
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-price-box {
+  background: #162033 !important;
+  border: 1px solid rgba(96, 165, 250, 0.22);
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-price-amount {
+  color: #60a5fa !important;
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-btn-cart {
+  background: rgba(59, 130, 246, 0.16) !important;
+  color: #93c5fd !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-btn-cart:hover {
+  background: rgba(59, 130, 246, 0.26) !important;
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-btn-buy {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-btn-buy:hover {
+  background: #3b82f6 !important;
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-assisted-actions button,
+html[data-theme='dark'] .pdp-qty-stepper button {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-assisted-actions button:hover,
+html[data-theme='dark'] .pdp-qty-stepper button:hover {
+  background: #1e293b !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+html[data-theme='dark'] .pdp-qty-stepper input {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+/* SkuShield AI Warning/Safe Box in Dark Mode */
+html[data-theme='dark'] .sku-shield-box.is-warning {
+  background: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+  color: #fef3c7 !important;
+}
+
+html[data-theme='dark'] .sku-shield-box.is-warning .sku-shield-title,
+html[data-theme='dark'] .sku-shield-box.is-warning .sku-shield-msg {
+  color: #fde68a !important;
+}
+
+html[data-theme='dark'] .sku-shield-box.is-safe {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(52, 211, 153, 0.32) !important;
+  color: #d1fae5 !important;
+}
+
+html[data-theme='dark'] .sku-shield-box.is-safe .sku-shield-title,
+html[data-theme='dark'] .sku-shield-box.is-safe .sku-shield-msg {
+  color: #a7f3d0 !important;
+}
+
+/* 7c. Buyer Orders, Account & Purchase/Cart scoped tokens */
+html[data-theme='dark'] .buyer-orders-page {
+  --orders-ink: #f1f5f9;
+  --orders-muted: #94a3b8;
+  --orders-line: rgba(148, 163, 184, 0.16);
+  --orders-plum: #3b82f6;
+  --orders-rose: rgba(59, 130, 246, 0.16);
+  --orders-canvas: #0b1120;
+  background: var(--orders-canvas) !important;
+  color: var(--orders-ink) !important;
+}
+
+html[data-theme='dark'] .buyer-orders-header {
+  background: rgba(11, 17, 32, 0.86) !important;
+  backdrop-filter: blur(14px);
+}
+
+html[data-theme='dark'] .buyer-orders-card,
+html[data-theme='dark'] .buyer-orders-filter-panel {
+  background: #111827 !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html[data-theme='dark'] .account-page {
+  --acc-paper: #111827;
+  --acc-canvas: #0b1120;
+  --acc-ink: #f1f5f9;
+  --acc-muted: #94a3b8;
+  --acc-line: rgba(148, 163, 184, 0.16);
+  --acc-plum: #3b82f6;
+  --acc-ink-plum: #93c5fd;
+  --acc-rose: rgba(59, 130, 246, 0.16);
+  --acc-lilac: rgba(59, 130, 246, 0.22);
+  background: var(--acc-canvas) !important;
+  color: var(--acc-ink) !important;
+}
+
+html[data-theme='dark'] .purchase-page {
+  --purchase-ink: #f1f5f9;
+  --purchase-muted: #94a3b8;
+  --purchase-border: rgba(148, 163, 184, 0.16);
+  --purchase-paper: #111827;
+  --purchase-canvas: #0b1120;
+  --purchase-accent: #3b82f6;
+  --purchase-tint: rgba(59, 130, 246, 0.16);
+  background: var(--purchase-canvas) !important;
+  color: var(--purchase-ink) !important;
+}
+
+html[data-theme='dark'] .home-camp-section,
+html[data-theme='dark'] .home-flash-strip,
+html[data-theme='dark'] .camp-page {
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+html[data-theme='dark'] .auth-page,
+html[data-theme='dark'] .auth-form-panel {
+  background: var(--canvas) !important;
+  color: var(--ink) !important;
+}
+
+html[data-theme='dark'] .auth-tabs {
+  background: #162033 !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme='dark'] .auth-tab.is-active {
+  background: #1e293b !important;
+  color: #60a5fa !important;
+}
+
+html[data-theme='dark'] .drawer-backdrop.buyer-ai-overlay {
+  background: rgba(2, 6, 23, 0.65) !important;
+  backdrop-filter: blur(5px);
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer.ai-drawer-v2 {
+  --chat-ink: #f1f5f9;
+  --chat-body: #e2e8f0;
+  --chat-muted: #94a3b8;
+  --chat-line: rgba(148, 163, 184, 0.18);
+  --chat-line-soft: rgba(148, 163, 184, 0.14);
+  --chat-accent: #60a5fa;
+  --chat-accent-dark: #93c5fd;
+  --chat-tint: rgba(59, 130, 246, 0.16);
+  --chat-canvas: #0b1222;
+  --chat-paper: #0f172a;
+  --chat-focus: #3b82f6;
+  background: linear-gradient(180deg, #111c33 0%, #0b1120 100%) !important;
+  border-color: rgba(96, 165, 250, 0.26) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 64px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(59, 130, 246, 0.16) !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-drawer-header {
+  background: linear-gradient(135deg, #131f38 0%, #0f172a 100%) !important;
+  border-bottom-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-icon,
+html[data-theme='dark'] .ai-welcome-avatar {
+  background: linear-gradient(145deg, #1e293b 0%, #172554 100%) !important;
+  border-color: rgba(96, 165, 250, 0.3) !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-online-pulse {
+  border-color: #131f38 !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-live-tag {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.32) !important;
+  color: #6ee7b7 !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-header-controls .icon-close-btn {
+  background: rgba(30, 41, 59, 0.65) !important;
+  color: #94a3b8 !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-header-controls .icon-close-btn:hover {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.4) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-scope-banner {
+  background: rgba(30, 58, 138, 0.24) !important;
+  border-bottom-color: rgba(96, 165, 250, 0.2) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-scope-banner-text strong {
+  color: #f8fafc !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-drawer-body {
+  background: #0b1222 !important;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+
+html[data-theme='dark'] .ai-welcome-hero {
+  background: linear-gradient(180deg, #162033 0%, #10192d 100%) !important;
+  border-color: rgba(96, 165, 250, 0.2) !important;
+}
+
+html[data-theme='dark'] .ai-welcome-kicker {
+  background: rgba(59, 130, 246, 0.22) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-prompt-chip {
+  background: #131f35 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-prompt-chip:hover {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.5) !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-msg-mini-avatar {
+  background: #162033 !important;
+  border-color: rgba(96, 165, 250, 0.3) !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-bubble.is-assistant:not(.is-typing),
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-bubble.is-assistant.is-typing {
+  background: #131f35 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-rec-card {
+  background: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-rec-card:hover {
+  border-color: rgba(96, 165, 250, 0.52) !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-rec-thumb-btn,
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-rec-rating,
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-rec-var-pill,
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-rec-btn-view,
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-rec-btn-rack {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-rec-btn-tryon {
+  background: rgba(59, 130, 246, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-rec-shield.is-safe,
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-verified-pill {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(52, 211, 153, 0.3) !important;
+  color: #6ee7b7 !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-followup-chip {
+  background: #162033 !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-followup-chip:hover:not(:disabled) {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-composer {
+  background: #0f172a !important;
+  border-top-color: rgba(148, 163, 184, 0.18) !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-quick-prompt-pill {
+  background: rgba(30, 58, 138, 0.24) !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  color: #dbeafe !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-quick-prompt-pill svg {
+  color: #60a5fa !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-quick-prompt-pill:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.3) !important;
+  border-color: rgba(147, 197, 253, 0.6) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-form {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-form:focus-within {
+  background: #111c33 !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-input {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-drawer-v2 .ai-send-btn:disabled {
+  background: #1e293b !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  color: #64748b !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-composer-tool {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #cbd5e1 !important;
+}
+
+html[data-theme='dark'] .buyer-ai-overlay .ai-composer-tool:is(:hover, .is-active):not(:disabled) {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .ai-floating-fab {
+  background: linear-gradient(180deg, #162033 0%, #0f172a 100%) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(59, 130, 246, 0.2) !important;
+}
+
+html[data-theme='dark'] .buyer-ai-drawer,
+html[data-theme='dark'] .ai-drawer-panel,
+html[data-theme='dark'] .ai-modal-sheet {
+  background: #111827 !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .buyer-ai-msg-assistant,
+html[data-theme='dark'] .ai-msg-bubble-bot {
+  background: #1e293b !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+  color: #f1f5f9 !important;
+}
+
+html[data-theme='dark'] .adm-console {
+  --adm-canvas: #0b1120;
+  --adm-surface: #111827;
+  --adm-line: rgba(148, 163, 184, 0.16);
+  --adm-ink: #f1f5f9;
+  --adm-muted: #94a3b8;
+  --adm-subtle: #64748b;
+  --adm-plum: #3b82f6;
+  --adm-plum-dark: #2563eb;
+  --adm-rose: rgba(59, 130, 246, 0.18);
+}
+
+html[data-theme='dark'] .adm-sidebar,
+html[data-theme='dark'] .seller-sidebar,
+html[data-theme='dark'] .market-footer {
+  background: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+}
+
+html[data-theme='dark'] .adm-side-item.is-active,
+html[data-theme='dark'] .seller-nav-item.is-active {
+  background: rgba(59, 130, 246, 0.18) !important;
+  color: #93c5fd !important;
+}
+
+html[data-theme='dark'] .seller-tab-btn.is-active {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+/* ---------- 8. 2026 Flagship Visual Polish (Aurora, Rim Lighting, Frosted Glass) ---------- */
+html[data-theme='dark'] ::selection {
+  background: rgba(59, 130, 246, 0.36);
+  color: #ffffff;
+}
+
+/* Ambient top aurora depth glow on main canvases */
+html[data-theme='dark'] .market-home,
+html[data-theme='dark'] .pdp-shopper,
+html[data-theme='dark'] .account-page,
+html[data-theme='dark'] .buyer-orders-page,
+html[data-theme='dark'] .purchase-page {
+  background-image:
+    radial-gradient(ellipse 72% 38% at 50% -6%, rgba(59, 130, 246, 0.16), transparent 68%),
+    radial-gradient(ellipse 42% 28% at 88% 8%, rgba(56, 189, 248, 0.09), transparent 62%) !important;
+  background-attachment: fixed;
+}
+
+/* Glassmorphism 2.0 Header with subtle luminous bottom hairline */
+html[data-theme='dark'] .market-header,
+html[data-theme='dark'] .pdp-store-header {
+  background: rgba(11, 17, 32, 0.78) !important;
+  box-shadow:
+    inset 0 -1px 0 rgba(96, 165, 250, 0.14),
+    0 10px 30px -14px rgba(0, 0, 0, 0.65);
+}
+
+html[data-theme='dark'] .market-search:focus-within {
+  border-color: rgba(96, 165, 250, 0.65) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22), 0 8px 20px -8px rgba(37, 99, 235, 0.35);
+}
+
+/* Glowing active department underline */
+html[data-theme='dark'] .market-departments button[aria-pressed='true'] {
+  color: #93c5fd !important;
+  border-bottom-color: #3b82f6 !important;
+  text-shadow: 0 0 18px rgba(59, 130, 246, 0.45);
+}
+
+/* Architectural Top-Rim Lighting on Product Tiles & Cards */
+html[data-theme='dark'] .market-tile,
+html[data-theme='dark'] .home-flash-card,
+html[data-theme='dark'] .pdp-card,
+html[data-theme='dark'] .adm-card,
+html[data-theme='dark'] .adm-kpi-card,
+html[data-theme='dark'] .buyer-orders-card,
+html[data-theme='dark'] .modal-card {
+  background: linear-gradient(180deg, rgba(22, 32, 51, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%) !important;
+  border: 1px solid rgba(148, 163, 184, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 26px -12px rgba(0, 0, 0, 0.62) !important;
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 240ms ease;
+}
+
+html[data-theme='dark'] .market-tile:hover,
+html[data-theme='dark'] .home-flash-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(96, 165, 250, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(147, 197, 253, 0.16),
+    0 20px 40px -14px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(59, 130, 246, 0.22) !important;
+}
+
+/* Cursor-follow spotlight boost in dark mode */
+html[data-theme='dark'] .zendo-spotlight-card::before {
+  --spot-color: rgba(59, 130, 246, 0.16);
+}
+
+/* Frosted glass floating buttons & stock pill over product photos */
+html[data-theme='dark'] .market-tile-save,
+html[data-theme='dark'] .market-tile-stock {
+  background: rgba(11, 17, 32, 0.72) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-theme='dark'] .market-tile-save:hover {
+  background: rgba(37, 99, 235, 0.75) !important;
+  border-color: rgba(147, 197, 253, 0.5) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .market-compare {
+  background: rgba(30, 41, 59, 0.8) !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  color: #94a3b8 !important;
+}
+
+html[data-theme='dark'] .market-compare:hover {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.45) !important;
+  color: #93c5fd !important;
+}
+
+/* Luminous Primary Buttons (Top-Lit Gradient + Soft Glow) */
+html[data-theme='dark'] .market-auth-pill--primary,
+html[data-theme='dark'] .market-search-submit,
+html[data-theme='dark'] .pdp-shopper .pdp-btn-buy {
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%) !important;
+  border-color: rgba(147, 197, 253, 0.32) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 6px 18px -4px rgba(37, 99, 235, 0.52) !important;
+}
+
+html[data-theme='dark'] .market-auth-pill--primary:hover,
+html[data-theme='dark'] .pdp-shopper .pdp-btn-buy:hover {
+  background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 10px 26px -4px rgba(59, 130, 246, 0.65) !important;
+}
+
+/* PDP Luxury Price Box & Selected Variant Glow */
+html[data-theme='dark'] .pdp-shopper .pdp-price-box {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.34) 0%, rgba(15, 23, 42, 0.85) 100%) !important;
+  border: 1px solid rgba(96, 165, 250, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(147, 197, 253, 0.14);
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-price-amount,
+html[data-theme='dark'] .market-tile-price {
+  color: #60a5fa !important;
+  text-shadow: 0 0 22px rgba(59, 130, 246, 0.25);
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-variant-btn.is-selected {
+  background: rgba(59, 130, 246, 0.18) !important;
+  border-color: #3b82f6 !important;
+  color: #93c5fd !important;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.3), 0 4px 14px -4px rgba(37, 99, 235, 0.45);
+}
+
+html[data-theme='dark'] .pdp-shopper .pdp-main-photo-wrap {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.65);
+}
+
+/* Sleek Dark Scrollbar */
+html[data-theme='dark'] ::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: #243247;
+  border-radius: 999px;
+  border: 2px solid #0b1120;
+}
+
+html[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background: #3b82f6;
+}
+
+/* ---------- 8b. MIXI AI Prominence (Homepage AI Studio, Tile Signals, PDP Quick-Ask & Executive Summary) ---------- */
+html[data-theme='dark'] .market-help {
+  background: rgba(59, 130, 246, 0.16) !important;
+  border-color: rgba(96, 165, 250, 0.36) !important;
+  color: #dbeafe !important;
+}
+html[data-theme='dark'] .market-help > svg {
+  color: #fde68a !important;
+}
+html[data-theme='dark'] .market-help:hover {
+  background: #2563eb !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+
+html[data-theme='dark'] .mixi-ai-studio {
+  background:
+    radial-gradient(ellipse 65% 80% at 100% 0%, rgba(59, 130, 246, 0.18), transparent 65%),
+    radial-gradient(ellipse 45% 70% at 0% 100%, rgba(251, 191, 36, 0.08), transparent 60%),
+    linear-gradient(180deg, rgba(22, 32, 51, 0.94) 0%, rgba(15, 23, 42, 0.96) 100%) !important;
+  border-color: rgba(96, 165, 250, 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 14px 32px -14px rgba(0, 0, 0, 0.65) !important;
+}
+html[data-theme='dark'] .mixi-ai-starter-chip {
+  background: rgba(15, 23, 42, 0.85) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #dbeafe !important;
+}
+html[data-theme='dark'] .mixi-ai-starter-chip svg {
+  color: #60a5fa !important;
+}
+html[data-theme='dark'] .mixi-ai-starter-chip:hover {
+  background: rgba(59, 130, 246, 0.22) !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+html[data-theme='dark'] .mixi-ai-card {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border-color: rgba(148, 163, 184, 0.16) !important;
+  color: #f1f5f9 !important;
+}
+html[data-theme='dark'] .mixi-ai-card:hover {
+  background: rgba(30, 41, 59, 0.92) !important;
+  border-color: rgba(96, 165, 250, 0.48) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(147, 197, 253, 0.14),
+    0 16px 30px -14px rgba(0, 0, 0, 0.75) !important;
+}
+html[data-theme='dark'] .mixi-ai-card.is-tryon .mixi-ai-card-icon {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+}
+html[data-theme='dark'] .mixi-ai-card.is-visual .mixi-ai-card-icon {
+  background: rgba(14, 165, 233, 0.2);
+  color: #7dd3fc;
+}
+html[data-theme='dark'] .mixi-ai-card.is-chat .mixi-ai-card-icon {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+html[data-theme='dark'] .mixi-ai-card.is-compare .mixi-ai-card-icon {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+html[data-theme='dark'] .mixi-ai-card-badge {
+  background: rgba(30, 41, 59, 0.85) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  color: #cbd5e1 !important;
+}
+html[data-theme='dark'] .mixi-ai-card-badge.is-live {
+  background: #2563eb !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+html[data-theme='dark'] .mixi-ai-card-cta {
+  color: #60a5fa !important;
+}
+
+/* Product Tile AI Pill & Try-On Pill in Dark Mode */
+html[data-theme='dark'] .market-tile-ai-pill.is-safe {
+  background: rgba(6, 78, 59, 0.86) !important;
+  border-color: rgba(52, 211, 153, 0.42) !important;
+  color: #d1fae5 !important;
+}
+html[data-theme='dark'] .market-tile-ai-pill.is-safe svg {
+  color: #34d399 !important;
+}
+html[data-theme='dark'] .market-tile-ai-pill.is-warn {
+  background: rgba(120, 53, 15, 0.88) !important;
+  border-color: rgba(251, 191, 36, 0.48) !important;
+  color: #fef3c7 !important;
+}
+html[data-theme='dark'] .market-tile-ai-pill.is-warn svg {
+  color: #fbbf24 !important;
+}
+html[data-theme='dark'] .market-tile-tryon-btn {
+  background: rgba(15, 23, 42, 0.86) !important;
+  border-color: rgba(96, 165, 250, 0.48) !important;
+  color: #93c5fd !important;
+}
+html[data-theme='dark'] .market-tile-tryon-btn:hover {
+  background: #2563eb !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+
+/* PDP Quick-Ask AI Chips in Dark Mode */
+html[data-theme='dark'] .pdp-quick-ask {
+  background: linear-gradient(135deg, rgba(30, 58, 138, 0.24) 0%, rgba(15, 23, 42, 0.78) 100%) !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+}
+html[data-theme='dark'] .pdp-quick-ask-label {
+  color: #93c5fd !important;
+}
+html[data-theme='dark'] .pdp-quick-ask-label svg {
+  color: #fde68a !important;
+}
+html[data-theme='dark'] .pdp-quick-ask-chip {
+  background: #162033 !important;
+  border-color: rgba(96, 165, 250, 0.34) !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme='dark'] .pdp-quick-ask-chip:hover {
+  background: #2563eb !important;
+  border-color: #60a5fa !important;
+  color: #ffffff !important;
+}
+
+/* PDP AI Executive Summary & Review Accordion in Dark Mode */
+html[data-theme='dark'] .ai-exec-summary {
+  background:
+    radial-gradient(ellipse 60% 80% at 100% 0%, rgba(59, 130, 246, 0.16), transparent 65%),
+    #162033 !important;
+  border-color: rgba(96, 165, 250, 0.3) !important;
+}
+html[data-theme='dark'] .ai-exec-trust-pill.is-high {
+  background: rgba(16, 185, 129, 0.16) !important;
+  border-color: rgba(52, 211, 153, 0.36) !important;
+  color: #6ee7b7 !important;
+}
+html[data-theme='dark'] .ai-exec-trust-pill.is-warn {
+  background: rgba(245, 158, 11, 0.16) !important;
+  border-color: rgba(251, 191, 36, 0.36) !important;
+  color: #fcd34d !important;
+}
+html[data-theme='dark'] .ai-exec-trust-pill.is-low {
+  background: rgba(244, 63, 94, 0.16) !important;
+  border-color: rgba(251, 113, 133, 0.36) !important;
+  color: #fda4af !important;
+}
+html[data-theme='dark'] .ai-exec-radar-btn {
+  background: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.26) !important;
+  color: #93c5fd !important;
+}
+html[data-theme='dark'] .ai-exec-radar-btn:hover {
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: #60a5fa !important;
+}
+html[data-theme='dark'] .ai-exec-takeaway.is-positive {
+  background: rgba(16, 185, 129, 0.12) !important;
+  border-color: rgba(52, 211, 153, 0.3) !important;
+}
+html[data-theme='dark'] .ai-exec-takeaway.is-positive .ai-exec-takeaway-label {
+  color: #34d399 !important;
+}
+html[data-theme='dark'] .ai-exec-takeaway.is-caution {
+  background: rgba(245, 158, 11, 0.12) !important;
+  border-color: rgba(251, 191, 36, 0.32) !important;
+}
+html[data-theme='dark'] .ai-exec-takeaway.is-caution .ai-exec-takeaway-label {
+  color: #fbbf24 !important;
+}
+html[data-theme='dark'] .ai-exec-footnote {
+  border-top-color: rgba(148, 163, 184, 0.22) !important;
+  color: #94a3b8 !important;
+}
+html[data-theme='dark'] .pdp-shopper .ai-accordion-panel {
+  background: #111827 !important;
+  border-color: rgba(96, 165, 250, 0.26) !important;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.7) !important;
+}
+html[data-theme='dark'] .pdp-shopper .trust-metric-card,
+html[data-theme='dark'] .pdp-shopper .trust-radar-box,
+html[data-theme='dark'] .pdp-shopper .trust-bars-box {
+  background: #162033 !important;
+  border-color: rgba(148, 163, 184, 0.18) !important;
+}
+html[data-theme='dark'] .pdp-shopper .radar-axis-label {
+  fill: #cbd5e1 !important;
+}
+html[data-theme='dark'] .pdp-shopper .radar-grid-ring,
+html[data-theme='dark'] .pdp-shopper .radar-axis-line {
+  stroke: rgba(148, 163, 184, 0.24) !important;
+}
+html[data-theme='dark'] .pdp-shopper .shopee-filter-btn,
+html[data-theme='dark'] .pdp-shopper .shopee-sort-select {
+  background: #0f172a !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  color: #e2e8f0 !important;
+}
+html[data-theme='dark'] .pdp-shopper .shopee-filter-btn.is-active {
+  background: rgba(59, 130, 246, 0.24) !important;
+  border-color: #3b82f6 !important;
+  color: #93c5fd !important;
+}
+
+/* ---------- 9. Reduced Motion Respect ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .zendo-theme-toggle,
+  .zendo-theme-toggle-icon,
+  html[data-theme='dark'] .market-tile,
+  html[data-theme='dark'] .home-flash-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}
