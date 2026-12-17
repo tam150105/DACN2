@@ -1,0 +1,13 @@
+# Isolated experiment; do not upgrade the existing BamiBERT environment for this.
+transformers==5.8.1
+torch>=2.6,<3
+torchvision>=0.21,<1
+streamlit>=1.40,<2
+pillow>=10.4,<13
+opencv-python-headless>=4.10,<5
+numpy>=1.26,<3
+huggingface-hub>=1.5,<2
+safetensors>=0.4.3,<1
+requests>=2.32,<3
+python-dotenv>=1,<2
+gdown==5.2.0

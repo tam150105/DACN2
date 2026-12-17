@@ -1,0 +1,2972 @@
+[
+  {
+    "id": "SKIN-50D-00057",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Mùi hương:chua thu Công dụng:tri tham nam Dành cho da:moi loai da mới mua về,đónv gói cẩn thân,nhiều quà tặng giá sale nên ok",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00085",
+    "selection_stratum": "random",
+    "content": "Giao hàng nhanh, mình dùng đến lọ thứ ba rùi, mê lm luôn ý, nên mua nha",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00093",
+    "selection_stratum": "suitability_negative",
+    "content": "rát daaa lắm í :< kh bít phải do mình k hợp kh nữa hiccc :< thất vọng quáaaaa",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-15004",
+    "selection_stratum": "rare_negative",
+    "content": "lúc nhận được hàng shop đóng gói không cẩn thận làm rò rỉ hết ra ngoài thất vọng toàn tập",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "neutral"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "neutral"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00128",
+    "selection_stratum": "random",
+    "content": "Giao hàng siu nhanh, shop đóng gói kĩ giao đúng hàng, chất lượng tốt 👍👍 sẽ quay lại ủng hộ",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00188",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Công dụng:chống nắng Mùi hương:thơm Dành cho da:dầu mụn Sản phẩm chất lượng tốt dùng rất thích không bị bí da như các sản phẩm khác",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00193",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Dành cho da:mọi loại da Công dụng:giảm mụn, sáng da Mùi hương:dễ chịu Shop gói hàng cẩn thận, giao hàng nhanh nhưng lúc mở ra thì thấy lọ serum rớt ra khỏi hộp đựng, và đáy hộp giấy đựng như kiểu mở lâu rồi ấy, cảm thấy không hài lòng lắm",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00268",
+    "selection_stratum": "rare_negative",
+    "content": "Đóng gói quá cẩu thả. Có mã check hàng thật giả mà gửi tn k được có hỏi nhân viên shop k trả lời được như thế nào. Mã cho có chứ k check được. Shop mall làm ăn chán quá.",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00284",
+    "selection_stratum": "suitability_positive",
+    "content": "Công dụng:phục hồi cấp ẩm Mùi hương:bth Dành cho da:mọi loại da Dùng ok, dịu nhẹ, giá thành hợp lí",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Template header 'Dành cho da: X' without user endorsement -> suitability cleared"
+  },
+  {
+    "id": "SKIN-50D-00295",
+    "selection_stratum": "random",
+    "content": "Mùi hương:ko mùi nha Công dụng:ko bt đâu Dành cho da:chịu rồi Cũng đc nha nên hử ha 😌😍 xin c one nha",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00396",
+    "selection_stratum": "random",
+    "content": "Công dụng:chống nắng Dành cho da:dầu mụn da mình dầu mụn sài loại này siu êm nha mọi người, mình sài cũng dc 7-8 chai gì r íiiii",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00407",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Giao hàng thần tốc luôn, sản phẩm thì chưa dùng nên là chưa biết ra sao. Sau khi dùng sẽ review sau ạ.",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00549",
+    "selection_stratum": "random",
+    "content": "Kinh nghiệm sử dụng:dễ tán dễ dùng Làm đẹp:làm đẹp Bao bì:đẹp Giao hàng nhanh có quà",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00632",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Làm đẹp:dành cho da mặt Bao bì:dep Kinh nghiệm sử dụng:chua Mua lần đầu chưa sử dụng nên chưa đánh giá đc Giao hàng nhanh",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00669",
+    "selection_stratum": "suitability_positive",
+    "content": "Mùi hương:mùi thơm nhẹ Công dụng:chống nắng Dành cho da:hỗn hợp,dầu Rất hài lòng với chất lượng phục vụ của shop. Được tặng kèm nhiều quà. Đúng và đủ, món nào cũng nhỏ nhỏ xinh xinh. Kcn mình dùng hợp nên 10đ không có nhưng :))))",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00714",
+    "selection_stratum": "random",
+    "content": "Dùng dc lâu, da có trắng lên, săn dc mã giảm nên giá rẻ. ship hàng nhanh đóng gói cẩn thận, quá mệt với ông sếp khó tính thất thường luôn",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "positive",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "positive",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00720",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Mùi hương:dịu nhẹ Dành cho da:hỗn hợp Công dụng:chống nắng Sp ok",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Template header 'Dành cho da: X' without user endorsement -> suitability cleared"
+  },
+  {
+    "id": "SKIN-50D-00918",
+    "selection_stratum": "suitability_positive",
+    "content": "Dành cho da:da dầu, hỗn hợp thiên dầu Công dụng:cấp ẩm phục hồi Mùi hương:không rõ Shop giao hàng siêu nhanh, nhân viên siêu nhiệt tình tận tâm, sản phẩm dùng siêu thích ưng nha 😍 sẽ mua lại dài dài",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-00934",
+    "selection_stratum": "suitability_positive",
+    "content": "Công dụng:chống nắng Mùi hương:nhẹ Dành cho da:hỗn hợp Sữa chống nắng mỏng nhẹ, thoáng da, xài rất thích. Mua khuyến mãi được giá tốt. Hàng tặng nhỏ xinh 😍",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Template header 'Dành cho da: X' without user endorsement -> suitability cleared"
+  },
+  {
+    "id": "SKIN-50D-00944",
+    "selection_stratum": "suitability_positive",
+    "content": "Dành cho da:hon hop Công dụng:chống nắng Mùi hương:ok Mình dùng kem chống nắng của hãng cũng lâu rồi, không có gì phàn nàn. Tầm giá tốt cho hssv, nvvp.",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01036",
+    "selection_stratum": "random",
+    "content": "Bao bì:đẹp Lợi ích:dưỡng Làm đẹp:dưỡng ẩm Dưỡng ẩm tốt, trắng ko rõ lắm phải dùng lâu mới bt, kết hợp kem ban đêm thì sẽ tốt hơn",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01043",
+    "selection_stratum": "suitability_negative",
+    "content": "Giao hàng nhanh. Bao bì không ok lắm. Dùng 2 ngày lên mụn ẩn li ti. Chắc do không hợp",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01083",
+    "selection_stratum": "reaction_negative",
+    "content": "Mọi người oiii Lúc đầu dùng rất ok mà tầm 2-3 tuần gì đấy mặt và cổ mình bắt đầu lên mụn như dị ứng í(mình dùng cho cổ và mặt) và mình chắc chắn là trong khoảng thời gian gian đấy mình chỉ dùng sirum thoiii à Có thể mình kh hợp với sản phẩm nhưng mọi người cũng nên cân nhắc trước khi mua nhaa",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01130",
+    "selection_stratum": "random",
+    "content": "Công dụng:dưỡng ẩm, phục hồi da Mùi hương:không quá rõ ràng đâu Dành cho da:da thiếu ẩm và bị tổn thương Nên mua rất nên mua",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-15049",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Hàng nhận nhanh, chưa sử dụng kem chống nắng nhưng các loại khác của loreal thì đã dùng, hàng tặng ảnh thì có thêm túi đựng mĩ phẩm nhưng giao hàng thì lại không có",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01186",
+    "selection_stratum": "rare_negative",
+    "content": "Hộp giao móp méo hết, đóng gói không kĩ như các lần trước, sợ bị tráo hàng bên trong",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-15053",
+    "selection_stratum": "random",
+    "content": "đóng gói hàng nhanh, giao hàng nhanh. Mua kem chống nắng được tặng rất nhiều quà, kem chống nắng tốt",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01345",
+    "selection_stratum": "random",
+    "content": "Đợi bao nhiều ngày cuối cùng cũng có. Ngày nào cũng lên shoppe đợi hãng flash sale hết. Cuối cùg tới nay mới có",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01367",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Mùi hương:chưa dùng nên cũng chưa rõ hàng nhận được đóng gói cẩn thận nhưng thiếu 1 sản phẩm tặng ko có. thiếu 1 tuýt serumm",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01530",
+    "selection_stratum": "rare_negative",
+    "content": "Hàng thì ok. Dùng thấy ổn ít bóng, thâm nhanh. Nhưng đóng gói thì quá sơ sài. Còn k có bọc chống sóc",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01532",
+    "selection_stratum": "rare_negative",
+    "content": "Dành cho da:hỗn hợp thiên dầu Công dụng:chống nắng Mùi hương:k mùi Nâng tông nhẹ, chất kem trắng đục k quá lỏng thẩm thấu hơi lâu, bôi vào da bóng ẩm, để tầm 20-30p sẽ đỡ hơn. Nhiều khi vẫn để lại vệt trắng trên da. Shop đóng gói cẩn thẩn, giao hàng nhanh",
+    "current_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "is_changed": true,
+    "audit_notes": "Template header 'Dành cho da: X' without user endorsement -> suitability cleared"
+  },
+  {
+    "id": "SKIN-50D-01580",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Công dụng:chong nang sản phẩm ổn giao nhanh, hy vọng shop có thêm voucher giảm giá nữa",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01815",
+    "selection_stratum": "rare_negative",
+    "content": "Công dụng:giảm thâm trắng da Khả năng thẩm thấu:lâu Có mùi thơm dễ chịu, phải kiên trì sử dụng",
+    "current_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01827",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Công dụng:chong nang Dành cho da:mọi loại da Mùi hương:thơm nhẹ nhàng Dùng ưng lắm, nâng tông da, mềm, thấm da rất ưng. Sẽ ủng hộ shop dài dài",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01934",
+    "selection_stratum": "rare_negative",
+    "content": "Sốp không bọc chống sốc cho hàng j cả, may mà nó k tràn hay vỡ, mình hợp với hadalabo nên dùng này thích lắm",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-01988",
+    "selection_stratum": "suitability_positive",
+    "content": "Công dụng:chống nắng Mùi hương:không mùi Phù hợp với loại da:da hỗn hợp Dòng sản phẩm này mình đã sử dụng liên tục mấy năm gần đây. Chống nắng ổn, k bết dính, nâng tông da và phù hợp mọi thời tiết. Giá cả hợp lý. Mình rất hài lòng.",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-02129",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Công dụng:dưỡng ẩm Mùi hương:mùi đặc trương của nivea Dành cho da:tui nghĩ là mọi loại da Giao hàng nhanh chóng đóng gói chắc chắn lắm",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-02182",
+    "selection_stratum": "reaction_negative",
+    "content": "Mình quay lại vs anessa sau khi test 2 loại kcn khác. Bản mới mình ko còn thấy cay mắt :)) nhưng có 1 chút hương liệu thì phải. Vẫn là dạng sữa mềm mỏng mình hợp nên bôi giảm mụn hẳn",
+    "current_labels": {
+      "skincare_texture": "neutral",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "neutral",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Curative/healing context mislabeled as reaction negative -> fixed to positive"
+  },
+  {
+    "id": "SKIN-50D-15112",
+    "selection_stratum": "rare_negative",
+    "content": "Shop giao cho bên CPN lâu quá chừng lâu. Chưa dùng nên chưa biết hiệu quả hay ko, sẽ đánh giá chât lượng sau",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "negative",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "negative"
+    },
+    "is_changed": true,
+    "audit_notes": "Misattribution: 'giao lâu' was price:negative -> moved to shipping:negative"
+  },
+  {
+    "id": "SKIN-50D-02233",
+    "selection_stratum": "reaction_positive",
+    "content": "Mùi hương:cũng thơm Dành cho da:da mụn Công dụng:ngăn ngừa mụn Đây là lần đầu tiên mình dùng trộm vía là thấy không bị kích ứng hay gì hết, mọi người có thể tham khảo ạ",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-02298",
+    "selection_stratum": "rare_negative",
+    "content": "Dành cho da:ok Công dụng:ok Mùi hương:ok Chỉ còn hơn 3 tháng để chuẩn bị kế hoạch thiết kế, xây dưng vào năm 2025. 📌Thiết kế kiến trúc ~ 45 – 50 ngày. 📌Thi công nhà phần thô ~ 75 ngày. 📌Thi công nhà hoàn thiện ~ 30 ngày. 📌Thi công nội thất ~15 ngày. (Thời gian có thể điều chỉnh dựa theo quy mô công trình).",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "SPAM/IRRELEVANT: Clear all aspects to not_mentioned"
+  },
+  {
+    "id": "SKIN-50D-02323",
+    "selection_stratum": "rare_negative",
+    "content": "Sau vài ngày dùng thì m ko ngại để đánh giá sp của shop. Kem dưỡng thoa lên mặt sẽ cảm giác dày khó thấm nhưng ko, kem dưỡng thấm và tan rất tốt, cấp ẩm tốt sáng hôm sau mặt ko đổ dầu thấy da cũng có sức sống hẳn, quan trọng là sp có mùi thơm nhẹ đúng mùi m thích luôn 🥰 Mua còn đc tặng thêm quà",
+    "current_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Concession: 'dày khó thấm nhưng ko, thấm và tan rất tốt' -> fixed texture to positive"
+  },
+  {
+    "id": "SKIN-50D-02346",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Dành cho da:da dầu và da hỗn hợp Công dụng:giữ ẩm Mùi hương:mùi thơm nhẹ Kem dưỡng ẩm loại này mùa đông dùng là chân ái. Shop đóng gói cẩn thận , giao hàng nhanh. Đã từng mua 1 lần giờ quay lại và mua size to",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-02387",
+    "selection_stratum": "suitability_positive",
+    "content": "Mùi hương:ổn Phù hợp với loại da:hỗn hợp Công dụng:TỐt Giao hàng nhanh giá hợp lý đồ chất lượng ổn gói đồ cẩn thận cám ơn shop",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-02407",
+    "selection_stratum": "suitability_negative",
+    "content": "Dành cho da:khô, thường Công dụng:chống nắng Kem chống nắng này không nâng tông, không kiềm dầu, khác so với hãng tư vấn cho mình trên live, khá thất vọng; thoa lên da sẽ ráo và tệp vào da khoảng 10' đầu, sau đó da vẫn bị đổ dầu nhiều nên ko phù hợp với mọi loại da",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "negative",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "negative",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-02482",
+    "selection_stratum": "rare_negative",
+    "content": "Đóng gói hơi móp méo tuy nhiên k ảnh hưởng nhiều đến sp, đầu vòi bơm serum hơi cũ",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-02493",
+    "selection_stratum": "suitability_positive",
+    "content": "Công dụng:chống nắng Dành cho da:thường, da nhạy cảm, da hỗn hợp, da khô Mùi hương:thom nhe Sản phẩm khô ráo rất thích. Cần lắc lên trước khi dùng. Dạng sữa, có nâng tone nhẹ nhưng sẽ tệp vào da sau khoảng 5 phút. Mình chỉ bất ngờ khi địa chỉ kho ở KCN Visip - giáp ranh với địa chỉ nhà mình 🤗",
+    "current_labels": {
+      "skincare_texture": "neutral",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "neutral",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Template header 'Dành cho da: X' without user endorsement -> suitability cleared"
+  },
+  {
+    "id": "SKIN-50D-02714",
+    "selection_stratum": "rare_negative",
+    "content": "Hàng của pháp nha mọi người. Thoa kem vào mềm da, da có độ bóng, magges khoảngb5 phút thẩm thấu, ko thấy bết dính đâu ạ. Dùng hết mình ủng hộ tiếp",
+    "current_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Positive texture ('mềm da, thẩm thấu, ko bết dính') mislabeled negative -> fixed to positive"
+  },
+  {
+    "id": "SKIN-50D-02757",
+    "selection_stratum": "rare_negative",
+    "content": "Đóng gói sơ sài hàng như bị khui rồi",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-02906",
+    "selection_stratum": "suitability_positive",
+    "content": "Dành cho da:hỗn hợp Mùi hương:dễ chịu Công dụng:mờ thâm nám Kem mua cho mẹ mk dùng pp này này không anh ta không còn được biết",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Template header 'Dành cho da: X' without user endorsement -> suitability cleared"
+  },
+  {
+    "id": "SKIN-50D-02964",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Mùi hương:thơm Công dụng:trắng da Phù hợp với loại da:tay thơm lắm. nhanh thấu vào da. ủng hộ lâu dài. ship nhanh đóng gói cẩn thận",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-03011",
+    "selection_stratum": "rare_negative",
+    "content": "tư vấn thì nhiệt tình mua hàng shop cũng hai lần rồi mà lần nào cũng gói hàng sơ sài hết lần trước thì còn có một miếng giấy để lót cái hộp còn lần này k có gì để lót hết chỉ có cái hộp gói hàng với hợp kem lúc mở ra cái nấp muốn rớt ra d á rồi lỡ bể hàng rồi sao cho 1 sao luôn",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-03215",
+    "selection_stratum": "suitability_positive",
+    "content": "Bao bì:chac chan, sp nho mua kem khong bao bi Làm đẹp:moi loai da Kinh nghiệm sử dụng:da dung thay phu hop Đã dùng thấy chất kem mỏng nhẹ nên mua xài tiếp",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-03295",
+    "selection_stratum": "suitability_positive",
+    "content": "Phù hợp với loại da:cực khô Sản phẩm gây nhờn dính ra, chỉ thích hợp dùng cho thời tiết rét đậm và khô thì mới tránh bị nhờn dính. Không nên mua nhé mọi người.",
+    "current_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Template header 'phù hợp loại da' overridden by user negative review ('không nên mua') -> suitability cleared"
+  },
+  {
+    "id": "SKIN-50D-03445",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Công dụng:dƯỡng trắng sáng Mùi hương:thơm ngư mùi hoa hồng Dành cho da:mọi loại da Shop giao hàng cực nhanh, mới đặt hôm qua mà nay đã có, săn sale ngày 8/8 229k",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-03448",
+    "selection_stratum": "effectiveness_neutral",
+    "content": "Công dụng:kem chong nang Dành cho da:da hỗn hợp Mùi hương:không mùi Shop ship cho mình thiếu hàng.",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-03457",
+    "selection_stratum": "rare_negative",
+    "content": "Bao bì:chắc chắn Lợi ích:dưỡng ẩm hủ nhỏ nhỏ cute, thấm nhanh, mùi không thích lắm nên mua loại hoa hồng",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "negative",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "negative",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-03525",
+    "selection_stratum": "suitability_positive",
+    "content": "phù hợp cho da dầu mụn 🥰 nhẹ nhàng lành tínhh",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-03724",
+    "selection_stratum": "suitability_positive",
+    "content": "Hũ thứ 4 rồi nha cả nhà ơi, giao hàng thì siêu nhanh, mình dùng thì hợp nhé",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-03775",
+    "selection_stratum": "reaction_positive",
+    "content": "Sản phẩm dùng thích. Ko bị ngứa như dòng anessa milk. Chắc do da mặt mình nhạy cảm. Dùng em này đúng sướng luôn. Apply nhẹ, không bết dính, mùi không nồng như dòng anessa milk. Recommend mng nên dùng mild milk nha",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-03794",
+    "selection_stratum": "reaction_positive",
+    "content": "Mùi hương:ko mui Mấy loại serum của torriden đều thấm nhanh ko nhờn dính. Ko gây kích ứng. Hiệu quả mờ thâm cần quan sát thêm.",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-03853",
+    "selection_stratum": "suitability_positive",
+    "content": "Công dụng:kem dưỡng ngày Mùi hương:thơm nhẹ Dành cho da:da mình da hỗn hợp Giao hàng nhanh,gjejej",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "negative",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "negative",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-04088",
+    "selection_stratum": "suitability_positive",
+    "content": "Chân ái của đời mình. Dùng nhiều loại kem dưỡng rồi và mình đã dừng lại với torriden. Mình da hỗn hợp thiên dầu mà dùng em này khoá lớp skincare ko bị đổ dầu nhiều mà vẫn đủ độ ẩm. Highly recommended nha mn.",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-15223",
+    "selection_stratum": "reaction_negative",
+    "content": "Công dụng:Phục hồi, dưỡng ẩm Khả năng thẩm thấu:kém Da không thuộc dạng nhạy cảm, nhưng khi dùng bị kích ứng",
+    "current_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-04886",
+    "selection_stratum": "suitability_negative",
+    "content": "Kinh nghiệm sử dụng:kem chống nắng ko phù hợp vs da dầu và hỗn hợp thiên dầu, bôi lên cực dính và nồng mùi cồn, có hương liệu Bao bì:đóng gói chắc chắc, cẩn thận",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-05400",
+    "selection_stratum": "suitability_negative",
+    "content": "Công dụng:CHống nắng Mùi hương:không Phù hợp với loại da:dầu Chất lượng sp tuyệt vời , ship siêu nhanh , mua mall nên khỏi lo chất lượng",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": true,
+    "audit_notes": "Template header 'phù hợp loại da' falsely marked negative -> suitability cleared"
+  },
+  {
+    "id": "SKIN-50D-05800",
+    "selection_stratum": "suitability_negative",
+    "content": "Lợi ích:Kcn mát Kinh nghiệm sử dụng:Dễ tán nhưng đổ mổ hôi thì dễ bị trôi. Không phù hợp dùng ngoài trời Làm đẹp:Dùng thích nên mình mua nhiều lần rồi. Lần này ship nhanh, trong vòng 12h là mình nhận được rồi",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-15295",
+    "selection_stratum": "reaction_negative",
+    "content": "Da mình rất khô và có mụn ẩn, dùng serum thì k bị bong tróc hay rát da gì hết",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Negated reaction (ko kích ứng/ko cay mắt/ít khi lên mụn) mislabeled as negative -> fixed to positive"
+  },
+  {
+    "id": "SKIN-50D-06026",
+    "selection_stratum": "suitability_negative",
+    "content": "Hương thơm:ko mùi Lợi ích:chống nắng Mk test ra mu bàn tay thấy thấm nhanh lắm nha ko bết rít thấm nhanh cực mk mua sài thử coi hợp trộm vía ko hợp lần sau mua ủng hộ shop tip😊",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "negative",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "negative",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-06148",
+    "selection_stratum": "reaction_negative",
+    "content": "Bao bì:bifnh thường Hương thơm:khoong muif Kinh nghiệm sử dụng:khoong Xem xài bị lên mụn nha, k giống lúc trc mình mua của shop khác rẻ nhưng k chất lượng mn cảnh giác",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-06440",
+    "selection_stratum": "suitability_negative",
+    "content": "Công dụng:chong nang Mùi hương:khong Phù hợp với loại da:dau mun sản phẩm dùng rất thích. đã mua nhiều lần",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Template header falsely marked negative -> suitability cleared"
+  },
+  {
+    "id": "SKIN-50D-15341",
+    "selection_stratum": "reaction_positive",
+    "content": "Mẹo:chong nang Làm đẹp:chống nắng :v Kinh nghiệm sử dụng:bôi lên da Ko kích ứng, da mình hỗn hợp sài ok ko kích ứng ko ngứa ko bết thấm tương đối nhanh, đáng mua",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-15351",
+    "selection_stratum": "reaction_negative",
+    "content": "Mùi hương:có mùi cồn nhẹ Dành cho da:nhạy cảm Công dụng:chống nắng tốt, thấm nhanh, mình ít khi lên mụn khi dùng kcn này Đã nhận đủ hàng Mình xài nhiều lần rồi nên đợt này săn sale thôi",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": true,
+    "audit_notes": "Negated reaction (ko kích ứng/ko cay mắt/ít khi lên mụn) mislabeled as negative -> fixed to positive"
+  },
+  {
+    "id": "SKIN-50D-06995",
+    "selection_stratum": "reaction_negative",
+    "content": "Bao bì:hu jar nhựa cứng Thấy qc nhiều nhưng ko dám mua. Mua dot 11.11, mới xài được 3 ngày nhưng mình phải suy nghĩ lại, mh sẽ mua thêm màu hồng,và xanh. Mình thoa trước ngủ,sáng dậy da căng bóng,mượt ko bị dầu. Trước đó từng xài hadalabo và Innisfree,da mình bị kích ứng và cực đo dầu.sp này gq duoc vde đổ dầu của mh.dù có 3 ngay nhưng kq mang lại bắt ngờ. Sẽ mua thêm 2 màu còn lại",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Reaction negative belonged to prior product comparison"
+  },
+  {
+    "id": "SKIN-50D-07053",
+    "selection_stratum": "reaction_positive",
+    "content": "Mùi nhẹ, nguyên liệu organics nên xài rất ok, ko bị kích ứng. Recommend",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-07385",
+    "selection_stratum": "suitability_negative",
+    "content": "Công dụng:kEm chống nắng Mùi hương:NHẹ Sản phẩm ship nhanh, hương nhẹ, hơi cảm giác cồn, tuy nhiên với da mình ko hợp lắm vì hơi bí.",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-07516",
+    "selection_stratum": "reaction_positive",
+    "content": "KCN xài khá ổn, phù hợp với giá tiền, chất sữa dễ thấm, mùi dễ chịu, không gây kích ứng cho da mình còn da mấy bạn thì mình hỏng có biết đâu nha có điều shop giao hàng gì mà bao bì nó nhăn nhúm quá (mình quên chụp lại rồi hihi) :*) Tính rate 4,5 sao cho shop mà hong được nên rate 3 sao nha",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-07521",
+    "selection_stratum": "reaction_negative",
+    "content": "Mùi hương:rất nồng Công dụng:chống nắng Dành cho da:Không phù hợp cho da nhạy cảm cảm Trải nghiệm rất tệ ạ Lúc nhận hàng rất háo hức vì xem review rất tốt Nhưng sản phẩm rất đáng thất vọng Mùi hương liệu rất nồng Tuy đã mua chính hãng nhưng sau khi dùng thì lại bị kích ứng mẫn đỏ Không tốt như review Thật sự thất vọng",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "negative",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "neutral"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "negative",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "neutral"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-07553",
+    "selection_stratum": "reaction_negative",
+    "content": "Làm đẹp:sài lên mụn Bao bì:sp cự trệ đóng gói lỏng lẻo Hương thơm:mùi hôi",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-07583",
+    "selection_stratum": "reaction_positive",
+    "content": "Hương thơm:nhje Mẹo:duongwx da Làm đẹp:binhf thuongw Da dầu dùng chắc ok chất thấm nhanh k kích ứng nhưng da khô chắc k đủ đô tại dùng xong cx k quá ẩm",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-07589",
+    "selection_stratum": "suitability_negative",
+    "content": "Công dụng:Chống nắng Mùi hương:không Phù hợp với loại da:thiên dầu, trẻ em Xài rất ưng, k bết rít hay bí chân lông. Rất hài lòng sp này",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Template header falsely marked negative -> suitability cleared"
+  },
+  {
+    "id": "SKIN-50D-07714",
+    "selection_stratum": "suitability_negative",
+    "content": "Dành cho da:da hỗn hợp thiên dầu mình dùng k hợp hay bị sao ý, bôi lên táp táp rất cẩn thận nhưng vẫn bị bở ra như kiểu ghét ý huhu. Lần đầu bôi thì cứ bôi ra như bthg lại càng bị như vậy nhiều k hiểu sao, thất vọng quá! vẫn chưa tìm được kcn chân ái",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-07741",
+    "selection_stratum": "reaction_positive",
+    "content": "Công dụng:chống nắng Da khô hợp không nổi mụn ẩn, đã sài 3 chai rồi ổn nên mua tiếp",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-07927",
+    "selection_stratum": "reaction_negative",
+    "content": "Dùng đc mấy ngày lên mụn :)))) trong khi tui là người rất út khi nổi mụn",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-08194",
+    "selection_stratum": "suitability_negative",
+    "content": "Công dụng:chống nắng Mùi hương:ko Dành cho da:dầu Hơi bết sau khi apply, cảm giác ko hợp lắm với da khô như mình. Phải phủ phấn lại trước mới bôi kem nền dc á",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-08206",
+    "selection_stratum": "reaction_negative",
+    "content": "Lợi ích:da đỡ khô Bao bì:chac chan Hương thơm:khong có sản phẩm rất phù hợp luôn, mình da dầu mụn nhạy cảm dùng hợp, da mình đỡ bong tróc hẳn",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "negative",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Curative/healing context mislabeled as reaction negative -> fixed to positive"
+  },
+  {
+    "id": "SKIN-50D-08322",
+    "selection_stratum": "reaction_positive",
+    "content": "Dịu nhẹ nha Da hhtd và nhạy cảm dùng cũng đc đó Mới sd ko thấy bị kích ứng gì",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-15434",
+    "selection_stratum": "reaction_positive",
+    "content": "Giao hàng rất nhanh,..đóng gói rất ok luôn.......kem đánh thấm nhanh, ko có vệt trắng...ko kích ứng",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-08531",
+    "selection_stratum": "reaction_positive",
+    "content": "Đã dùng nhiều lần rồi ko có gì để chê ạ. Thấm nhanh, mịn da, ko kích ứng, ko mùi...có điều giá chua quá hì :))))",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-08606",
+    "selection_stratum": "reaction_negative",
+    "content": "Là sr có thành phần từ dịch ốc sên và tinh chất rau má nên rất tốt cho làn da nhạy cảm dễ kích ứng và bong tróc,thoa lên c cảm giác man mác dễ chịu,giảm mẫn đỏ và phù hợp với làn da đang phục hồi",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Curative/healing context mislabeled as reaction negative -> fixed to positive"
+  },
+  {
+    "id": "SKIN-50D-08669",
+    "selection_stratum": "suitability_negative",
+    "content": "NChuBao bì tốt. Có một lưu ý ntn những người có da dầu mụn như mk thì đừng nên mua loại này vì sẽ gây bít tắc lỗ chân lông.sp có cấp ẩm nhẹ ko kiềm dầu. Ko trắng da lắm cái(này ưng).Trên lý thuyết thì ko hợp vs da dầu mụn nhưng mk dùng thì chưa bị kíchứng j lắm. Serum dạng lỏng, mùi ko đc tự nhiên4*",
+    "current_labels": {
+      "skincare_texture": "neutral",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "neutral",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-08694",
+    "selection_stratum": "reaction_negative",
+    "content": "Thành phần:có B5 và HA nên mấy bạn Treatment dùng rất tốt Công dụng:mình đang trong giai đoạn treatment, nên sp rất tốt Khả năng thẩm thấu:Sp thấm khá nhanh Đây là sp tốt, đối với mình có khả năng phục hồi cao. Mình dùng tretinoin kết hợp với serum giảm khả năng bong tróc da. /Shop gói hàng kĩ lắm, bọc nhiều lớp/",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "positive",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Curative/healing context mislabeled as reaction negative -> fixed to positive"
+  },
+  {
+    "id": "SKIN-50D-15453",
+    "selection_stratum": "reaction_positive",
+    "content": "Công dụng:chống nắng Mùi hương:hương cồn Dành cho da:da khô Phù hợp loại da không bị dị ứng xứng đáng.",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "positive",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "positive",
+      "skin_reaction": "positive",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-08754",
+    "selection_stratum": "reaction_negative",
+    "content": "Dành cho da:thường Mùi hương:k mùi Công dụng:chống nắng mịn da Chống nắng mịn da, ít bị dị ứng, đã xài 7 năm nay, hơn 300 lẻ combo 2 chai, đc tặng thêm thỏi son xịn xò date xa, xl vì clip k lq",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "negative",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Negated reaction (ko kích ứng/ko cay mắt/ít khi lên mụn) mislabeled as negative -> fixed to positive; Product used for 7 years 'chống nắng mịn da' mislabeled negative -> fixed to positive"
+  },
+  {
+    "id": "SKIN-50D-08790",
+    "selection_stratum": "reaction_negative",
+    "content": "Kinh nghiệm sử dụng:. Làm đẹp:. Mẹo:. Mới mở ra thấy cái nắp cấn cấn r, như kiểu mở ra r lắp lại ý, dùng đc 1 lần cái lên một đống mụn viêm luôn, bôi lên da thì bị châm chích.(T vứt luôn r nên k có hình chụp) Nch là hàng FAKE, k nên mua",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-08855",
+    "selection_stratum": "reaction_positive",
+    "content": "Cái kem dưỡng này nó mỏng nhẹ và mát vô cùng. Mình chọn nó như là 1 bước làm dịu da và khoá ẩm sau cùng cho lớp skincare. Nó thấm mát lạnh ráo ko hề bết ko dính gì. Da mình là da bình thường ko khuyết điểm, nên chọn nó là ổn, các sản phẩm căng bóng hay trắng da thì cứ chọn serum hay kem là nhiệm vụ đó, đối với mình kem dưỡng chỉ cần nv, mặt đang nóng rát mà thoa nó lên ta nói dịu mà mát rượu đã gì đâu. Sáng ra da vẫn đủ ẩm mịn và căng. Nếu ai muốn hiệu quả của nó tuyệt vời kiểu vừa căng bóng vừa cấp ẩm mạnh thì ko có nha. Ai thích thoáng da lớp ẩm dịu nhẹ ráo mát thì mua",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-09035",
+    "selection_stratum": "suitability_negative",
+    "content": "Mình dùng thử khoảng hơn 2 tuần và mặt lên nhiều mụn hơn trc, chắc do cơ địa k hợp huhu.",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-09108",
+    "selection_stratum": "reaction_positive",
+    "content": "Công dụng:giảm mụn và thâm sau mụn Mùi hương:có mùi hoá học nhẹ Mua đợt sale mà lại còn được quá trời quà, chai 30ml giá hơn có 580k xíu. Hy vọng có cải thiện rõ rệt so với dòng Cicaplast B5. Tinh chất có mùi hắc nhẹ nhưng chịu được, không thấy châm chích. Dạng lỏng",
+    "current_labels": {
+      "skincare_texture": "neutral",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "negative",
+      "price": "neutral",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "neutral",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "negative",
+      "price": "neutral",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-09189",
+    "selection_stratum": "reaction_positive",
+    "content": "Hương thơm:ko mùi Làm đẹp:cấp ẩm cho da Bao bì:đẹp Săn sale dc giá siu hời luôn còn dc tặng thêm kcn vs tinh chất , serum sài khá ổn ko châm chích nchung là ok",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "positive",
+      "smell": "neutral",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-09200",
+    "selection_stratum": "suitability_negative",
+    "content": "Giao đủ hàng mới dùng thử xem sao đợt trước mua loại hồng nâng tông dùng không hợp mua thử loại này dùng xem sao",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-09333",
+    "selection_stratum": "reaction_negative",
+    "content": "Công dụng:dưỡng trắng, cấp ẩm Khả năng thẩm thấu:nhanh Thành phần:C Hơi châm chích lúc đầu, lỏng, nhanh thấm",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-09527",
+    "selection_stratum": "reaction_negative",
+    "content": "Tớ dùng kem b5 được gần 1 tuần , da tớ bị kích ứng thời tiết đỏ và rát , sau một ngày sd nó đã giảm rõ dệt . Sau đó tớ vẫn duy trì boii 2 lần 1 ngày 1 lớp kem mỏng . Do cải tiến moeis nên tớ thấy ko bị bết lắm đâu , khá dễ thấm í . Bôi 1 lớp vừa đủ lên da thì ok lắm nha",
+    "current_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "positive",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-09579",
+    "selection_stratum": "suitability_negative",
+    "content": "Lợi ích:duongwx amar và làm dịu da Bao bì:nhựa Mẹo:booi nhiều ở các vùng da khô Sản phẩm hiệu quả. Dưỡng ẩm trung bình. Không phù hợp cho da khô",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "neutral",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-09665",
+    "selection_stratum": "suitability_negative",
+    "content": "Da mình dầu xài sao k thấm nổi nó cứ 1 lớp trên mặt. Chắc tại mình k hợp. Chứ đang xài HA vs Nia 20 của hãng thấy ok lắm",
+    "current_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "negative",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-09801",
+    "selection_stratum": "reaction_negative",
+    "content": "Mùi hương:dễ chịu Dùng kiềm dầu ổn, chính vì thế mà ra nhiều mồ hôi bị ngứa lăn tăn",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "positive",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "positive",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-09825",
+    "selection_stratum": "suitability_negative",
+    "content": "Chống nắng:ổn Kiểm soát dầu:ổn Hương thơm:ổn Đây là hãng lớn nhưng cách xử lý với cho khách hàng không hợp lý, và tại sao lại dụ ohair deal sốc trc khi mua hàng ạ???? KOC khác ko cần bấm thì hàng quà tặng vẫn hiện or ko hiện vẫn tặng chứ thì shop lại bảo là phải bấm mới được. Nhận hàng vì lý do tiếc do mã 35% lận và sản phẩm tốt nhưng cách xử lý của shop lại gây khó chịu",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "not_mentioned",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": true,
+    "audit_notes": "Substring collision 'không hợp lý' (customer service) -> suitability cleared to not_mentioned"
+  },
+  {
+    "id": "SKIN-50D-09828",
+    "selection_stratum": "suitability_negative",
+    "content": "Đã nhận đủ hàng khuyến mãi kèm. Mua được giá cũng tốt. nói chung xài vichy mấy năm rồi. đổi loaii khác cũng không hợp. Chỉ cần canh giá tốt để mua là ok",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "positive",
+      "skin_reaction": "not_mentioned",
+      "smell": "not_mentioned",
+      "price": "positive",
+      "packing": "not_mentioned",
+      "shipping": "positive"
+    },
+    "is_changed": true,
+    "audit_notes": "Context: using brand for years, other types don't suit -> fixed suitability to positive"
+  },
+  {
+    "id": "SKIN-50D-09848",
+    "selection_stratum": "suitability_negative",
+    "content": "Chắc do mk dùng k hợp sao chứ thấy kiểu jh ý. Sao mng lại khen nhìu vậy kb 3 cái gói nhỏ cho thêm mùi n nồng kiều jh bôi vào n bột bột",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "negative",
+      "skin_reaction": "not_mentioned",
+      "smell": "negative",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-10004",
+    "selection_stratum": "reaction_negative",
+    "content": "Sử dụng sau 3 ngày mặt bắt đầu nổi mụn. Đóng gói thì sơ xài, mặc dù là shop mall nm không công tâm j hết",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "negative",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  },
+  {
+    "id": "SKIN-50D-10070",
+    "selection_stratum": "reaction_negative",
+    "content": "• da mình là tb trắng nma thấy vẫn nâng tông hơi lố 1 chút, 10p sau tệp vào thì đỡ hơn xíu • lúc bôi lên có hơi đỏ da k b có phải kích ứng k • đổ mồ hôi thì có cảm giác kcn cũng trôi theo ( mình k phủ phấn )",
+    "current_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "audit_labels": {
+      "skincare_texture": "not_mentioned",
+      "skincare_effectiveness": "not_mentioned",
+      "skin_suitability": "not_mentioned",
+      "skin_reaction": "negative",
+      "smell": "not_mentioned",
+      "price": "not_mentioned",
+      "packing": "not_mentioned",
+      "shipping": "not_mentioned"
+    },
+    "is_changed": false,
+    "audit_notes": "Audited: current labels confirmed accurate"
+  }
+]

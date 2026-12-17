@@ -1,0 +1,55 @@
+# Chỉ dùng 3 notebook này để train BamiBERT ABSA
+
+## Bộ chia mới FashionReviews
+
+Phiên bản hiện tại dùng `snapshots/public_v2_grouped`. Notebook 01 đọc snapshot `public_v1` nếu đã có để tạo **candidate mới**, không ghi đè dữ liệu cũ. FashionReviews chia theo nhóm với tỷ lệ mục tiêu 80/10/10, xấp xỉ theo số review; các nhóm trùng hoặc Jaccard bigram >=0,85 không bị tách. Nếu nhóm chạm một split cố định của Vi-CloABSA/son môi thì ghim vào split đó; nếu chạm nhiều split cố định thì loại các review FashionReviews thuộc nhóm. Những review benchmark khác giữ nguyên split. Báo cáo ghi rõ các nhóm gần trùng sẵn có giữa split của benchmark khác; không tuyên bố loại toàn bộ rò rỉ ngữ nghĩa.
+
+Thuật toán prefix-filter kiểm tra các cặp bigram-set đạt ngưỡng; nếu số ứng viên vượt giới hạn thì dừng, không âm thầm bỏ kiểm tra. Không nhận diện chắc chắn được mọi bản dịch/diễn đạt lại hoặc cùng sản phẩm do nguồn thiếu lineage/product ID. Tập FashionReviews mới chỉ là holdout nội bộ có provenance chưa xác minh, không thay tập gold do người gán độc lập.
+
+Mở `prepared/public_v2_grouped/split_report.json` và `group_membership.jsonl`, rà nhóm lớn và phân bố nhãn trước khi đặt `AUDIT_REVIEWED=True` để khóa snapshot. Candidate kèm checksum đầu vào/đầu ra để tránh tái sử dụng nhầm dữ liệu. Trước khi khóa, các bảng CSV chỉ mô tả candidate; sau khi khóa thì mô tả snapshot. Notebook 02/03 cùng trỏ snapshot v2; phải upload lại cả ba notebook và train lại từ BamiBERT gốc. Không đánh giá test FashionReviews mới bằng checkpoint đã học toàn bộ FashionReviews ở v1. Wrapper train từ chối `init_checkpoint` với protocol này. Mô hình/run v1 không được chọn cho snapshot v2 vì khác manifest.
+
+1. **01_Prepare_Data.ipynb**: tải và chuẩn hóa FashionReviews, Vi-CloABSA, review son môi; rà trùng và cố định split. Có bảng số review theo nguồn/ngành/tập và bảng 13 khía cạnh × 4 nhãn, tách train/validation/test; chỉ rõ nhãn thiếu -100 và lớp ít mẫu. Xuất `review_counts.csv`, `label_counts_by_industry.csv`, `label_counts_by_source.csv`, `rare_train_labels.csv` trên Drive. Chạy một lần, CPU được. Phần thống kê không oversample hay đổi dữ liệu.
+2. **02_Train_BamiBERT.ipynb**: bật GPU, train thật với `Qualcomm-AI-Research/BamiBERT`, chọn checkpoint bằng validation. Mặc định `SMOKE=False`, **một run** loss cân bằng riêng theo nguồn/khía cạnh/lớp, tối đa 8 epoch, early stopping 2, batch 4 × accumulation 4, max length 256, AMP và gradient checkpointing. In và lưu `training_balance_plan.csv` trước khi train, cảnh báo các lớp validation dưới 5 mẫu.
+3. **03_Evaluate_and_Export.ipynb**: nạp model tốt nhất, tính metric từng ngành/khía cạnh, vẽ biểu đồ và confusion matrix, xuất model ZIP; không train lại.
+
+Không cần chạy bộ 12 notebook, baseline, ablation hoặc chuẩn bị dữ liệu riêng ở giai đoạn này. Các file cũ vẫn được giữ để tham khảo, không nằm trong luồng train chính.
+
+Upload lại cả ba notebook mới lên Colab. Ba notebook độc lập, chứa code cần thiết và dùng chung thư mục Drive `MyDrive/DACN2_ABSA_TRAIN`. Snapshot hiện tại là `public_v2_grouped`. Mỗi lần train có run ID mới. Checkpoint BamiBERT nằm trong `runs/bamibert/full` (hoặc `smoke`), tách khỏi PhoBERT; lựa chọn model có kiểm tra đúng model ID. Model chọn bằng validation; test chỉ đánh giá cuối.
+
+BamiBERT nhận **văn bản thô**, không tách từ bằng underthesea trong train/validation/test hoặc suy luận. Cấu hình checkpoint lưu `word_segmenter: none`; lúc nạp lại áp dụng đúng cấu hình này. Không cần cài underthesea cho bộ BamiBERT. Dữ liệu đầu vào có thể tái sử dụng snapshot v1; FashionReviews được chia mới theo nhóm ở v2, các nguồn còn lại giữ split. Nếu đã có snapshot v2 hợp lệ thì tái sử dụng. Bản notebook train PhoBERT cũ đã chuyển sang `notebooks/legacy/02_Train_PhoBERT.ipynb`.
+
+Notebook 02 đo toàn bộ train/validation (không đọc test) bằng tokenizer BamiBERT với văn bản thô, không truncation/padding, tính cả token đặc biệt. Bảng `token_length_audit.csv` và JSON trên Drive ghi P50/P90/P95/P99, số và tỷ lệ review bị cắt ở 256/384/512 token theo split/nguồn/ngành. Mặc định chọn mức nhỏ nhất có tỷ lệ cắt <=1% ở mọi nguồn của từng split. Đây là ngân sách độ phủ thực dụng, không bảo đảm tối ưu F1; nếu 512 vẫn không đạt thì dừng trước train để đọc báo cáo và ghi đè có chủ đích bằng `MAX_LENGTH_OVERRIDE`. Không tự tăng lên 2.048 chỉ vì model hỗ trợ. Chưa có kết quả đo thực tế đến khi chạy ô audit trên Colab.
+
+Ô cấu hình tập trung của notebook 02: LR 2e-5, tối đa 8 epoch, patience 2, effective batch 16, weight decay 0.01, warmup 0.10, clip gradient 1.0, seed 42. Các giá trị weight decay/warmup/clip nay truyền rõ vào hàm train và lưu trong config checkpoint. Max length tự chọn bằng audit; batch vật lý mặc định 4 ở 256 token hoặc 2 ở 384/512 token, accumulation tương ứng 4 hoặc 8. `BATCH_SIZE_OVERRIDE` cho phép giảm tiếp nếu OOM nhưng phải chia hết 16. Các mô tả 256 cố định trong tài liệu cũ được thay bằng quyết định audit này. Upload lại notebook 02 mới; notebook 03 đọc max length từ checkpoint nên tự dùng đúng độ dài đã train.
+
+Phần **Xem dữ liệu trước khi train** trong notebook 02 chạy trước ô cấu hình/GPU/tokenizer, bằng CPU. Đọc train/validation từ snapshot: bảng số review theo split/ngành/nguồn, bảng đủ 13 khía cạnh × 4 lớp và nhãn unknown, cảnh báo lớp cảm xúc train dưới 100 mẫu. Hiển thị mặc định 3 review mỗi nguồn với toàn văn và nhãn; đổi `PREVIEW_SPLIT`, `PREVIEW_SOURCE`, `PREVIEW_ASPECT`, `PREVIEW_LABEL`, `PREVIEW_PER_SOURCE`, `PREVIEW_SEED` để xem thêm. Không sửa dữ liệu, không đọc nội dung test, không train. Xuất `preview_review_counts.csv` và `preview_label_counts.csv` trên Drive. Muốn xem preview cần khóa snapshot thành công ở notebook 01 trước.
+
+Notebook 01 dừng ở `AUDIT_REVIEWED=False` trước khi khóa snapshot mới. Đọc `prepared/public_v2_grouped/split_report.json`, `group_membership.jsonl` và các bảng nhãn rồi mới xác nhận rà xong. Thống kê nhãn lưu tại `label_distribution.csv`; các khía cạnh chưa có validation/test không được coi là đã đánh giá chỉ vì model có đầu ra cho chúng.
+
+Notebook 02 kiểm tra GPU và tách từ trước khi train dài. Mỗi lần validation cải thiện sẽ lưu đầy đủ encoder, tokenizer, classifier, cấu hình và metric trong `checkpoints/epoch_...`; `best_checkpoint.json` trỏ tới bản đã ghi xong. Giữ checkpoint tốt các epoch trước để không làm hỏng bản cũ nếu phiên bị ngắt trong lúc ghi bản mới. Khi đã chọn được model cuối, ZIP chỉ chứa best checkpoint để tránh gom nhiều bản model.
+
+Nếu phiên bị ngắt **sau ít nhất một epoch đã lưu xong**, notebook 03 có thể nạp lại với `ALLOW_PARTIAL_RECOVERY=True`. Mặc định False để chỉ dùng run đã train xong. Đây là khôi phục model để đánh giá/suy luận, chưa phải tiếp tục đúng trạng thái optimizer. Chạy lại ô train sẽ tạo run mới. Việc chọn giữa các run luôn dùng validation, không dùng điểm test.
+
+Thư viện được ghim ở [Transformers 4.57.6](https://pypi.org/project/transformers/4.57.6/) và scikit-learn 1.6.1. Giữ PyTorch/CUDA do Colab cung cấp; notebook in phiên bản thực tế. Nếu Colab yêu cầu restart sau khi cài, restart session rồi chạy từ đầu. Việc ghim phiên bản giúp tái lập môi trường, không bảo đảm chạy được trên mọi phiên bản runtime tương lai.
+
+Mỗi epoch lấy số lượt mẫu bằng số review train, có hoàn lại và cân bằng ba nguồn, khác bản trước giới hạn 30.000 lượt. Ngân sách này lớn hơn và có thể chạy lâu trên Colab. Đây không phải duyệt toàn bộ từng review đúng một lần. Cấu hình đầu tiên dùng LR 2e-5; nếu đủ GPU, bật `RUN_EXTRA_LR=True` để thử thêm 1e-5 và chọn bằng validation. Không tăng epoch vô hạn hoặc chọn theo test.
+
+Nếu GPU thiếu bộ nhớ, giảm batch xuống 2 và tăng accumulation lên 8 để giữ batch hiệu dụng 16. Gradient checkpointing giảm bộ nhớ và có thể làm chậm train. AMP không làm thay đổi mục đích của việc chọn checkpoint bằng validation. Chưa hỗ trợ resume chính xác optimizer sau khi mất phiên Colab.
+
+Không bảo đảm mức điểm cụ thể trước khi chạy. FashionReviews v2 có holdout nội bộ theo nhóm, provenance chưa rõ; nhãn thiếu mask -100, không chuyển thành nhãn vắng mặt 0. Test công khai và holdout nội bộ khác test shop thật gán tay; dữ liệu làm đẹp chủ yếu là son môi. Pipeline này chỉ ABSA, chưa train spam.
+
+Phiên bản hiện tại mặc định `class_balance='source_sqrt_capped'`: tính trọng số riêng cho từng **nguồn × khía cạnh × lớp**, tránh gộp lớp giá son môi hiếm với lớp giá thời trang đông hơn. Trọng số chỉ tính từ train; nghịch căn bậc hai tần suất, giới hạn tỷ lệ minority/majority tối đa 3, chuẩn hóa kỳ vọng bằng 1 trong từng nguồn/khía cạnh. `-100` bỏ qua và lớp không có mẫu không được tạo nhãn giả. Source sampler vẫn cân bằng ba nguồn có hoàn lại; không tăng số lượt mẫu mỗi epoch và không thêm oversampling lớp chồng lên weighted loss.
+
+`RUN_CLASS_BALANCE_COMPARISON=False`, `RUN_EXTRA_LR=False` mặc định chỉ chạy **một cấu hình** để tiết kiệm GPU. Chỉ bật so sánh nếu chủ động có thêm ngân sách. Cơ chế global `sqrt_capped` cũ vẫn dùng được nhưng không là mặc định. Thời gian thực tế phụ thuộc GPU và early stopping, không bảo đảm hoàn tất trong 3 giờ. Tối đa 8 epoch vẫn có thể lâu hơn run 5 epoch trước đây.
+
+Các run mới train từ BamiBERT gốc trên snapshot hiện có, không tiếp tục checkpoint cũ hoặc optimizer cũ. Các run cũ vẫn có thể được chọn nếu validation tốt hơn. Chưa chạy phiên bản nâng cấp trên GPU; không bảo đảm điểm tăng. Test công khai đã được xem trong quá trình phát triển nên cần tập độc lập mới để kết luận chất lượng cuối cùng. Muốn tạo lại notebook sau khi sửa module: `python create_focused_notebooks.py`.
+# Fine-tune skincare 5.000 — bản mới
+
+**Mốc 20.000, chưa train:** notebook `08_Preannotate_Skincare20000.ipynb` + `artifacts/skincare_20000_preannotation_20261025/skincare20000_candidates.zip` đề xuất nhãn cho 15.000 ứng viên mới bằng checkpoint run 07. Giữ nguyên 5.000 cũ và validation/test. Lô mới chưa được duyệt để train; xem START_HERE.md trong thư mục gói và `docs/SKINCARE_20000_STAGE.md`.
+
+**Thí nghiệm thứ hai, sau run 06:** dùng `07_Train_Skincare5000_Coverage.ipynb` + `artifacts/skincare_coverage_colab_20261024/skincare5000_coverage_v4.zip`. Rà train có ghi bằng chứng, giữ nguyên validation/test, mỗi epoch học đủ 5.000 skincare và replay 5.000 lượt/nguồn cũ. Cùng baseline epoch 4, run mới riêng; xem START_HERE.md cùng thư mục gói.
+
+**Nếu đã có dữ liệu/checkpoint cũ trên Drive:** dùng notebook `06_Train_Skincare5000_Reuse_Drive.ipynb` và ZIP `artifacts/skincare_drive_delta_20261024/skincare5000_drive_delta.zip` (khoảng 2,7 MB). Chỉ bổ sung skincare và mã chạy; tái sử dụng snapshot `public_v2_grouped` và checkpoint epoch 4 đã có. Xem `START_HERE.md` cùng thư mục gói. Bản 05 bên dưới là phương án đầy đủ khi chưa có input trên Drive.
+
+Dùng `05_Train_BamiBERT_Skincare5000.ipynb` cùng gói `artifacts/skincare_training_5000_v2_20261024/bamibert_skincare5000_v2.zip`. Hướng dẫn tại `artifacts/skincare_training_5000_v2_20261024/START_HERE.md`. Đây là lượt warm-start từ checkpoint 13 đầu sang 17 đầu trên 93.675 review train (5.000 skincare); chưa chạy train hoặc chấm test. Notebook 04/gói v1 chỉ có 780 skincare. Các hướng dẫn phía dưới mô tả luồng baseline cũ.
+

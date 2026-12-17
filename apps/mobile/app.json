@@ -1,0 +1,36 @@
+{
+  "expo": {
+    "name": "DACN2 Marketplace",
+    "slug": "dacn2-marketplace",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "vn.udn.vku.dacn2.marketplace"
+    },
+    "android": {
+      "package": "vn.udn.vku.dacn2.marketplace",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Cho phép DACN2 dùng vị trí GPS để tính phí ship Hỏa tốc 2h và gợi ý địa chỉ nhận hàng."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Cho phép DACN2 chọn ảnh sản phẩm từ thư viện để tìm kiếm bằng hình ảnh.",
+          "cameraPermission": "Cho phép DACN2 dùng camera chụp sản phẩm để tìm kiếm bằng hình ảnh."
+        }
+      ]
+    ]
+  }
+}

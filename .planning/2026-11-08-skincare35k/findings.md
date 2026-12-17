@@ -1,0 +1,3 @@
+Parent: bamibert_skincare_neutral_review_20261108; 113025 train, 24350 skincare. Need 10650. Existing v7 draft labels are non-gold and not accepted. Preserve all holdouts and exclusions.
+Exact-screened raw candidate pool:187257. Old manual rejected rows and all available quarantine JSONL protected. Holdout labels not used, only text for leak screening. Shared public rating/ABSA files protected too.
+Selected exactly10650, 3550 per group; 3195 reaction cue,3195 suitability cue,4260 natural. First manual100 sample uncovered6 ad/resale rows and3 product-referent issues; nine screened replacements running. Package includes corrected parent snapshot to avoid reverting repaired labels on Colab.

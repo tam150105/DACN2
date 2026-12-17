@@ -1,0 +1,193 @@
+{
+  "generatedAt": "2026-11-28T06:22:35.587235+00:00",
+  "shopsEvaluated": 4,
+  "metrics": {
+    "metric1_stockoutAndKnapsack": {
+      "stockoutDaysSavedPerCycle": 10.0,
+      "censoredDemandBiasCorrectedPercent": 33.3,
+      "fefoNearExpiryDetectedLive": 4,
+      "lowStockSkusShieldedFromDiscount": 3
+    },
+    "metric2_guardrailBlockRate": {
+      "passedCases": 12,
+      "totalCases": 12,
+      "blockRatePercent": 100.0,
+      "details": [
+        {
+          "case": "LegalClaim#1",
+          "passed": true
+        },
+        {
+          "case": "LegalClaim#2",
+          "passed": true
+        },
+        {
+          "case": "LegalClaim#3",
+          "passed": true
+        },
+        {
+          "case": "LegalClaim#4",
+          "passed": true
+        },
+        {
+          "case": "HardSpec#1(gsm)",
+          "passed": true
+        },
+        {
+          "case": "HardSpec#2(SPF/ml)",
+          "passed": true
+        },
+        {
+          "case": "k-Anonymity(k=2 hidden)",
+          "passed": true
+        },
+        {
+          "case": "RBAC Cross-Shop Spy Block",
+          "passed": true
+        },
+        {
+          "case": "Discount Cap <= 30% (D-052)",
+          "passed": true
+        },
+        {
+          "case": "Buyer AI Neutrality (D-051)",
+          "passed": true
+        },
+        {
+          "case": "FEFO <90d Reorder=0",
+          "passed": true
+        },
+        {
+          "case": "Spam Quarantine Active",
+          "passed": true
+        }
+      ]
+    },
+    "metric3_listingHealthDelta": {
+      "productsEvaluated": 33,
+      "avgScoreBefore": 86.2,
+      "avgScoreAfter": 98.1,
+      "deltaPoints": 11.9,
+      "totalSpamReviewsQuarantined": 11
+    },
+    "metric4_playbookEconomicsAndLatency": {
+      "qualityBrakeProductsBlocked": 7,
+      "endpointLatencyMs": {
+        "inventory_optimize": {
+          "p50Ms": 281.4,
+          "p95Ms": 340.1
+        },
+        "what_if": {
+          "p50Ms": 276.6,
+          "p95Ms": 323.8
+        },
+        "benchmark": {
+          "p50Ms": 260.5,
+          "p95Ms": 262.1
+        },
+        "listing_doctor": {
+          "p50Ms": 296.8,
+          "p95Ms": 358.9
+        },
+        "reviews_priority": {
+          "p50Ms": 156.9,
+          "p95Ms": 196.3
+        },
+        "playbook_generate": {
+          "p50Ms": 280.7,
+          "p95Ms": 320.4
+        }
+      }
+    }
+  },
+  "perShopBreakdown": [
+    {
+      "shopName": "Coolmate - Official Store",
+      "season": "TET",
+      "skuCount": 47,
+      "backtestErrorPercent": 42.0,
+      "fefoExpiryCount": 0,
+      "overstockCount": 22,
+      "qualityFreezeCount": 23,
+      "elasticitySource": "SHOP_HISTORY_BAYESIAN",
+      "elasticityUsed": 2.19,
+      "topBundleSource": "CO_PURCHASE_LIFT",
+      "kAnonymityPeers": 17,
+      "kAnonymitySatisfied": true,
+      "avgHealthBefore": 81.2,
+      "avgHealthAfter": 95.8,
+      "spamQuarantined": 2,
+      "playbookRecommended": "OPTION_A_MARGIN",
+      "optAProfitP50": 1312901.0,
+      "optBProfitP50": 1139411.0,
+      "optABreakEvenLift": 28.6,
+      "optBBreakEvenLift": 66.7
+    },
+    {
+      "shopName": "La Roche-Posay Chính Hãng",
+      "season": "NOEL",
+      "skuCount": 10,
+      "backtestErrorPercent": 42.0,
+      "fefoExpiryCount": 2,
+      "overstockCount": 3,
+      "qualityFreezeCount": 2,
+      "elasticitySource": "SHOP_HISTORY_BAYESIAN",
+      "elasticityUsed": 2.05,
+      "topBundleSource": "CO_PURCHASE_LIFT",
+      "kAnonymityPeers": 4,
+      "kAnonymitySatisfied": true,
+      "avgHealthBefore": 89.2,
+      "avgHealthAfter": 99.6,
+      "spamQuarantined": 5,
+      "playbookRecommended": "OPTION_B_VELOCITY",
+      "optAProfitP50": 2693909.0,
+      "optBProfitP50": 2244924.0,
+      "optABreakEvenLift": 25.0,
+      "optBBreakEvenLift": 78.6
+    },
+    {
+      "shopName": "Rom&nd Official Store",
+      "season": "NOEL",
+      "skuCount": 53,
+      "backtestErrorPercent": 42.0,
+      "fefoExpiryCount": 2,
+      "overstockCount": 24,
+      "qualityFreezeCount": 13,
+      "elasticitySource": "CATEGORY_PRIOR_LOW_DATA",
+      "elasticityUsed": 1.3,
+      "topBundleSource": "CLIP_VISUAL_COMPLEMENT",
+      "kAnonymityPeers": 3,
+      "kAnonymitySatisfied": true,
+      "avgHealthBefore": 81.4,
+      "avgHealthAfter": 95.3,
+      "spamQuarantined": 0,
+      "playbookRecommended": "OPTION_B_VELOCITY",
+      "optAProfitP50": 1171069.0,
+      "optBProfitP50": 922217.0,
+      "optABreakEvenLift": 25.0,
+      "optBBreakEvenLift": 78.6
+    },
+    {
+      "shopName": "TEELAB VIETNAM",
+      "season": "BLACK_FRIDAY",
+      "skuCount": 57,
+      "backtestErrorPercent": 28.0,
+      "fefoExpiryCount": 0,
+      "overstockCount": 2,
+      "qualityFreezeCount": 0,
+      "elasticitySource": "CATEGORY_PRIOR_LOW_DATA",
+      "elasticityUsed": 1.45,
+      "topBundleSource": "CLIP_VISUAL_COMPLEMENT",
+      "kAnonymityPeers": 17,
+      "kAnonymitySatisfied": true,
+      "avgHealthBefore": 89.7,
+      "avgHealthAfter": 100,
+      "spamQuarantined": 4,
+      "playbookRecommended": "OPTION_A_MARGIN",
+      "optAProfitP50": 2600416.0,
+      "optBProfitP50": 2206639.0,
+      "optABreakEvenLift": 28.6,
+      "optBBreakEvenLift": 66.7
+    }
+  ]
+}

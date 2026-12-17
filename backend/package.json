@@ -1,0 +1,30 @@
+{
+  "name": "dacn2-marketplace-api",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.4.0",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "pnpm run build && node --test test/*.test.cjs",
+    "test:integration": "node --test integration/*.test.cjs",
+    "db:init": "pnpm run build && node --env-file-if-exists=.env dist/scripts/init-db.js",
+    "db:seed": "pnpm run build && node --env-file-if-exists=.env dist/scripts/seed.js",
+    "db:seed-reviews": "pnpm run build && node --env-file-if-exists=.env dist/scripts/seed-reviews.js",
+    "db:seed-marketplace": "pnpm run build && node --env-file-if-exists=.env dist/scripts/seed-marketplace.js",
+    "db:seed-cosmetics": "pnpm run build && node --env-file-if-exists=.env dist/scripts/seed-cosmetics.js",
+    "db:seed-cosmetic-references": "pnpm run build && node --env-file-if-exists=.env dist/scripts/seed-cosmetic-references.js"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/mongoose": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "mongoose": "^8.19.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.9.0" }
+}

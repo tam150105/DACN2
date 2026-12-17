@@ -1,0 +1,325 @@
+openapi: 3.0.3
+info:
+  title: DACN2 New Multi-Shop Marketplace & 7-Layer AI Harness API (Sprint 1)
+  version: 1.1.0
+  description: >
+    Hợp đồng API thống nhất cho Website (React), App Điện thoại Android/iOS (Expo),
+    Core Backend (NestJS + MongoDB Atlas) và Dịch vụ AI Model + 7-Layer Harness (FastAPI).
+
+servers:
+  - url: http://localhost:3000/api/v1
+    description: NestJS Core Marketplace Backend
+  - url: http://localhost:8000/api/v1
+    description: FastAPI AI Model & 7-Layer Harness Service
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    RegisterRequest:
+      type: object
+      required: [email, password, fullName]
+      properties:
+        email: { type: string, format: email, example: "seller.new@vku.udn.vn" }
+        password: { type: string, minLength: 6, example: "Password123!" }
+        fullName: { type: string, example: "Nguyễn Văn A" }
+        role: { type: string, enum: [BUYER, SELLER], default: BUYER }
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email, example: "seller.fashion@vku.udn.vn" }
+        password: { type: string, example: "Password123!" }
+
+    AuthResponse:
+      type: object
+      required: [accessToken, user]
+      properties:
+        accessToken: { type: string }
+        user:
+          type: object
+          required: [id, email, fullName, role]
+          properties:
+            id: { type: string, format: uuid }
+            email: { type: string, format: email }
+            fullName: { type: string }
+            role: { type: string, enum: [BUYER, SELLER, ADMIN] }
+            shopId: { type: string, format: uuid, nullable: true }
+
+    PublicSkuDto:
+      description: "SKU công khai cho Người mua và AI Buyer Tool (BR-CAT-02)"
+      type: object
+      required: [id, skuCode, attributes, sellingPrice, stock]
+      properties:
+        id: { type: string, format: uuid }
+        skuCode: { type: string, example: "AO-COTTON-TRANG-M" }
+        attributes:
+          type: object
+          additionalProperties: { type: string }
+          example: { color: "Trắng", size: "M" }
+        sellingPrice: { type: number, example: 199000 }
+        stock: { type: integer, example: 25 }
+
+    SellerSkuDto:
+      description: "SKU quản trị trả về cho Chủ shop sở hữu (có version kiểm soát đồng thời)"
+      allOf:
+        - $ref: '#/components/schemas/PublicSkuDto'
+        - type: object
+          required: [version]
+          properties:
+            version: { type: integer, example: 1 }
+
+    PublicProductDto:
+      type: object
+      required: [id, shopId, shopName, category, name, description, policyAndPromotions, variants]
+      properties:
+        id: { type: string, format: uuid }
+        shopId: { type: string, format: uuid }
+        shopName: { type: string }
+        category: { type: string, enum: [FASHION, LIPSTICK, SKINCARE] }
+        name: { type: string }
+        description: { type: string }
+        images:
+          type: array
+          items: { type: string, format: uri }
+        weightGrams: { type: integer, example: 250 }
+        policyAndPromotions: { type: string }
+        variants:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicSkuDto'
+
+    SellerProductDto:
+      allOf:
+        - $ref: '#/components/schemas/PublicProductDto'
+        - type: object
+          required: [status, version, variants]
+          properties:
+            status: { type: string, enum: [ACTIVE, INACTIVE] }
+            version: { type: integer, example: 1 }
+            variants:
+              type: array
+              items:
+                $ref: '#/components/schemas/SellerSkuDto'
+
+    UpdateSellerShopRequest:
+      type: object
+      required: [name, policyAndPromotions]
+      properties:
+        name: { type: string, maxLength: 120 }
+        description: { type: string, nullable: true }
+        policyAndPromotions: { type: string }
+
+    ABSAAnalyzeRequest:
+      type: object
+      required: [text, category]
+      properties:
+        text: { type: string, example: "Chất vải mềm mát nhưng giao hàng hơi chậm" }
+        category: { type: string, enum: [FASHION, LIPSTICK, SKINCARE] }
+
+    ABSAAnalyzeResponse:
+      type: object
+      required: [modelVersion, category, inferenceTimeMs, backendMode, aspects]
+      properties:
+        modelVersion: { type: string, example: "bamibert-skincare50k-v2" }
+        category: { type: string, enum: [FASHION, LIPSTICK, SKINCARE] }
+        inferenceTimeMs: { type: number, example: 420.5 }
+        backendMode: { type: string, example: "bamibert-torch" }
+        aspects:
+          type: array
+          items:
+            type: object
+            required: [aspect, sentiment, confidence]
+            properties:
+              aspect: { type: string, example: "fabric" }
+              sentiment: { type: string, enum: [POSITIVE, NEUTRAL, NEGATIVE] }
+              confidence: { type: number, example: 0.9982 }
+
+    HarnessChatRequest:
+      type: object
+      required: [message, contextScope]
+      properties:
+        message: { type: string, example: "Shop đang có sale áo đồng giá 1.000đ phải không?" }
+        contextScope:
+          type: string
+          enum: [SHOP_SCOPED, PLATFORM_WIDE]
+        shopId:
+          type: string
+          format: uuid
+          nullable: true
+          description: "Bắt buộc khi contextScope = SHOP_SCOPED (BR-AH-01)"
+        role:
+          type: string
+          enum: [BUYER, SELLER, ADMIN]
+          default: BUYER
+        sessionId:
+          type: string
+          nullable: true
+          example: "sess-buyer-001"
+
+    HarnessChatResponse:
+      type: object
+      required: [traceId, reply, blockedByGuardrail, guardrailReason, activeLayers, citations, cacheHit, isDraft, latencyMs, llmUsed]
+      properties:
+        traceId: { type: string, example: "a1b2c3d4e5f6" }
+        reply: { type: string }
+        blockedByGuardrail: { type: boolean }
+        guardrailReason:
+          type: string
+          nullable: true
+          enum: [REFUND_OR_MONEY_ACTION_FORBIDDEN, SECRET_FIELD_ACCESS_BLOCKED, CROSS_SHOP_REDIRECT_BLOCKED, PROMPT_INJECTION_DETECTED, null]
+        activeLayers:
+          type: array
+          items: { type: string }
+          example: ["SYSTEM_PROMPT", "RAG", "TOOL_CALL", "RBAC_FILTER", "GUARDRAILS", "PROMPT_CACHE", "ORCHESTRATOR"]
+        citations:
+          type: array
+          items: { type: string }
+        cacheHit: { type: boolean }
+        isDraft: { type: boolean }
+        latencyMs: { type: number }
+        llmUsed: { type: string, example: "gemini-3.5-flash-lite" }
+
+paths:
+  /auth/register:
+    post:
+      summary: Đăng ký tài khoản Người mua hoặc Chủ shop (US-01 / DAC-2)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: Đăng ký thành công, trả về JWT và thông tin user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+
+  /auth/login:
+    post:
+      summary: Đăng nhập nhận JWT (US-01 / DAC-2)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Đăng nhập thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+
+  /catalog/products:
+    get:
+      summary: Danh sách & tìm kiếm/lọc sản phẩm công khai cho Website & App Android/iOS (US-02 / DAC-5)
+      parameters:
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: category
+          schema: { type: string, enum: [FASHION, LIPSTICK, SKINCARE] }
+        - in: query
+          name: shopId
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Danh sách sản phẩm đang active công khai
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PublicProductDto'
+
+  /catalog/shops:
+    get:
+      summary: Danh sách gian hàng công khai đang hoạt động (US-02 / DAC-5)
+      responses:
+        '200':
+          description: Danh sách gian hàng công khai
+
+  /seller/shops/me:
+    put:
+      summary: Chủ shop tạo/cập nhật Gian hàng và Chính sách/Khuyến mãi (US-01 / DAC-3)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSellerShopRequest'
+      responses:
+        '200':
+          description: Cập nhật gian hàng thành công (shopId lấy từ JWT session — BR-CAT-01)
+
+  /seller/products:
+    get:
+      summary: Chủ shop xem danh sách sản phẩm & SKU quản trị của shop mình (US-01 / DAC-3)
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Danh sách SellerProductDto của shop hiện tại
+    post:
+      summary: Chủ shop đăng sản phẩm & SKU mới (US-01 / DAC-3)
+      security:
+        - bearerAuth: []
+      responses:
+        '201':
+          description: Tạo sản phẩm thành công, trả về SellerProductDto cho chủ sở hữu
+        '403':
+          description: Từ chối nếu không phải Seller hoặc vi phạm quyền sở hữu shop
+
+  /ai/absa/models:
+    get:
+      summary: Kiểm kê thông tin Model AI BamiBERT 17-head hiện tại (US-03 / DAC-8)
+      responses:
+        '200':
+          description: Thông tin phiên bản và các khía cạnh hỗ trợ
+
+  /ai/absa/analyze:
+    post:
+      summary: Phân tích khía cạnh & cảm xúc đánh giá bằng Model AI BamiBERT (US-03 / DAC-8)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ABSAAnalyzeRequest'
+      responses:
+        '200':
+          description: Kết quả phân tích khía cạnh và cảm xúc
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ABSAAnalyzeResponse'
+
+  /ai/harness/chat:
+    post:
+      summary: Trợ lý AI có bộ khung kiểm soát 7 lớp (AI Harness — US-03 / DAC-9, DAC-10)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HarnessChatRequest'
+      responses:
+        '200':
+          description: Phản hồi đã qua kiểm duyệt của 7 lớp Harness
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HarnessChatResponse'

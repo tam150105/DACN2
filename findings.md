@@ -1,0 +1,3 @@
+Latest v6 contains 10616 active rows with unknown cells. Prior BamiBERT/rules agreement leaves many unresolved. Use independent Qwen3-8B 4-bit on Colab, first a bounded 100-row pilot, then full resumable inference. No external paid API. Full texts and exact evidence are required. No automatic human-gold flags. Official model card: https://huggingface.co/Qwen/Qwen3-8B (transformers >=4.51, enable_thinking=False).
+
+Uploaded final ZIP and notebook version2 to existing shared Drive; opened notebook15 as owner account authuser1. Notebook warning is normal non-Google-author notice; no new access accepted yet. Colab notebook URL https://colab.research.google.com/drive/1oJbPyMswCE-u8ZroAaEm67D0MOZETrML?authuser=1

@@ -1,0 +1,160 @@
+name: Deploy Backend & AI Service to EC2
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/backend/**'
+      - 'apps/ai-service/**'
+      - '.github/workflows/deploy-ec2.yml'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-ec2-prod
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-southeast-1
+  DEPLOY_ROLE_ARN: arn:aws:iam::821797256597:role/dacn2-github-deploy-role
+  DEPLOY_BUCKET: dacn2-deploy-821797256597-ap-southeast-1
+  EC2_INSTANCE_ID: i-09a11711ac7c17b50
+
+jobs:
+  deploy:
+    name: Build & Deploy via AWS SSM
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Check EC2 instance state
+        id: ec2_check
+        run: |
+          STATE=$(aws ec2 describe-instances \
+            --instance-ids "${{ env.EC2_INSTANCE_ID }}" \
+            --query "Reservations[0].Instances[0].State.Name" \
+            --output text)
+          echo "EC2 state: $STATE"
+          echo "state=$STATE" >> "$GITHUB_OUTPUT"
+          if [ "$STATE" != "running" ]; then
+            echo "::notice::EC2 instance ${{ env.EC2_INSTANCE_ID }} is currently '$STATE'. Skipping auto-deploy (start the instance and re-run workflow when ready)."
+          fi
+
+      - name: Setup Node.js 22
+        if: steps.ec2_check.outputs.state == 'running'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/backend/package-lock.json
+
+      - name: Build NestJS Backend
+        if: steps.ec2_check.outputs.state == 'running'
+        working-directory: apps/backend
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Package Backend & AI Service tarballs
+        if: steps.ec2_check.outputs.state == 'running'
+        run: |
+          mkdir -p /tmp/release
+          tar -czf /tmp/release/backend.tar.gz -C apps/backend dist package.json package-lock.json
+          tar -czf /tmp/release/ai-service.tar.gz --exclude="__pycache__" --exclude="*.pyc" -C apps/ai-service src requirements.txt
+          aws s3 cp /tmp/release/backend.tar.gz "s3://${{ env.DEPLOY_BUCKET }}/release/backend.tar.gz"
+          aws s3 cp /tmp/release/ai-service.tar.gz "s3://${{ env.DEPLOY_BUCKET }}/release/ai-service.tar.gz"
+
+      - name: Deploy & restart services on EC2 via SSM
+        if: steps.ec2_check.outputs.state == 'running'
+        run: |
+          cat <<'EOF' > /tmp/remote-deploy.sh
+          set -euo pipefail
+          echo "=== Downloading latest release from S3 ==="
+          aws s3 cp s3://dacn2-deploy-821797256597-ap-southeast-1/release/backend.tar.gz /tmp/backend.tar.gz
+          aws s3 cp s3://dacn2-deploy-821797256597-ap-southeast-1/release/ai-service.tar.gz /tmp/ai-service.tar.gz
+
+          # Smart Backend update (reinstall node_modules only when package-lock.json changes)
+          OLD_LOCK_HASH=$(sha256sum /opt/dacn2/backend/package-lock.json 2>/dev/null | awk '{print $1}' || true)
+          rm -rf /opt/dacn2/backend/dist
+          tar -xzf /tmp/backend.tar.gz -C /opt/dacn2/backend
+          NEW_LOCK_HASH=$(sha256sum /opt/dacn2/backend/package-lock.json | awk '{print $1}')
+          if [ "$OLD_LOCK_HASH" != "$NEW_LOCK_HASH" ]; then
+            echo "package-lock.json changed -> running npm ci --omit=dev"
+            cd /opt/dacn2/backend && npm ci --omit=dev --no-audit --no-fund
+          else
+            echo "package-lock.json unchanged -> skipping npm ci"
+          fi
+
+          # Smart AI Service update (reinstall pip packages only when requirements.txt changes)
+          OLD_REQ_HASH=$(sha256sum /opt/dacn2/ai-service/requirements.txt 2>/dev/null | awk '{print $1}' || true)
+          rm -rf /opt/dacn2/ai-service/src
+          tar -xzf /tmp/ai-service.tar.gz -C /opt/dacn2/ai-service
+          NEW_REQ_HASH=$(sha256sum /opt/dacn2/ai-service/requirements.txt | awk '{print $1}')
+          if [ "$OLD_REQ_HASH" != "$NEW_REQ_HASH" ]; then
+            echo "requirements.txt changed -> installing Python dependencies"
+            cd /opt/dacn2/ai-service && .venv/bin/pip install --no-cache-dir -r requirements.txt
+          else
+            echo "requirements.txt unchanged -> skipping pip install"
+          fi
+
+          rm -f /tmp/backend.tar.gz /tmp/ai-service.tar.gz
+
+          echo "=== Restarting systemd services ==="
+          systemctl restart dacn2-ai dacn2-backend
+          sleep 6
+          systemctl is-active dacn2-ai dacn2-backend nginx
+
+          echo "=== Health checks ==="
+          curl -fsS http://127.0.0.1:8000/health
+          echo ""
+          curl -fsS http://127.0.0.1:3000/api/v1/catalog/platform-config | head -c 250
+          echo ""
+          echo "=== DEPLOY SUCCESS ==="
+          EOF
+
+          aws s3 cp /tmp/remote-deploy.sh "s3://${{ env.DEPLOY_BUCKET }}/release/remote-deploy.sh"
+
+          CMD_ID=$(aws ssm send-command \
+            --instance-ids "${{ env.EC2_INSTANCE_ID }}" \
+            --document-name "AWS-RunShellScript" \
+            --timeout-seconds 300 \
+            --parameters '{"commands":["aws s3 cp s3://dacn2-deploy-821797256597-ap-southeast-1/release/remote-deploy.sh /tmp/remote-deploy.sh && bash /tmp/remote-deploy.sh"]}' \
+            --query "Command.CommandId" --output text)
+
+          echo "Triggered SSM Command: $CMD_ID"
+
+          for i in $(seq 1 30); do
+            STATUS=$(aws ssm get-command-invocation \
+              --command-id "$CMD_ID" \
+              --instance-id "${{ env.EC2_INSTANCE_ID }}" \
+              --query "Status" --output text 2>/dev/null || echo "Pending")
+            echo "SSM status ($i): $STATUS"
+            if [[ "$STATUS" != "Pending" && "$STATUS" != "InProgress" && "$STATUS" != "Delayed" ]]; then
+              break
+            fi
+            sleep 5
+          done
+
+          aws ssm get-command-invocation \
+            --command-id "$CMD_ID" \
+            --instance-id "${{ env.EC2_INSTANCE_ID }}" \
+            --query "StandardOutputContent" --output text
+
+          if [ "$STATUS" != "Success" ]; then
+            aws ssm get-command-invocation \
+              --command-id "$CMD_ID" \
+              --instance-id "${{ env.EC2_INSTANCE_ID }}" \
+              --query "StandardErrorContent" --output text >&2
+            exit 1
+          fi

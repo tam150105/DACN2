@@ -1,0 +1,51 @@
+name: Deploy Frontend to AWS Amplify
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/web/**'
+      - '.github/workflows/deploy-web.yml'
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy-web-prod
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  DEPLOY_ROLE_ARN: arn:aws:iam::821797256597:role/dacn2-github-deploy-role
+
+jobs:
+  deploy:
+    name: Deploy apps/web to Amplify Gen 3
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install latest AWS CLI v2 (outside checkout)
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfo awscliv2.zip https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip
+          unzip -q -o awscliv2.zip
+          sudo ./aws/install --update
+          aws --version
+          aws amplifygen3 help > /dev/null
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Deploy production to AWS Amplify Gen 3
+        working-directory: apps/web
+        env:
+          AWS_AMPLIFY_TELEMETRY: '0'
+        run: aws amplifygen3 deploy -e production --region ${{ env.AWS_REGION }}

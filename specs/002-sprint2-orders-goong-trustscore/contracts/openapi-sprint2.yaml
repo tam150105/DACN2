@@ -1,0 +1,351 @@
+openapi: 3.0.3
+info:
+  title: DACN2 Marketplace & AI TrustScore API — Sprint 2 Contract
+  version: 2.0.0
+  description: >
+    Shared API contract for Sprint 2 (`DAC-11` -> `DAC-20`):
+    Multi-shop Cart, Shopee 2-Channel Shipping + Goong Map GPS (`D-039`),
+    Split-Shop Checkout + VNPay Sandbox (`D-013..D-022`),
+    Transaction-Backed Reviews + Isolated `review_analyses` (`BamiBERT` + `Trustpilot/Wilson`, `D-038`).
+
+servers:
+  - url: http://localhost:3000/api/v1
+    description: NestJS Core Marketplace Backend
+  - url: http://127.0.0.1:8000/api/v1
+    description: FastAPI AI Service (BamiBERT + Anti-Seeding + Harness)
+
+paths:
+  /cart:
+    get:
+      summary: Get authenticated Buyer's multi-shop cart grouped by shopId
+      tags: [Cart]
+      responses:
+        '200':
+          description: Buyer cart grouped by shop with live stock & active status check
+  /cart/items:
+    post:
+      summary: Add or increment SKU item in multi-shop cart
+      tags: [Cart]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId, variantId, quantity]
+              properties:
+                productId: { type: string }
+                variantId: { type: string }
+                quantity: { type: integer, minimum: 1 }
+      responses:
+        '200':
+          description: Updated cart
+  /cart/items/{variantId}:
+    patch:
+      summary: Update quantity or selection state of a cart item
+      tags: [Cart]
+      parameters:
+        - name: variantId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Updated cart
+    delete:
+      summary: Remove SKU item from cart
+      tags: [Cart]
+      parameters:
+        - name: variantId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Updated cart
+
+  /shipping/places/autocomplete:
+    get:
+      summary: Proxy Goong Place Autocomplete for Vietnamese street/alley addresses
+      tags: [Shipping]
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: List of Goong address predictions
+  /shipping/places/geocode:
+    get:
+      summary: Resolve Goong placeId or GPS (lat, lng) into structured province & coordinates
+      tags: [Shipping]
+      parameters:
+        - name: placeId
+          in: query
+          schema: { type: string }
+        - name: lat
+          in: query
+          schema: { type: number }
+        - name: lng
+          in: query
+          schema: { type: number }
+      responses:
+        '200':
+          description: Resolved address with province, lat, lng
+  /shipping/quote:
+    post:
+      summary: Calculate Shopee 2-channel shipping fee per shop (STANDARD 63-province + EXPRESS_2H Goong bike km)
+      tags: [Shipping]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [destinationAddress, shopItems]
+              properties:
+                destinationAddress:
+                  type: object
+                  required: [province]
+                  properties:
+                    province: { type: string }
+                    lat: { type: number, nullable: true }
+                    lng: { type: number, nullable: true }
+                shopItems:
+                  type: array
+                  items:
+                    type: object
+                    required: [shopId, totalWeightGrams]
+                    properties:
+                      shopId: { type: string }
+                      totalWeightGrams: { type: integer }
+      responses:
+        '200':
+          description: Per-shop quotes with STANDARD fee, EXPRESS_2H eligibility/fee, distanceKm, durationMinutes, routePolyline
+
+  /orders/checkout:
+    post:
+      summary: Multi-shop checkout splitting 1 order per shop with COD or VNPay Sandbox (D-013, D-014)
+      tags: [Orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [idempotencyKey, paymentMethod, shippingAddress, shopChannels]
+              properties:
+                idempotencyKey: { type: string }
+                paymentMethod: { type: string, enum: [COD, VNPAY_SANDBOX] }
+                shippingAddress:
+                  type: object
+                  required: [fullName, phone, addressLine, province]
+                  properties:
+                    fullName: { type: string }
+                    phone: { type: string }
+                    addressLine: { type: string }
+                    province: { type: string }
+                    lat: { type: number, nullable: true }
+                    lng: { type: number, nullable: true }
+                shopChannels:
+                  type: object
+                  additionalProperties:
+                    type: string
+                    enum: [STANDARD, EXPRESS_2H]
+      responses:
+        '201':
+          description: CheckoutSession with created orders, failedShops (out of stock), and optional VNPay paymentUrl
+  /orders/vnpay-return:
+    get:
+      summary: Verify VNPay Sandbox HMAC-SHA512 return callback and update paymentStatus
+      tags: [Orders]
+      responses:
+        '200':
+          description: Payment verification result
+  /orders/checkout-sessions/{id}/retry-payment:
+    post:
+      summary: Retry VNPay Sandbox payment on existing UNPAID orders without creating duplicates (D-021)
+      tags: [Orders]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Fresh VNPay paymentUrl for existing UNPAID session
+  /orders/checkout-sessions/{id}/simulate-vnpay:
+    post:
+      summary: Generate signed HMAC-SHA512 VNPay Sandbox callback (SUCCESS/FAILED) and run vnpay-return verification for local/mobile demo
+      tags: [Orders]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                outcome: { type: string, enum: [SUCCESS, FAILED] }
+      responses:
+        '200':
+          description: Verified payment callback result
+  /orders/my:
+    get:
+      summary: List authenticated Buyer's orders with routePolyline & item review eligibility
+      tags: [Orders]
+      responses:
+        '200':
+          description: Buyer orders list
+  /orders/{id}/cancel:
+    patch:
+      summary: Buyer cancels own order while PENDING_CONFIRM (restores stock once, D-017)
+      tags: [Orders]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Cancelled order
+  /orders/{id}/confirm-received:
+    patch:
+      summary: Buyer confirms receipt while SHIPPING -> COMPLETED (opens review eligibility, D-018)
+      tags: [Orders]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Completed order with completionSource=BUYER_CONFIRMED
+
+  /seller/orders:
+    get:
+      summary: List orders belonging strictly to authenticated Seller's shopId
+      tags: [Seller Orders]
+      responses:
+        '200':
+          description: Shop orders
+  /seller/orders/{id}/confirm:
+    patch:
+      summary: Seller confirms order (blocked if VNPAY_SANDBOX & UNPAID per D-022)
+      tags: [Seller Orders]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Confirmed order
+  /seller/orders/{id}/ship:
+    patch:
+      summary: Seller marks confirmed order as SHIPPING (D-017)
+      tags: [Seller Orders]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Shipping order
+
+  /reviews/my:
+    get:
+      summary: List authenticated Buyer's own reviews (with editCount for 1-time edit check, BR-OR-04)
+      tags: [Reviews]
+      responses:
+        '200':
+          description: Authenticated Buyer's reviews list
+  /reviews:
+    post:
+      summary: Create transaction-backed review for COMPLETED order item -> triggers BamiBERT & TrustScore update
+      tags: [Reviews]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [orderId, orderItemId, rating, content]
+              properties:
+                orderId: { type: string }
+                orderItemId: { type: string }
+                rating: { type: integer, minimum: 1, maximum: 5 }
+                content: { type: string }
+      responses:
+        '201':
+          description: Created review with lightweight aiSummary & updated product reviewSummary
+  /reviews/{id}:
+    put:
+      summary: Edit own review once (editCount 0 -> 1, revision + 1, re-run AI analysis, BR-OR-04)
+      tags: [Reviews]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Updated review & recalculated product summary
+  /reviews/{id}/helpful:
+    post:
+      summary: Toggle helpful ("Hữu ích") vote on a review
+      tags: [Reviews]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Updated helpfulCount and viewerHasVoted
+  /catalog/products/{id}/reviews:
+    get:
+      summary: Public reviews for a product with filter (all | verified | suspicious) & Trustpilot/Wilson summary
+      tags: [Reviews]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: filter
+          in: query
+          schema: { type: string, enum: [all, verified, suspicious] }
+      responses:
+        '200':
+          description: Product reviewSummary + list of reviews with lightweight aiSummary
+
+  /ai/reviews/evaluate:
+    post:
+      summary: FastAPI single-pass BamiBERT 17-head ABSA + 768-d embedding + anti-seeding credibility c_i (D-038)
+      tags: [AI Review Trust]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text, rating, category]
+              properties:
+                text: { type: string }
+                rating: { type: integer, minimum: 1, maximum: 5 }
+                category: { type: string, enum: [FASHION, LIPSTICK, SKINCARE] }
+                existingEmbeddings:
+                  type: array
+                  items:
+                    type: array
+                    items: { type: number }
+                minutesFromDeliveryToReview: { type: number, nullable: true }
+                recentReviewCountLast15m: { type: integer, default: 0 }
+      responses:
+        '200':
+          description: Detailed aspects, 768-d clsEmbedding, trustSignals, credibilityWeight c_i, isSuspicious, suspicionReasons

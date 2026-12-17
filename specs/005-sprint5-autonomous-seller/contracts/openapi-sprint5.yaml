@@ -1,0 +1,1087 @@
+openapi: 3.0.3
+info:
+  title: DACN2 Marketplace — Sprint 5 API Contract (Autonomous Seller Intelligence & Multi-Season Playbooks)
+  version: 5.0.0
+  description: |
+    Hợp đồng API dùng chung cho Sprint 5 (P-DAC-5, DAC-41..DAC-49 & DAC-51):
+    - D-049: Tách Sprint 5 tập trung vào Trí tuệ Vận hành Tự hành trên `/seller` & Kệ Chiến dịch Đa mùa trên `/shops/:shopId` (để dành `/audit-csv` & `/admin` sang Sprint 6).
+    - D-050: Dự báo `daysToStockout` + `Delta_Sentiment` có Cold-Start shrinkage (`n_review >= 5` & `n_order >= 3`), trần vốn `budgetVnd`, cờ cận date mỹ phẩm `FEFO < 90 ngày`, `What-If P10-P90` và `k-anonymity >= 3` shop cho Radar đối chuẩn ngành.
+    - D-051: `Multimodal AI Listing Doctor` (`YOLOv8n/Vision` + `BamiBERT` + `CLIP Smart Bundle`) có khóa cấm bịa công dụng (`Claim Guardrail`), cờ đỏ xác nhận thông số cứng (`touchesHardSpecs`) và truyền hướng dẫn chọn size/da sang `Buyer AI Concierge` (giữ trung lập 100%).
+    - D-052: Playbook liên hoàn 4 bước đa sản phẩm & đa mùa (`NOEL`, `TET`, `HALLOWEEN`, `SUMMER`, `BLACK_FRIDAY`, `CUSTOM`), so sánh `Option A` vs `Option B`, `Pre-Flight Conflict Check`, Cầu chì `Stop-Loss`, xuất bản kệ `SEASONAL_CAMPAIGN` hòa hợp bản sắc riêng từng shop, `Full Rollback` từ `snapshotsBefore[]` & `Post-Action Tracker` 7 ngày Trước/Sau.
+servers:
+  - url: http://localhost:3000/api/v1
+    description: NestJS Core Backend API
+  - url: http://127.0.0.1:8000/api/v1
+    description: FastAPI AI Service
+
+security:
+  - bearerAuth: []
+
+paths:
+  /seller/ai-inventory:
+    get:
+      summary: Dự báo Tồn kho AI theo Cảm xúc, Ma trận 4 ô, Trần vốn nhập hàng & Cận Date Mỹ phẩm (S5-M2)
+      tags: [Seller AI Inventory]
+      parameters:
+        - name: days
+          in: query
+          schema:
+            type: integer
+            enum: [14, 30]
+            default: 30
+        - name: budgetVnd
+          in: query
+          required: false
+          schema:
+            type: number
+            minimum: 0
+          description: Ngân sách vốn nhập hàng tối đa đợt này (VNĐ) để phân bổ ưu tiên SKU
+        - name: leadTimeDays
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 45
+            default: 7
+      responses:
+        '200':
+          description: Bảng dự báo từng biến thể SKU và danh sách phân bổ vốn tối ưu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SellerAiInventoryResponse'
+
+  /seller/ai-inventory/what-if:
+    post:
+      summary: Thanh trượt Giả lập Tương lai What-If Simulator trả dải dao động P10-P90 (S5-M2)
+      tags: [Seller AI Inventory]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WhatIfSimulationRequest'
+      responses:
+        '200':
+          description: Đường dự báo tồn kho P10/P50/P90, ngày cháy hàng dự kiến và gợi ý phân bổ giảm giá theo size
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WhatIfSimulationResponse'
+
+  /seller/ai-optimizer/benchmark:
+    get:
+      summary: Biểu đồ Radar Đối chuẩn Ngành 17 khía cạnh có khóa bảo mật k-Anonymity >= 3 shop (S5-M3)
+      tags: [Seller AI Optimizer]
+      responses:
+        '200':
+          description: Điểm 17 khía cạnh của shop đối chiếu trung bình ngành ẩn danh (hoặc ẩn nếu ngành < 3 shop)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompetitiveRadarResponse'
+
+  /seller/ai-optimizer/listing-doctor:
+    get:
+      summary: Bác sĩ Đa phương thức khám Ảnh + Chữ, Ghép bộ Smart Bundle & Xếp hạng Review khẩn cấp §4.3 (S5-M4)
+      tags: [Seller AI Optimizer]
+      responses:
+        '200':
+          description: Chẩn đoán chi tiết từng sản phẩm, đề xuất ghép đôi đẩy tồn kho & hàng đợi review ưu tiên P_i
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SellerListingDoctorResponse'
+
+  /seller/action-proposals:
+    get:
+      summary: Lấy Top-3 Việc Hôm Nay, Hàng đợi Đề xuất/Playbook & Lịch sử Đo hiệu quả 7 ngày Trước-Sau (S5-M1, S5-M5)
+      tags: [Seller Action Center]
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [ALL, PENDING, APPROVED, ROLLED_BACK, REJECTED, AUTO_STOPPED]
+            default: ALL
+      responses:
+        '200':
+          description: Dữ liệu Trung tâm Điều hành Tự hành của shop đang đăng nhập
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionProposalsListResponse'
+
+  /seller/action-proposals/generate:
+    post:
+      summary: Yêu cầu AI lập Playbook Chiến dịch 4 bước đa sản phẩm theo dịp lễ hoặc tạo lại đề xuất mới (S5-M5)
+      tags: [Seller Action Center]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneratePlaybookRequest'
+      responses:
+        '201':
+          description: Sinh mới Playbook có Phương án A/B, Pre-Flight Check, Stop-Loss và Evidence X-Ray
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionProposalDto'
+
+  /seller/action-proposals/{id}:
+    get:
+      summary: Đọc chi tiết đề xuất của gian hàng đang đăng nhập
+      tags: [Seller Action Center]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Chi tiết đề xuất
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionProposalDto'
+        '403':
+          description: Người dùng không có quyền truy cập đề xuất
+
+  /seller/action-proposals/{id}/approve:
+    post:
+      summary: Phê duyệt & thực thi nguyên tử Đề xuất / Playbook 4 bước (lưu snapshotsBefore[] và cài cầu chì Stop-Loss)
+      tags: [Seller Action Center]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveActionProposalRequest'
+      responses:
+        '200':
+          description: Đã thực thi xuống DB (cập nhật SP, tạo Voucher, gắn kệ SEASONAL_CAMPAIGN)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionProposalDto'
+        '400':
+          description: Chưa xác nhận cờ đỏ thông số cứng (`specMutationConfirmed`) hoặc vượt trần giảm giá 30%
+        '403':
+          description: Người dùng không có quyền truy cập đề xuất
+
+  /seller/action-proposals/{id}/rollback:
+    post:
+      summary: Hoàn tác 1 chạm (Full Rollback) toàn bộ sản phẩm, Voucher và Kệ Chiến Dịch từ snapshotsBefore[]
+      tags: [Seller Action Center]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Đã khôi phục 100% dữ liệu về trạng thái trước khi phê duyệt
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionProposalDto'
+        '403':
+          description: Người dùng không có quyền truy cập đề xuất
+
+  /seller/shops/me/autopilot:
+    put:
+      summary: Cấu hình 3 Cấp độ Tự hành (Autopilot Tiers) và cầu chì tự thắng phanh khi tăng review lỗi
+      tags: [Seller Action Center]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AutopilotConfigDto'
+      responses:
+        '200':
+          description: Đã lưu cấu hình Autopilot của gian hàng
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutopilotConfigDto'
+
+  /ai/seller/inventory-optimize:
+    post:
+      summary: FastAPI tính toán Days-to-Stockout, Cold-Start Shrinkage, Capital Allocation & FEFO
+      tags: [FastAPI Seller AI]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [shopId]
+              properties:
+                shopId:
+                  type: string
+                days:
+                  type: integer
+                  default: 30
+                budgetVnd:
+                  type: number
+                  nullable: true
+                leadTimeDays:
+                  type: integer
+                  default: 7
+      responses:
+        '200':
+          description: Kết quả phân tích tồn kho từng SKU
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SellerAiInventoryResponse'
+
+  /ai/seller/inventory-what-if:
+    post:
+      summary: FastAPI mô phỏng độ co giãn cầu & đường tồn kho P10/P50/P90
+      tags: [FastAPI Seller AI]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WhatIfSimulationRequest'
+      responses:
+        '200':
+          description: Chuỗi dự báo theo ngày và cảnh báo đứt size
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WhatIfSimulationResponse'
+
+  /ai/seller/listing-doctor:
+    post:
+      summary: FastAPI khám đa phương thức (YOLOv8n/Vision + BamiBERT + CLIP Smart Bundle + Priority Reviews)
+      tags: [FastAPI Seller AI]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [shopId]
+              properties:
+                shopId:
+                  type: string
+      responses:
+        '200':
+          description: Báo cáo khám bệnh sản phẩm và hàng đợi review ưu tiên
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SellerListingDoctorResponse'
+
+  /ai/seller/playbook-generate:
+    post:
+      summary: FastAPI sinh Playbook 4 bước đa sản phẩm & cấu hình Kệ Chiến Dịch hòa hợp thương hiệu
+      tags: [FastAPI Seller AI]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeneratePlaybookRequest'
+      responses:
+        '200':
+          description: Bản nháp Playbook đầy đủ Option A/B, Batch SEO, Stop-Loss & Evidence X-Ray
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionProposalDto'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ConfidenceLevel:
+      type: string
+      enum: [HIGH, MEDIUM, LOW]
+
+    SeasonKey:
+      type: string
+      enum: [NOEL, TET, HALLOWEEN, SUMMER, BLACK_FRIDAY, CUSTOM]
+
+    QuadrantBucket:
+      type: string
+      enum: [RESTOCK_URGENT, QUALITY_FREEZE, HIGH_QUALITY_OVERSTOCK, EXPIRY_CLEARANCE, COLD_START_WATCH, STABLE]
+
+    InventorySkuForecastDto:
+      type: object
+      required:
+        - productId
+        - productName
+        - variantId
+        - skuCode
+        - currentStock
+        - dailyVelocity
+        - daysToStockout
+        - quadrant
+        - confidenceLevel
+        - recommendedReorderQty
+        - estimatedReorderCostVnd
+      properties:
+        productId:
+          type: string
+        productName:
+          type: string
+        productImageUrl:
+          type: string
+          nullable: true
+        category:
+          type: string
+          enum: [FASHION, LIPSTICK, SKINCARE]
+        variantId:
+          type: string
+        skuCode:
+          type: string
+        attributes:
+          type: object
+          additionalProperties:
+            type: string
+        sellingPrice:
+          type: number
+        currentStock:
+          type: integer
+        soldCountWindow:
+          type: integer
+        reviewCountWindow:
+          type: integer
+        dailyVelocity:
+          type: number
+        sentimentDelta:
+          type: number
+        daysToStockout:
+          type: number
+          nullable: true
+        quadrant:
+          $ref: '#/components/schemas/QuadrantBucket'
+        confidenceLevel:
+          $ref: '#/components/schemas/ConfidenceLevel'
+        coldStartNote:
+          type: string
+          nullable: true
+        batchCode:
+          type: string
+          nullable: true
+        expiryDate:
+          type: string
+          nullable: true
+        daysUntilExpiry:
+          type: integer
+          nullable: true
+        isNearExpiryFefo:
+          type: boolean
+          default: false
+        recommendedReorderQty:
+          type: integer
+        allocatedUnderBudgetQty:
+          type: integer
+        estimatedReorderCostVnd:
+          type: number
+        actionSummary:
+          type: string
+
+    SellerAiInventoryResponse:
+      type: object
+      required: [shopId, days, leadTimeDays, summaryCounts, totalSuggestedCapitalVnd, items]
+      properties:
+        shopId:
+          type: string
+        days:
+          type: integer
+        leadTimeDays:
+          type: integer
+        budgetVnd:
+          type: number
+          nullable: true
+        totalSuggestedCapitalVnd:
+          type: number
+        allocatedCapitalVnd:
+          type: number
+        summaryCounts:
+          type: object
+          properties:
+            restockUrgent:
+              type: integer
+            qualityFreeze:
+              type: integer
+            highQualityOverstock:
+              type: integer
+            expiryClearance:
+              type: integer
+            coldStartWatch:
+              type: integer
+            stable:
+              type: integer
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventorySkuForecastDto'
+
+    WhatIfSimulationRequest:
+      type: object
+      required: [productId, discountPercent, leadTimeDays]
+      properties:
+        shopId:
+          type: string
+        productId:
+          type: string
+        variantId:
+          type: string
+          nullable: true
+        discountPercent:
+          type: number
+          minimum: 0
+          maximum: 30
+        leadTimeDays:
+          type: integer
+          minimum: 1
+          maximum: 45
+        horizonDays:
+          type: integer
+          default: 21
+
+    WhatIfSimulationResponse:
+      type: object
+      required: [productId, confidenceLevel, elasticityUsed, projectedVelocityMultiplier, series, smartAdvice]
+      properties:
+        productId:
+          type: string
+        variantId:
+          type: string
+          nullable: true
+        confidenceLevel:
+          $ref: '#/components/schemas/ConfidenceLevel'
+        confidenceReason:
+          type: string
+        elasticityUsed:
+          type: number
+        projectedVelocityMultiplier:
+          type: number
+        baselineStockoutDay:
+          type: number
+          nullable: true
+        simulatedStockoutDayP50:
+          type: number
+          nullable: true
+        missedRevenueRiskVnd:
+          type: number
+        eligibleOverstockVariants:
+          type: array
+          items:
+            type: string
+        smartAdvice:
+          type: string
+        series:
+          type: array
+          items:
+            type: object
+            required: [dayOffset, dateLabel, stockBaseline, stockP10, stockP50, stockP90]
+            properties:
+              dayOffset:
+                type: integer
+              dateLabel:
+                type: string
+              stockBaseline:
+                type: number
+              stockP10:
+                type: number
+              stockP50:
+                type: number
+              stockP90:
+                type: number
+
+    CompetitiveRadarResponse:
+      type: object
+      required: [shopId, category, kAnonymitySatisfied, activePeerShopCount, axes]
+      properties:
+        shopId:
+          type: string
+        category:
+          type: string
+          enum: [FASHION, LIPSTICK, SKINCARE]
+        kAnonymitySatisfied:
+          type: boolean
+        minRequiredPeers:
+          type: integer
+          default: 3
+        activePeerShopCount:
+          type: integer
+        privacyNotice:
+          type: string
+          nullable: true
+        shopMedianPriceVnd:
+          type: number
+        categoryMedianPriceVnd:
+          type: number
+          nullable: true
+        axes:
+          type: array
+          items:
+            type: object
+            required: [aspect, labelVi, shopScorePercent]
+            properties:
+              aspect:
+                type: string
+              labelVi:
+                type: string
+              shopScorePercent:
+                type: number
+              categoryAvgPercent:
+                type: number
+                nullable: true
+              deltaPercent:
+                type: number
+                nullable: true
+
+    ListingDoctorItemDto:
+      type: object
+      required:
+        - productId
+        - productName
+        - healthScoreBefore
+        - healthScoreAfter
+        - visualAudit
+        - rootCauses
+        - proposedDescription
+        - proposedCareOrSizeGuide
+        - touchesHardSpecs
+      properties:
+        productId:
+          type: string
+        productName:
+          type: string
+        imageUrl:
+          type: string
+          nullable: true
+        skuShieldStatus:
+          type: string
+          enum: [SAFE, WARNING]
+        healthScoreBefore:
+          type: integer
+        healthScoreAfter:
+          type: integer
+        visualAudit:
+          type: object
+          required: [imageCount, subjectCoveragePercent, hasVisualReviewMismatch, notes]
+          properties:
+            imageCount:
+              type: integer
+            subjectCoveragePercent:
+              type: number
+            hasVisualReviewMismatch:
+              type: boolean
+            notes:
+              type: array
+              items:
+                type: string
+        affectedVariants:
+          type: array
+          items:
+            type: string
+        rootCauses:
+          type: array
+          items:
+            type: object
+            properties:
+              aspect:
+                type: string
+              negativeCount:
+                type: integer
+              sampleQuotes:
+                type: array
+                items:
+                  type: string
+        currentDescription:
+          type: string
+        proposedDescription:
+          type: string
+        proposedCareOrSizeGuide:
+          type: string
+        touchesHardSpecs:
+          type: boolean
+        hardSpecWarning:
+          type: string
+          nullable: true
+
+    SmartBundleSuggestionDto:
+      type: object
+      required: [heroProductId, heroProductName, overstockProductId, overstockProductName, similarityScore, suggestedBundleDiscountVnd, rationale]
+      properties:
+        heroProductId:
+          type: string
+        heroProductName:
+          type: string
+        heroImageUrl:
+          type: string
+          nullable: true
+        overstockProductId:
+          type: string
+        overstockProductName:
+          type: string
+        overstockImageUrl:
+          type: string
+          nullable: true
+        overstockQty:
+          type: integer
+        overstockTrustPercent:
+          type: number
+        similarityScore:
+          type: number
+        suggestedBundleDiscountVnd:
+          type: number
+        rationale:
+          type: string
+
+    PrioritizedReviewItemDto:
+      type: object
+      required: [reviewId, productId, productName, rating, priorityScore, priorityBreakdown, content]
+      properties:
+        reviewId:
+          type: string
+        productId:
+          type: string
+        productName:
+          type: string
+        skuCode:
+          type: string
+        buyerDisplayName:
+          type: string
+        rating:
+          type: integer
+        content:
+          type: string
+        isSuspiciousSpam:
+          type: boolean
+        credibilityWeight:
+          type: number
+        priorityScore:
+          type: number
+          minimum: 0
+          maximum: 100
+        priorityBreakdown:
+          type: object
+          properties:
+            starSeverity:
+              type: number
+            aspectCriticality:
+              type: number
+            credibilityFactor:
+              type: number
+            recencyFactor:
+              type: number
+        suggestedDraftReply:
+          type: string
+          nullable: true
+
+    SellerListingDoctorResponse:
+      type: object
+      required: [shopId, diagnoses, smartBundles, prioritizedReviews, spamQuarantineCount]
+      properties:
+        shopId:
+          type: string
+        diagnoses:
+          type: array
+          items:
+            $ref: '#/components/schemas/ListingDoctorItemDto'
+        smartBundles:
+          type: array
+          items:
+            $ref: '#/components/schemas/SmartBundleSuggestionDto'
+        prioritizedReviews:
+          type: array
+          items:
+            $ref: '#/components/schemas/PrioritizedReviewItemDto'
+        spamQuarantineCount:
+          type: integer
+
+    StopLossRuleDto:
+      type: object
+      required: [minRemainingStockThreshold, maxTotalDiscountBudgetVnd, currentDiscountSpentVnd]
+      properties:
+        minRemainingStockThreshold:
+          type: integer
+          default: 10
+        maxTotalDiscountBudgetVnd:
+          type: number
+          default: 2000000
+        currentDiscountSpentVnd:
+          type: number
+          default: 0
+        startsAt:
+          type: string
+          nullable: true
+        endsAt:
+          type: string
+          nullable: true
+        autoFreezeOnQualitySpike:
+          type: boolean
+          default: true
+
+    PlaybookStrategyOptionDto:
+      type: object
+      required: [key, label, voucherCode, discountType, discountValue, minOrderValue, projectedUnitsCleared, projectedCashRecoveredVnd, marginPreservedPercent]
+      properties:
+        key:
+          type: string
+          enum: [OPTION_A_MARGIN, OPTION_B_VELOCITY]
+        label:
+          type: string
+        voucherCode:
+          type: string
+        discountType:
+          type: string
+          enum: [PERCENT, FIXED]
+        discountValue:
+          type: number
+          maximum: 30
+        maxDiscountVnd:
+          type: number
+          nullable: true
+        minOrderValue:
+          type: number
+        projectedUnitsCleared:
+          type: integer
+        projectedCashRecoveredVnd:
+          type: number
+        marginPreservedPercent:
+          type: number
+
+    SeasonalCampaignShowcaseDto:
+      type: object
+      required: [seasonKey, campaignTitle, campaignSubtitle, brandHarmonyPalette, mainProductIds, boosterProductIds, voucherCode]
+      properties:
+        seasonKey:
+          $ref: '#/components/schemas/SeasonKey'
+        customSeasonLabel:
+          type: string
+          nullable: true
+        campaignTitle:
+          type: string
+        campaignSubtitle:
+          type: string
+        brandHarmonyPalette:
+          type: object
+          properties:
+            accentColor:
+              type: string
+            surfaceTint:
+              type: string
+            borderTone:
+              type: string
+            badgeLabel:
+              type: string
+            ornamentStyle:
+              type: string
+              enum: [NORDIC_PINE, CLINICAL_FROST, VELVET_HOLIDAY, TET_BLOSSOM, HALLOWEEN_AMBER, SUMMER_BREEZE, MINIMAL_DROP]
+        countdownEndsAt:
+          type: string
+          nullable: true
+        voucherCode:
+          type: string
+        mainProductIds:
+          type: array
+          items:
+            type: string
+        boosterProductIds:
+          type: array
+          items:
+            type: string
+
+    EvidenceXrayDto:
+      type: object
+      required: [ordersAnalyzed, reviewsAnalyzed, keyMetrics, sampleReviews, webSources]
+      properties:
+        ordersAnalyzed:
+          type: integer
+        reviewsAnalyzed:
+          type: integer
+        keyMetrics:
+          type: array
+          items:
+            type: string
+        sampleReviews:
+          type: array
+          items:
+            type: object
+            properties:
+              reviewId:
+                type: string
+              rating:
+                type: integer
+              excerpt:
+                type: string
+        webSources:
+          type: array
+          items:
+            type: object
+            properties:
+              title:
+                type: string
+              url:
+                type: string
+
+    ActionProposalDto:
+      type: object
+      required:
+        - id
+        - shopId
+        - type
+        - status
+        - title
+        - summary
+        - estimatedImpactVnd
+        - confidenceLevel
+        - touchesHardSpecs
+        - steps
+        - evidenceXray
+      properties:
+        id:
+          type: string
+        shopId:
+          type: string
+        type:
+          type: string
+          enum: [SEASONAL_PLAYBOOK, LISTING_DOCTOR_PATCH, INVENTORY_RESTOCK, SMART_BUNDLE, CRISIS_REPLY_BATCH]
+        status:
+          type: string
+          enum: [PENDING, APPROVED, ROLLED_BACK, REJECTED, AUTO_STOPPED]
+        seasonKey:
+          $ref: '#/components/schemas/SeasonKey'
+        title:
+          type: string
+        summary:
+          type: string
+        estimatedImpactVnd:
+          type: number
+        confidenceLevel:
+          $ref: '#/components/schemas/ConfidenceLevel'
+        touchesHardSpecs:
+          type: boolean
+        hardSpecWarning:
+          type: string
+          nullable: true
+        preFlightConflicts:
+          type: array
+          items:
+            type: string
+        strategyOptions:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlaybookStrategyOptionDto'
+        selectedOptionKey:
+          type: string
+          nullable: true
+        targetProducts:
+          type: array
+          items:
+            type: object
+            properties:
+              productId:
+                type: string
+              productName:
+                type: string
+              role:
+                type: string
+                enum: [MAIN_OVERSTOCK, AOV_BOOSTER]
+              eligibleSkus:
+                type: array
+                items:
+                  type: string
+              excludedLowStockSkus:
+                type: array
+                items:
+                  type: string
+              proposedSeoTitle:
+                type: string
+              proposedDescriptionPatch:
+                type: string
+        seasonalShowcase:
+          $ref: '#/components/schemas/SeasonalCampaignShowcaseDto'
+        stopLossRule:
+          $ref: '#/components/schemas/StopLossRuleDto'
+        steps:
+          type: array
+          items:
+            type: object
+            required: [stepKey, title, detail, enabled]
+            properties:
+              stepKey:
+                type: string
+              title:
+                type: string
+              detail:
+                type: string
+              enabled:
+                type: boolean
+        evidenceXray:
+          $ref: '#/components/schemas/EvidenceXrayDto'
+        postActionMetrics:
+          type: object
+          nullable: true
+          properties:
+            healthScoreBefore:
+              type: number
+            healthScoreAfter:
+              type: number
+            unitsSoldBefore7d:
+              type: integer
+            unitsSoldAfter7d:
+              type: integer
+            negativeRateBeforePercent:
+              type: number
+            negativeRateAfterPercent:
+              type: number
+        approvedAt:
+          type: string
+          nullable: true
+        rolledBackAt:
+          type: string
+          nullable: true
+        createdAt:
+          type: string
+
+    GeneratePlaybookRequest:
+      type: object
+      required: [seasonKey]
+      properties:
+        shopId:
+          type: string
+        seasonKey:
+          $ref: '#/components/schemas/SeasonKey'
+        customSeasonLabel:
+          type: string
+          nullable: true
+        productIds:
+          type: array
+          items:
+            type: string
+        enableWebSearch:
+          type: boolean
+          default: true
+
+    ApproveActionProposalRequest:
+      type: object
+      properties:
+        selectedOptionKey:
+          type: string
+          enum: [OPTION_A_MARGIN, OPTION_B_VELOCITY]
+        enabledStepKeys:
+          type: array
+          items:
+            type: string
+        selectedProductIds:
+          type: array
+          items:
+            type: string
+        overrideDiscountValue:
+          type: number
+          maximum: 30
+        overrideMinOrderValue:
+          type: number
+        voucherCode:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{3,24}$'
+        maxDiscountVnd:
+          type: integer
+          minimum: 1
+        listingEdits:
+          type: array
+          items:
+            type: object
+            required: [productId, title, description]
+            properties:
+              productId: { type: string }
+              title: { type: string, maxLength: 120 }
+              description: { type: string, maxLength: 4800 }
+        productRoles:
+          type: object
+          additionalProperties:
+            type: string
+            enum: [MAIN_OVERSTOCK, AOV_BOOSTER]
+        showcaseCopy:
+          type: object
+          properties:
+            campaignTitle: { type: string, maxLength: 300 }
+            campaignSubtitle: { type: string, maxLength: 300 }
+            ribbonText: { type: string, maxLength: 300 }
+            dealGridHeadline: { type: string, maxLength: 300 }
+        overrideReorderQty:
+          type: integer
+        pauseConflictingVoucherCodes:
+          type: array
+          items:
+            type: string
+        stopLossRule:
+          $ref: '#/components/schemas/StopLossRuleDto'
+        specMutationConfirmed:
+          type: boolean
+          default: false
+
+    AutopilotConfigDto:
+      type: object
+      required: [tier1AutoThankFiveStar, tier2StagingEnabled, maxAutoRepliesPerHour, autoFreezePromoOnQualitySpike]
+      properties:
+        tier1AutoThankFiveStar:
+          type: boolean
+          default: false
+        tier2StagingEnabled:
+          type: boolean
+          default: true
+        maxAutoRepliesPerHour:
+          type: integer
+          default: 10
+        autoFreezePromoOnQualitySpike:
+          type: boolean
+          default: true
+        recentAuditLogs:
+          type: array
+          items:
+            type: object
+            properties:
+              timestamp:
+                type: string
+              action:
+                type: string
+              reason:
+                type: string
+
+    ActionProposalsListResponse:
+      type: object
+      required: [shopId, urgentAlertCount, top3Today, proposals, autopilotConfig]
+      properties:
+        shopId:
+          type: string
+        urgentAlertCount:
+          type: integer
+        top3Today:
+          type: array
+          maxItems: 3
+          items:
+            $ref: '#/components/schemas/ActionProposalDto'
+        proposals:
+          type: array
+          items:
+            $ref: '#/components/schemas/ActionProposalDto'
+        autopilotConfig:
+          $ref: '#/components/schemas/AutopilotConfigDto'

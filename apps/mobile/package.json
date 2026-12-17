@@ -1,0 +1,29 @@
+{
+  "name": "@dacn2/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DACN2 Buyer Mobile App for Android & iOS (React Native + Expo)",
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "node ./start-expo.cjs --tunnel",
+    "start:lan": "node ./start-expo.cjs --lan",
+    "tunnel": "node ./start-expo.cjs --tunnel",
+    "android": "node ./start-expo.cjs --android",
+    "ios": "node ./start-expo.cjs --ios",
+    "web": "node ./start-expo.cjs --web"
+  },
+  "dependencies": {
+    "expo": "~51.0.0",
+    "expo-image-picker": "~15.0.7",
+    "expo-location": "~17.0.1",
+    "expo-status-bar": "~1.12.1",
+    "react": "18.2.0",
+    "react-native": "0.74.1"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@expo/ngrok": "^4.1.0",
+    "@types/react": "~18.2.45",
+    "typescript": "~5.3.3"
+  }
+}

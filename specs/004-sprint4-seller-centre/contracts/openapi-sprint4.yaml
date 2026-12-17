@@ -1,0 +1,989 @@
+openapi: 3.0.3
+info:
+  title: DACN2 Marketplace — Sprint 4 API Contract (Shopee Seller Centre & Shop Decoration)
+  version: 4.0.0
+  description: |
+    Hợp đồng API dùng chung cho Sprint 4 (P-DAC-4, DAC-31..DAC-40):
+    - D-045: Kênh Người Bán chuẩn Shopee Seller Centre (7 nhóm chức năng + Tổng quan 70/30)
+    - D-046: Upload ảnh trực tiếp lên Cloudflare R2 (JPG/PNG/WebP <= 5MB) cho sản phẩm, logo/ảnh bìa và banner Trang Trí Shop
+    - D-047: Trang Trí Shop (`storefrontLayout.blocks[]`, tối đa 8 block thuộc 5 loại) + `themeColor` -> xuất bản ra `/shops/:shopId`
+    - D-048: Thẻ Voucher của Shop tự đồng bộ `policyAndPromotions` + Tổng hợp Doanh thu từ đơn thật (`orders`)
+    - PB-07 / PB-12 / BR-AH-05: Trung tâm Đánh giá & Duyệt nháp phản hồi AI (Human-in-the-loop) + Seller AI Harness khóa cứng `shopId`
+servers:
+  - url: http://localhost:3000/api/v1
+    description: NestJS Backend API
+  - url: http://127.0.0.1:8000/api/v1
+    description: FastAPI AI Service
+
+security:
+  - bearerAuth: []
+
+paths:
+  /seller/media/upload:
+    post:
+      summary: Upload ảnh sản phẩm, logo/ảnh bìa shop hoặc banner Trang Trí Shop lên Cloudflare R2
+      tags: [Seller Media]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: Ảnh JPG, PNG hoặc WebP tối đa 5MB
+                folder:
+                  type: string
+                  enum: [products, shops, banners]
+                  default: products
+      responses:
+        '201':
+          description: Trả về đường dẫn công khai ảnh trên Cloudflare R2
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url, key, contentType, sizeBytes]
+                properties:
+                  url:
+                    type: string
+                    format: uri
+                  key:
+                    type: string
+                  contentType:
+                    type: string
+                  sizeBytes:
+                    type: integer
+        '400':
+          description: Định dạng ảnh không hợp lệ hoặc vượt quá 5MB
+
+  /seller/dashboard/overview:
+    get:
+      summary: Tổng quan Kênh Người Bán (Danh sách cần làm, KPI, biểu đồ 7/30 ngày, Hiệu quả bán hàng, Doanh thu)
+      tags: [Seller Dashboard]
+      parameters:
+        - name: days
+          in: query
+          schema:
+            type: integer
+            enum: [7, 30]
+            default: 7
+      responses:
+        '200':
+          description: Dữ liệu tổng hợp thực tế theo shop đang đăng nhập (BR-CAT-01)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SellerDashboardOverviewResponse'
+
+  /seller/shops/me:
+    put:
+      summary: Cập nhật hồ sơ gian hàng, logo/ảnh bìa, chính sách, kênh vận chuyển và địa chỉ kho Goong Map
+      tags: [Seller Shop]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSellerShopRequest'
+      responses:
+        '200':
+          description: Hồ sơ gian hàng đã cập nhật
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SellerShopFullDto'
+
+  /seller/shops/me/decoration:
+    put:
+      summary: Lưu và xuất bản bố cục Trang Trí Shop (`storefrontLayout` + `themeColor`) ra `/shops/:shopId`
+      tags: [Seller Shop Decoration]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [blocks]
+              properties:
+                themeColor:
+                  type: string
+                  example: '#111827'
+                logoUrl:
+                  type: string
+                  nullable: true
+                coverUrl:
+                  type: string
+                  nullable: true
+                blocks:
+                  type: array
+                  maxItems: 8
+                  items:
+                    $ref: '#/components/schemas/StorefrontBlockDto'
+      responses:
+        '200':
+          description: Bố cục trang chủ shop đã xuất bản
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShopDecorationResponse'
+        '400':
+          description: Quá 8 block hoặc cấu trúc block không hợp lệ
+
+  /seller/shops/me/vouchers:
+    put:
+      summary: Lưu danh sách thẻ Voucher của Shop và tự đồng bộ tóm tắt vào `policyAndPromotions`
+      tags: [Seller Marketing]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [vouchers]
+              properties:
+                vouchers:
+                  type: array
+                  maxItems: 10
+                  items:
+                    $ref: '#/components/schemas/ShopVoucherDto'
+      responses:
+        '200':
+          description: Danh sách voucher & chuỗi `policyAndPromotions` đã đồng bộ
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  vouchers:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ShopVoucherDto'
+                  policyAndPromotions:
+                    type: string
+
+  /seller/products/{productId}/quick-update:
+    patch:
+      summary: Sửa nhanh trạng thái hiển thị (`ACTIVE`/`INACTIVE`) hoặc giá/tồn kho từng SKU trực tiếp từ bảng sản phẩm
+      tags: [Seller Products]
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [ACTIVE, INACTIVE]
+                variants:
+                  type: array
+                  items:
+                    type: object
+                    required: [id]
+                    properties:
+                      id:
+                        type: string
+                      sellingPrice:
+                        type: number
+                        minimum: 1000
+                      stock:
+                        type: integer
+                        minimum: 0
+      responses:
+        '200':
+          description: Sản phẩm sau khi sửa nhanh
+
+  /seller/orders/batch-confirm:
+    post:
+      summary: Xác nhận hàng loạt nhiều đơn đang `PENDING_CONFIRM` (chuẩn Shopee Giao Hàng Loạt)
+      tags: [Seller Orders]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [orderIds]
+              properties:
+                orderIds:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Kết quả xác nhận hàng loạt từng đơn
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  confirmedIds:
+                    type: array
+                    items:
+                      type: string
+                  skipped:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        orderId:
+                          type: string
+                        reason:
+                          type: string
+
+  /seller/reviews:
+    get:
+      summary: Danh sách đánh giá thuộc shop đang đăng nhập (kèm nhãn BamiBERT v3, Khiên SKU & trạng thái phản hồi)
+      tags: [Seller Reviews]
+      parameters:
+        - name: replyStatus
+          in: query
+          schema:
+            type: string
+            enum: [all, unreplied, replied]
+            default: all
+        - name: rating
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 5
+        - name: suspiciousOnly
+          in: query
+          schema:
+            type: boolean
+            default: false
+        - name: productId
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Danh sách đánh giá của riêng shop
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SellerReviewListResponse'
+
+  /seller/reviews/{reviewId}/reply-draft:
+    post:
+      summary: Gọi AI soạn nháp phản hồi cho đánh giá và lưu `sellerReply.draftText` (chưa đăng công khai — BR-AH-05)
+      tags: [Seller Reviews]
+      parameters:
+        - name: reviewId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Bản nháp AI đã tạo để chủ shop kiểm tra & chỉnh sửa
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reviewId:
+                    type: string
+                  draftText:
+                    type: string
+                  modelUsed:
+                    type: string
+                  detectedAspects:
+                    type: array
+                    items:
+                      type: object
+
+  /seller/reviews/{reviewId}/reply-publish:
+    put:
+      summary: Chủ shop phê duyệt và đăng công khai phản hồi (`sellerReply.publishedText`) lên trang sản phẩm
+      tags: [Seller Reviews]
+      parameters:
+        - name: reviewId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [replyText]
+              properties:
+                replyText:
+                  type: string
+                  minLength: 3
+                  maxLength: 1000
+      responses:
+        '200':
+          description: Phản hồi đã xuất bản công khai
+
+  /catalog/shops/{shopId}:
+    get:
+      summary: Thông tin công khai Trang chủ Gian hàng `/shops/:shopId` (kèm `storefrontLayout`, `vouchers`, `shopStats`)
+      tags: [Public Catalog Storefront]
+      security: []
+      parameters:
+        - name: shopId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Dữ liệu đầy đủ để render Trang chủ Shop chuẩn Shopee Mall
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicShopStorefrontDto'
+
+  /ai/seller/reply-draft:
+    post:
+      summary: FastAPI — Sinh bản nháp phản hồi đánh giá lịch sự từ BamiBERT v3 + Vertex AI (khóa BR-AH-05)
+      tags: [AI Seller Assistant]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [shopName, productName, category, rating, reviewContent]
+              properties:
+                shopName:
+                  type: string
+                productName:
+                  type: string
+                category:
+                  type: string
+                  enum: [FASHION, LIPSTICK, SKINCARE]
+                rating:
+                  type: integer
+                  minimum: 1
+                  maximum: 5
+                reviewContent:
+                  type: string
+                buyerDisplayName:
+                  type: string
+                policyAndPromotions:
+                  type: string
+                aspects:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        '200':
+          description: Bản nháp phản hồi kèm cờ `isDraft=true`
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  isDraft:
+                    type: boolean
+                  draftText:
+                    type: string
+                  modelUsed:
+                    type: string
+                  detectedAspects:
+                    type: array
+                    items:
+                      type: object
+
+  /ai/seller/decoration-suggest:
+    post:
+      summary: FastAPI — Đề xuất nhanh bố cục Trang Trí Shop (`storefrontLayout.blocks[]`) từ catalog hiện có của shop (tùy chọn Google Search trend)
+      tags: [AI Seller Assistant]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [shopName, products]
+              properties:
+                shopName:
+                  type: string
+                description:
+                  type: string
+                policyAndPromotions:
+                  type: string
+                prompt:
+                  type: string
+                enableWebSearch:
+                  type: boolean
+                  default: false
+                products:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        '200':
+          description: Bộ màu chủ đạo và danh sách block trang trí gợi ý
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  themeColor:
+                    type: string
+                  blocks:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/StorefrontBlockDto'
+                  designRationale:
+                    type: string
+                  modelUsed:
+                    type: string
+                  webSources:
+                    type: array
+                    items:
+                      type: object
+
+  /ai/seller/pulse:
+    get:
+      summary: FastAPI — Bản tin điều hành nhanh (<300ms) & gợi ý câu hỏi ngữ cảnh theo Tab đang mở (Page-Aware Sidekick Pulse)
+      tags: [AI Seller Assistant]
+      security: []
+      parameters:
+        - name: shopId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: activeTab
+          in: query
+          schema:
+            type: string
+            enum: [overview, orders, products, decoration, marketing, reviews, finance, settings]
+            default: overview
+      responses:
+        '200':
+          description: Danh sách cảnh báo nóng, quickMetrics và 3 contextualPrompts
+
+  /ai/seller/mentions:
+    get:
+      summary: FastAPI — Danh sách sản phẩm (kèm tồn kho, giá, Khiên Xanh/Vàng) và đánh giá 1-3 sao chưa phản hồi để gõ `@` tag nhanh trong ô chat
+      tags: [AI Seller Assistant]
+      security: []
+      parameters:
+        - name: shopId
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Danh sách thực thể có thể `@mention` của shop
+
+  /ai/seller/snap-to-listing:
+    post:
+      summary: FastAPI — Pipeline 4 tầng thả 1 ảnh hàng mới -> Gemini Vision + CLIP định giá + Google Search SEO Keywords + BamiBERT né lỗi + chấm SEO Score /100
+      tags: [AI Seller Assistant]
+      security: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file, shopId]
+              properties:
+                file:
+                  type: string
+                  format: binary
+                shopId:
+                  type: string
+                sellerNote:
+                  type: string
+                enableWebSearch:
+                  type: boolean
+                  default: true
+      responses:
+        '200':
+          description: Bản nháp sản phẩm chuẩn SEO kèm điểm SEO /100, dải giá CLIP và nguồn Google Search
+
+  /ai/seller/chat:
+    post:
+      summary: FastAPI — Hội thoại Seller Sidekick (4 Tool BI nội bộ + Benchmark ẩn danh ngành + Google Search Grounding + Generative UI Widgets)
+      tags: [AI Seller Assistant]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [shopId, message]
+              properties:
+                shopId:
+                  type: string
+                message:
+                  type: string
+                role:
+                  type: string
+                  default: SELLER
+                sessionId:
+                  type: string
+                activeTab:
+                  type: string
+                  enum: [overview, orders, products, decoration, marketing, reviews, finance, settings]
+                mentionedProductIds:
+                  type: array
+                  items:
+                    type: string
+                enableWebSearch:
+                  type: boolean
+                  default: false
+      responses:
+        '200':
+          description: Phản hồi kèm sellerWidgets (SVG Spark Chart, SKU Heatmap, Staging Diff Card) và webSources
+
+  /ai/seller/chat/stream:
+    post:
+      summary: FastAPI — SSE Streaming cho Seller Sidekick (`status`, `meta`, `delta`, `done`)
+      tags: [AI Seller Assistant]
+      security: []
+      responses:
+        '200':
+          description: text/event-stream SSE
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ShopVoucherDto:
+      type: object
+      required: [code, title, discountType, discountValue, minOrderValue, isActive]
+      properties:
+        code:
+          type: string
+          example: COOL10
+        title:
+          type: string
+          example: Giảm 10% đơn từ 300k
+        discountType:
+          type: string
+          enum: [PERCENT, FIXED]
+        discountValue:
+          type: number
+          example: 10
+        maxDiscount:
+          type: number
+          nullable: true
+          example: 50000
+        minOrderValue:
+          type: number
+          example: 300000
+        expiresAt:
+          type: string
+          nullable: true
+          example: '2026-12-31'
+        isActive:
+          type: boolean
+
+    StorefrontBlockDto:
+      type: object
+      required: [id, type, enabled]
+      properties:
+        id:
+          type: string
+          example: blk-hero-1
+        type:
+          type: string
+          enum:
+            - HERO_BANNER
+            - PRODUCT_COLLECTION
+            - LOOKBOOK_GRID
+            - PROMO_HIGHLIGHT
+            - BRAND_STORY
+        enabled:
+          type: boolean
+          default: true
+        title:
+          type: string
+          nullable: true
+        subtitle:
+          type: string
+          nullable: true
+        slides:
+          type: array
+          description: Dùng cho HERO_BANNER (1–4 slide)
+          items:
+            type: object
+            properties:
+              imageUrl:
+                type: string
+              headline:
+                type: string
+              caption:
+                type: string
+              ctaLabel:
+                type: string
+              targetProductId:
+                type: string
+                nullable: true
+              targetSubCategory:
+                type: string
+                nullable: true
+        selectionMode:
+          type: string
+          enum: [MANUAL, TOP_TRUSTED, BEST_PRICE, NEWEST]
+          description: Dùng cho PRODUCT_COLLECTION
+        productIds:
+          type: array
+          items:
+            type: string
+        limit:
+          type: integer
+          default: 4
+        tiles:
+          type: array
+          description: Dùng cho LOOKBOOK_GRID (2–3 ô ảnh)
+          items:
+            type: object
+            properties:
+              imageUrl:
+                type: string
+              label:
+                type: string
+              targetSubCategory:
+                type: string
+                nullable: true
+        storyImageUrl:
+          type: string
+          nullable: true
+          description: Dùng cho BRAND_STORY
+        storyBody:
+          type: string
+          nullable: true
+        highlights:
+          type: array
+          items:
+            type: string
+
+    StorefrontLayoutDto:
+      type: object
+      properties:
+        version:
+          type: integer
+          default: 1
+        publishedAt:
+          type: string
+          nullable: true
+        blocks:
+          type: array
+          maxItems: 8
+          items:
+            $ref: '#/components/schemas/StorefrontBlockDto'
+
+    ShopDecorationResponse:
+      type: object
+      properties:
+        shopId:
+          type: string
+        themeColor:
+          type: string
+        logoUrl:
+          type: string
+          nullable: true
+        coverUrl:
+          type: string
+          nullable: true
+        storefrontLayout:
+          $ref: '#/components/schemas/StorefrontLayoutDto'
+
+    UpdateSellerShopRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        policyAndPromotions:
+          type: string
+        logoUrl:
+          type: string
+          nullable: true
+        coverUrl:
+          type: string
+          nullable: true
+        themeColor:
+          type: string
+        contactPhone:
+          type: string
+          nullable: true
+        shippingChannels:
+          type: object
+          properties:
+            standardEnabled:
+              type: boolean
+            expressEnabled:
+              type: boolean
+        pickupAddress:
+          type: object
+          nullable: true
+
+    SellerShopFullDto:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+          nullable: true
+        policyAndPromotions:
+          type: string
+        logoUrl:
+          type: string
+          nullable: true
+        coverUrl:
+          type: string
+          nullable: true
+        themeColor:
+          type: string
+        contactPhone:
+          type: string
+          nullable: true
+        shippingChannels:
+          type: object
+          properties:
+            standardEnabled:
+              type: boolean
+            expressEnabled:
+              type: boolean
+        pickupAddress:
+          type: object
+          nullable: true
+        vouchers:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShopVoucherDto'
+        storefrontLayout:
+          $ref: '#/components/schemas/StorefrontLayoutDto'
+        status:
+          type: string
+
+    PublicShopStorefrontDto:
+      type: object
+      properties:
+        shopId:
+          type: string
+        shopName:
+          type: string
+        description:
+          type: string
+          nullable: true
+        policyAndPromotions:
+          type: string
+        logoUrl:
+          type: string
+          nullable: true
+        coverUrl:
+          type: string
+          nullable: true
+        themeColor:
+          type: string
+        productCount:
+          type: integer
+        vouchers:
+          type: array
+          items:
+            $ref: '#/components/schemas/ShopVoucherDto'
+        storefrontLayout:
+          $ref: '#/components/schemas/StorefrontLayoutDto'
+          nullable: true
+        shopStats:
+          type: object
+          properties:
+            avgTrustRating:
+              type: number
+            avgTrustScorePercent:
+              type: integer
+            totalReviews:
+              type: integer
+            replyRatePercent:
+              type: integer
+
+    SellerDashboardOverviewResponse:
+      type: object
+      properties:
+        shopId:
+          type: string
+        shopName:
+          type: string
+        days:
+          type: integer
+        todoCounts:
+          type: object
+          properties:
+            pendingConfirmOrders:
+              type: integer
+            readyToShipOrders:
+              type: integer
+            shippingOrders:
+              type: integer
+            cancelledOrders:
+              type: integer
+            outOfStockProducts:
+              type: integer
+            lowStockProducts:
+              type: integer
+            warningShieldProducts:
+              type: integer
+            unrepliedReviews:
+              type: integer
+        kpis:
+          type: object
+          properties:
+            grossRevenueVnd:
+              type: number
+            totalOrders:
+              type: integer
+            completedOrders:
+              type: integer
+            avgOrderValueVnd:
+              type: number
+            completionRatePercent:
+              type: number
+            avgTrustRating:
+              type: number
+            avgTrustScorePercent:
+              type: integer
+            activeProducts:
+              type: integer
+        finance:
+          type: object
+          properties:
+            settledRevenueVnd:
+              type: number
+            pendingSettlementVnd:
+              type: number
+            codRevenueVnd:
+              type: number
+            vnpayRevenueVnd:
+              type: number
+            recentTransactions:
+              type: array
+              items:
+                type: object
+        operationalHealth:
+          type: object
+          properties:
+            grade:
+              type: string
+              enum: [EXCELLENT, GOOD, NEEDS_ATTENTION]
+            cancelRatePercent:
+              type: number
+            replyRatePercent:
+              type: number
+            warningShieldCount:
+              type: integer
+            avgTrustScorePercent:
+              type: integer
+            notes:
+              type: array
+              items:
+                type: string
+        dailySeries:
+          type: array
+          items:
+            type: object
+            properties:
+              date:
+                type: string
+              revenueVnd:
+                type: number
+              orderCount:
+                type: integer
+        topProducts:
+          type: array
+          items:
+            type: object
+            properties:
+              productId:
+                type: string
+              name:
+                type: string
+              imageUrl:
+                type: string
+                nullable: true
+              soldQty:
+                type: integer
+              revenueVnd:
+                type: number
+              totalStock:
+                type: integer
+              trustRating:
+                type: number
+
+    SellerReviewListResponse:
+      type: object
+      properties:
+        total:
+          type: integer
+        unrepliedCount:
+          type: integer
+        suspiciousCount:
+          type: integer
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+              productId:
+                type: string
+              productName:
+                type: string
+              productImageUrl:
+                type: string
+                nullable: true
+              category:
+                type: string
+              skuCode:
+                type: string
+              buyerDisplayName:
+                type: string
+              rating:
+                type: integer
+              content:
+                type: string
+              createdAt:
+                type: string
+              aiSummary:
+                type: object
+              sellerReply:
+                type: object
+                properties:
+                  draftText:
+                    type: string
+                    nullable: true
+                  publishedText:
+                    type: string
+                    nullable: true
+                  repliedAt:
+                    type: string
+                    nullable: true

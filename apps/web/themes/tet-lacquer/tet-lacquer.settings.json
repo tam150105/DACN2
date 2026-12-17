@@ -1,0 +1,16 @@
+{
+  "name": "tet-lacquer",
+  "like": "butter",
+  "mode": "both",
+  "settings": [
+    {
+      "thing": "accent",
+      "value": "#d92d20",
+      "source": "dial"
+    }
+  ],
+  "lifted": [
+    "top-nav-item selected:selected color"
+  ],
+  "palette": "ede1c6c92cba3d2445830d20a5287b4917d9b0c8d78f946e75a11cb49cd15387"
+}

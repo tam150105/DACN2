@@ -1,0 +1,2007 @@
+{
+  "schema_version": 1,
+  "dataset_id": "skincare-manual-audit-100-adjudicated-20261101",
+  "taxonomy": "skincare-v1",
+  "records": [
+    {
+      "pilot_id": "SKIN-35K-00457",
+      "text_hash": "2b24365384e28d833ca8c49bd21936cab8af300b9b1bc563d1ea20e8eaf05d16",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "neutral",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-001"
+    },
+    {
+      "pilot_id": "SKIN-35K-00479",
+      "text_hash": "3be3a0e449c15dcf6d073bac2848154972d9b6ec6982bf9a04aca19e36b2acc6",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "neutral",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-002"
+    },
+    {
+      "pilot_id": "SKIN-35K-00569",
+      "text_hash": "746c2f9aff4c85f5ae4bdd639713183144de50774d1e9ee081438137713c8b9c",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "positive",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-003"
+    },
+    {
+      "pilot_id": "SKIN-35K-01030",
+      "text_hash": "bd10a43eacb21afce895720cb8220aff615985fd82737a9e80d50314103ca2ec",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "neutral",
+        "skin_reaction": "not_mentioned",
+        "smell": "negative",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-004"
+    },
+    {
+      "pilot_id": "SKIN-35K-01179",
+      "text_hash": "f85183f8a2df9cf2d9ba7b2128c04eac7f04313674f5906b1e778a68507dde0f",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[QC nội dung] Nội dung chủ yếu là tin BTS, không phải trải nghiệm sản phẩm.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-005"
+    },
+    {
+      "pilot_id": "SKIN-35K-01314",
+      "text_hash": "2d1fa62bf8e8f6e0120a411b21c293ed1c73f5e1f08dc97bb8dc4825fccfd22a",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "negative",
+        "skin_reaction": "not_mentioned",
+        "smell": "negative",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-006"
+    },
+    {
+      "pilot_id": "SKIN-35K-01402",
+      "text_hash": "340d75c240c012880305dee833441e7a2a0d945d776336dfa8453e88bb6c859a",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "neutral",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-007"
+    },
+    {
+      "pilot_id": "SKIN-35K-01473",
+      "text_hash": "d9507c6209cf4d0bf73e1a09214cbeb19f91cf89d8eda5b0283c3bc91ec197e4",
+      "labels": {
+        "skincare_texture": "neutral",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "positive",
+        "smell": "not_mentioned",
+        "price": "positive",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-008"
+    },
+    {
+      "pilot_id": "SKIN-35K-01627",
+      "text_hash": "422badb91a68e306dbff7c73b68002ecd17b71489852d0b412aa5e6957cab636",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "negative",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-009"
+    },
+    {
+      "pilot_id": "SKIN-35K-01668",
+      "text_hash": "30d2b09e34909924c6ec3ce25ca9badb8c25f827dfdfe3a418a72831173a5c2a",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "positive",
+        "skin_reaction": "positive",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-010"
+    },
+    {
+      "pilot_id": "SKIN-35K-02553",
+      "text_hash": "0fc2003fc2a168ee968672bfac93bb682cd0963c950bfdb8c5a64981ecc7bc02",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "positive",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-011"
+    },
+    {
+      "pilot_id": "SKIN-35K-02626",
+      "text_hash": "09c5631635f385502d7ad2aaeba2c7054980a4f24a798efb5b1ab408ae7cb819",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "positive",
+        "packing": "not_mentioned",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-012"
+    },
+    {
+      "pilot_id": "SKIN-35K-02959",
+      "text_hash": "eedaf7f0547143ceb0eba9ec911e5cfb99547109863cd7a4195cd746e3181113",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "negative",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-013"
+    },
+    {
+      "pilot_id": "SKIN-35K-02963",
+      "text_hash": "5c2042a9ef1152f15073049d9e1e7108d2daa7b563d5eb0c277c4a4260eadcb6",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[QC nội dung] Mô tả quảng cáo sản phẩm, không có trải nghiệm người mua.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-014"
+    },
+    {
+      "pilot_id": "SKIN-35K-03177",
+      "text_hash": "4abdbcac50d44097d8fdb058fe432d057bcd7bf613b9753a7475663d251da0ba",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[QC nội dung] Bàn chung về tiếp thị, không phải review sản phẩm cụ thể.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-015"
+    },
+    {
+      "pilot_id": "SKIN-35K-03370",
+      "text_hash": "e27bccc40467eedfeeaa5e44b948422ffb2072479e1a73749d9ee12c2a31a071",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-016"
+    },
+    {
+      "pilot_id": "SKIN-35K-03748",
+      "text_hash": "71f0ebde0740e801a80b1887fca600089f0bb4f9981f9d542c6cebd23642c592",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-017"
+    },
+    {
+      "pilot_id": "SKIN-35K-03900",
+      "text_hash": "ba31057e6db8c1d5f3552fc73d2db4beb35a0e2fffa1e61edab054df16b3cbe0",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "neutral",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-018"
+    },
+    {
+      "pilot_id": "SKIN-35K-04258",
+      "text_hash": "64423d0973ed39a076582be6d26fa9e9a7d18cd4a8eb96833add1877f3097cc1",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "negative",
+        "skin_suitability": "neutral",
+        "skin_reaction": "not_mentioned",
+        "smell": "negative",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-019"
+    },
+    {
+      "pilot_id": "SKIN-35K-04298",
+      "text_hash": "64b20a9f67925e0020a636af1802fc9b14d8a0d38e3bb35ca2c480b23b33cbc1",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-020"
+    },
+    {
+      "pilot_id": "SKIN-35K-04460",
+      "text_hash": "56c38bb8690e2bbf6f93991888a4f03ae169ccb3e0fff47645996b1e9a9a51d1",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "positive",
+        "smell": "not_mentioned",
+        "price": "positive",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-021"
+    },
+    {
+      "pilot_id": "SKIN-35K-04508",
+      "text_hash": "f2bcb0f56dc021b54c1224d4d0a19dd6e1f5304d2467b27f27b8ed7278130589",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-022"
+    },
+    {
+      "pilot_id": "SKIN-35K-04546",
+      "text_hash": "503f8940182b8d0682a825ae91771517a50d8ad99c59579215b60367c22c7968",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "positive",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-023"
+    },
+    {
+      "pilot_id": "SKIN-35K-04576",
+      "text_hash": "0eae2b876fea734d7a8487cbe7d47b7c1aef5cb3ba2158c375991c62cd3ba24c",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "negative",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "negative",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-024"
+    },
+    {
+      "pilot_id": "SKIN-35K-04595",
+      "text_hash": "d4c61c53135a0b3566c3a5b61e3286b596525b246404e314921f1c97121a841d",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "negative",
+        "skin_suitability": "negative",
+        "skin_reaction": "negative",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-025"
+    },
+    {
+      "pilot_id": "SKIN-35K-04801",
+      "text_hash": "fd4d16b03529f4d0978cf4817ea7dc1762f7b04f75abc7bc5ad030462b379a58",
+      "labels": {
+        "skincare_texture": "neutral",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "neutral",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-026"
+    },
+    {
+      "pilot_id": "SKIN-35K-04912",
+      "text_hash": "5a208c186c23f5fa7cb35cd46e263ab1f89ffd3e5162c2cfcd90d907c052756a",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "positive",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-027"
+    },
+    {
+      "pilot_id": "SKIN-35K-05116",
+      "text_hash": "569b996f0753c798888fdc82e51adedf068401088465ce284fa952f4c296cf4c",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-028"
+    },
+    {
+      "pilot_id": "SKIN-35K-05263",
+      "text_hash": "52d3991270b413652ea29bf07746624507b88848610a179b320de31b3490328b",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "negative",
+        "shipping": "negative"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-029"
+    },
+    {
+      "pilot_id": "SKIN-35K-05592",
+      "text_hash": "79ccc7d74ac13ec122821a43d4e36badd9abc8ea5cb2834f00691072062cf31d",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-030"
+    },
+    {
+      "pilot_id": "SKIN-35K-05742",
+      "text_hash": "21f5128531c90d4377063f0edbfdfe27f4e80c50f23336a777225aa04d1a5931",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "neutral",
+        "skin_reaction": "positive",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-031"
+    },
+    {
+      "pilot_id": "SKIN-35K-05822",
+      "text_hash": "66b599f085ffc7d88945d574fbe67d1819a40e2d895aa1f0be045bda8346f9f6",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "positive",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "negative",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-032"
+    },
+    {
+      "pilot_id": "SKIN-35K-06020",
+      "text_hash": "42b91c200f073ca0bb92503de2fe444fdac5a7c0195496f8b25dcf482b3b3545",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-033"
+    },
+    {
+      "pilot_id": "SKIN-35K-06060",
+      "text_hash": "74b7a1cd921048892451678f01b3cb1ae30d7c7efd950c5e630892c1d03a0dc7",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-034"
+    },
+    {
+      "pilot_id": "SKIN-35K-06191",
+      "text_hash": "233baa5d8e0164962deca5ce2d7dd2954258c3425ddcd5ff1f63a6c9c695022e",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "neutral",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-035"
+    },
+    {
+      "pilot_id": "SKIN-35K-06332",
+      "text_hash": "a12ae19faf9a1bd3e40e9a88e1ac5b3f5dcff3845d79dba512de8b1e6b8bd62e",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-036"
+    },
+    {
+      "pilot_id": "SKIN-35K-06403",
+      "text_hash": "bbfa3e87b309c0e20c280e660e561c865390a2b9ef44dfe3129c9da51334479e",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "neutral",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-037"
+    },
+    {
+      "pilot_id": "SKIN-35K-06488",
+      "text_hash": "f14baa1090f854e3021d14f2a5f518a5876aeaa29626d2949f7be19edc207914",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "negative",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "negative",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-038"
+    },
+    {
+      "pilot_id": "SKIN-35K-06546",
+      "text_hash": "bf2362314c84cb12f47000dbd6d4aa7cf9197e2413678f73a9673760ab5bd3f0",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "neutral",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "positive",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-039"
+    },
+    {
+      "pilot_id": "SKIN-35K-06667",
+      "text_hash": "a692d33bc9ef8d0eb525a5884b02251b496c369f3712e5135f5dd7a2c94f3841",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "negative",
+        "smell": "negative",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-040"
+    },
+    {
+      "pilot_id": "SKIN-35K-06687",
+      "text_hash": "d6fbfbaef38c757efe91c7e56096f92dca1ebb19efc7b7a75af03a966c04446b",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "negative",
+        "skin_suitability": "negative",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-041"
+    },
+    {
+      "pilot_id": "SKIN-35K-06831",
+      "text_hash": "b2b793e93c81713fd7860210c3e67dbab00f76d6c9d3257d5cec77e1084254a6",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "negative",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-042"
+    },
+    {
+      "pilot_id": "SKIN-35K-06833",
+      "text_hash": "f0251681c34a3ce0b45a9839a65298a501d9cb6d95045914d149a58a541379b8",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "positive",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-043"
+    },
+    {
+      "pilot_id": "SKIN-35K-07180",
+      "text_hash": "6f1174c19f915fd8f1f2cfc8cbb89a7dfc7d82012be34ba4a58056a33f5cd03d",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[QC nội dung] Nội dung chính là câu trích dẫn ngoài chủ đề; trường mẫu không đủ thành review.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-044"
+    },
+    {
+      "pilot_id": "SKIN-35K-07189",
+      "text_hash": "14932ccf9e898da59ba5f28bd1151de71ca5b88ebd5327a5b79509ae26408632",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "neutral",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-045"
+    },
+    {
+      "pilot_id": "SKIN-35K-07568",
+      "text_hash": "cf001fd8870a1e65fb173eb23d6936608037215cb3a497170461ec90d2ed1036",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-046"
+    },
+    {
+      "pilot_id": "SKIN-35K-07718",
+      "text_hash": "149e3214bec89151219b236360d22d29fd792f931a477339d6aa0d439729820d",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-047"
+    },
+    {
+      "pilot_id": "SKIN-35K-07735",
+      "text_hash": "50f27107340d31991d825ebb4bd7835d567360f630cba1664b75f190e6830b54",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[QC nội dung] Có đoạn ngoài chủ đề giao thông; chỉ dùng phần skincare liên quan.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-048"
+    },
+    {
+      "pilot_id": "SKIN-35K-07747",
+      "text_hash": "849c54d8b072c3803aa4583492f5ff703b9f70fde935943361634d275906c464",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "neutral",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-049"
+    },
+    {
+      "pilot_id": "SKIN-35K-07760",
+      "text_hash": "9bf78240b1267b7ff724537778b69cd7a2283422c869767436a2ffc618893d08",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "negative",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-050"
+    },
+    {
+      "pilot_id": "SKIN-35K-08217",
+      "text_hash": "32b8e33b5019a98c0a8bd34844ae52589d7e50b11fc28f1ca35f122fa4db548c",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "neutral",
+        "smell": "negative",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-051"
+    },
+    {
+      "pilot_id": "SKIN-35K-08507",
+      "text_hash": "3445247cda04d90aef64a8cbdb7cc635ed24e40f00ab646a3102d5acc1dea1e2",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-052"
+    },
+    {
+      "pilot_id": "SKIN-35K-08672",
+      "text_hash": "b2f0ad0bc740aea1a9644a5e4382f5b58f0239bf6b943dbc1f735d65fd1629ff",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "negative",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-053"
+    },
+    {
+      "pilot_id": "SKIN-35K-08877",
+      "text_hash": "7419db05be9e88b2e554fe153d83e2de4da6950309760e193858f5c5934c7cee",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-054"
+    },
+    {
+      "pilot_id": "SKIN-35K-08900",
+      "text_hash": "686e0a30f64ae75d7f3f5ddefea509d0120397e710b40a81e98f65b78846f364",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-055"
+    },
+    {
+      "pilot_id": "SKIN-35K-09182",
+      "text_hash": "3d3f0555d70145176eb172c40ac94ddb2d05ea32b48f167707052354a93b8c74",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "negative",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-056"
+    },
+    {
+      "pilot_id": "SKIN-35K-09300",
+      "text_hash": "086d5e33ef4e6956f788079cd5f8bd283495823d2f83a24597181b123bf4d346",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "negative",
+        "skin_suitability": "negative",
+        "skin_reaction": "negative",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-057"
+    },
+    {
+      "pilot_id": "SKIN-35K-09395",
+      "text_hash": "1930e8ddd78d84ba71ff169f5dd8e3485641b6ac3704e88834ba637e0e6429df",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[QC nội dung] Có đoạn chuyển giọng nói dài, lạc đề; không suy hiệu quả từ metadata.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-058"
+    },
+    {
+      "pilot_id": "SKIN-35K-09572",
+      "text_hash": "87532e4d1a335fa1efb614204a3b80c7a0affab5870ea0439e6132e1419626fd",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "negative",
+        "skin_suitability": "negative",
+        "skin_reaction": "negative",
+        "smell": "negative",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-059"
+    },
+    {
+      "pilot_id": "SKIN-35K-09689",
+      "text_hash": "24b8ff68ae5109290bf42745b08f6272a416764a678eb90ae41e27fa3d4ca5b1",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-060"
+    },
+    {
+      "pilot_id": "SKIN-35K-10207",
+      "text_hash": "d9c60b8b8c8cc56c3a9d9b8d25409ffe7333df8bd7eb814b9c5b614ba2d61611",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-061"
+    },
+    {
+      "pilot_id": "SKIN-35K-10609",
+      "text_hash": "af27bb9cdfb9adc09b5ca734ff3399c7d5aed2467f122f1b488b82bb0e2d2b25",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "positive",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-062"
+    },
+    {
+      "pilot_id": "SKIN-35K-10662",
+      "text_hash": "4f9bf361029d69f3709ccd9f4ec0f26890485b16695e470a6db1820cf08c4aed",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "negative",
+        "skin_suitability": "negative",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "negative",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-063"
+    },
+    {
+      "pilot_id": "SKIN-35K-10857",
+      "text_hash": "6ea3e6ad044bee2511d60c54b6095c4ac449509cb5e17cda3763dca4fa358d4b",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-064"
+    },
+    {
+      "pilot_id": "SKIN-35K-10884",
+      "text_hash": "0d90077d9ac86d4e4adcf1abb86aa2760ba512221028a856d5a0d6a50bd43e84",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "neutral",
+        "skin_reaction": "positive",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-065"
+    },
+    {
+      "pilot_id": "SKIN-35K-10957",
+      "text_hash": "c25bafba779e8e89024270d644ff161364072b42c6ae71dff1fdc7cac14319bf",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "negative",
+        "skin_reaction": "negative",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-066"
+    },
+    {
+      "pilot_id": "SKIN-35K-10978",
+      "text_hash": "7ff50ecb96fe9d7a99ff1be188d8fef2707c4538281af848751c30265758a8a0",
+      "labels": {
+        "skincare_texture": "negative",
+        "skincare_effectiveness": "negative",
+        "skin_suitability": "negative",
+        "skin_reaction": "negative",
+        "smell": "not_mentioned",
+        "price": "negative",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-067"
+    },
+    {
+      "pilot_id": "SKIN-35K-11008",
+      "text_hash": "29f14af2257ef07abe319c89a7c1fcf08f990b5729ddfe2b705578085f95fd8b",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "neutral",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-068"
+    },
+    {
+      "pilot_id": "SKIN-35K-11044",
+      "text_hash": "cbf41eca84707eee48a3255a9dbff20e839047babf2e0d57facb5dcb2862e335",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "negative",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-069"
+    },
+    {
+      "pilot_id": "SKIN-35K-11416",
+      "text_hash": "29e99eafc640adac9b6a2a0717dfeb184034f53160abad6425a418ab4a38c3fc",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "negative",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-070"
+    },
+    {
+      "pilot_id": "SKIN-35K-11595",
+      "text_hash": "bbbfefcbcfc17fedddc436103c7b2d4cf2619b161b91cb11e1f7189a22471209",
+      "labels": {
+        "skincare_texture": "neutral",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-071"
+    },
+    {
+      "pilot_id": "SKIN-35K-11664",
+      "text_hash": "7cca9eafb75aa7e09ac470deb33ce64e0ffcd91f3433ebed93d64ba9c5138af8",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[QC nội dung] Nội dung chính là câu chuyện koala và quảng cáo du học.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-072"
+    },
+    {
+      "pilot_id": "SKIN-35K-11718",
+      "text_hash": "03b046b5c6a42963ed7b83953f4daff72ffa137fab2e1ade1aa6b4a46448c5c6",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-073"
+    },
+    {
+      "pilot_id": "SKIN-35K-11922",
+      "text_hash": "7cffd55a7f152492d361efd419d8230ee9efd43189897e03821e06e049ceecc7",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-074"
+    },
+    {
+      "pilot_id": "SKIN-35K-11990",
+      "text_hash": "f1d5a13e930bf80e36114f0a0ae4718dfda9c314e99bb49810aeeaa88f6cb234",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "positive",
+        "smell": "positive",
+        "price": "positive",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-075"
+    },
+    {
+      "pilot_id": "SKIN-35K-12081",
+      "text_hash": "bf2f9183979ef304b5ed35f9e28cf97c23639a5c208d265e2059e59c0bf4cccf",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "negative",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "positive",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-076"
+    },
+    {
+      "pilot_id": "SKIN-35K-12083",
+      "text_hash": "95b08fdeb7d7db887d2b7c2c84c12477f34a37b10a6ed4b87244aff6da6c9634",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "negative",
+        "skin_reaction": "negative",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-077"
+    },
+    {
+      "pilot_id": "SKIN-35K-12112",
+      "text_hash": "eb384782283f37a2e32b6d178570b370d54a1188d30d0886ee9e5670210dadbc",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "positive",
+        "skin_reaction": "not_mentioned",
+        "smell": "negative",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-078"
+    },
+    {
+      "pilot_id": "SKIN-35K-12374",
+      "text_hash": "c1db04e8af6c390f1e979bbe7e44f517608249971f8b3650c4d7781316636363",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-079"
+    },
+    {
+      "pilot_id": "SKIN-35K-12724",
+      "text_hash": "9589472eae4860de0970ce462d1f465741d62cba0baed941b41703f06aa7534f",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-080"
+    },
+    {
+      "pilot_id": "SKIN-35K-12839",
+      "text_hash": "5c2f2986e60622eee9159ed0863836fec6672ff31dd99816b4b9a849f7b2bce5",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "positive",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-081"
+    },
+    {
+      "pilot_id": "SKIN-35K-12992",
+      "text_hash": "31996334b102866f393e0ec5d5a0337a99df1959ef9f160927ed09de7087d063",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "negative",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-082"
+    },
+    {
+      "pilot_id": "SKIN-35K-13061",
+      "text_hash": "7059cb380653622f8a0cc70b56daa9d0cd9dacce7224478b3f166cdbc0863592",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-083"
+    },
+    {
+      "pilot_id": "SKIN-35K-13348",
+      "text_hash": "3e5ee399efc0eed04b02d14ca4c4090301c35299e1cd3fe6edddbf9fe9943ff8",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "negative",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-084"
+    },
+    {
+      "pilot_id": "SKIN-35K-13398",
+      "text_hash": "0a737b4bfc8a89e0c4956b43d9d24d9d3e90051461e6fa22b17c9039d0690ed4",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "positive",
+        "skin_reaction": "positive",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-085"
+    },
+    {
+      "pilot_id": "SKIN-35K-13423",
+      "text_hash": "b6afe94a394ca464ec935d079efe69169a806da4d1f3f1b3c35e6b6c437bea6e",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "positive",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-086"
+    },
+    {
+      "pilot_id": "SKIN-35K-13676",
+      "text_hash": "436ded1745b73666c01b62ea20a306b007ffdd67e971c0ce8b7bff3872c35701",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "positive",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-087"
+    },
+    {
+      "pilot_id": "SKIN-35K-13687",
+      "text_hash": "42b1034571cc8e06d2252c275c1699110d8310c3df3ad26e98144ae3bbbf49ff",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-088"
+    },
+    {
+      "pilot_id": "SKIN-35K-13750",
+      "text_hash": "d516e1b2c016a3cdf1dd5f98edc84fbfc5d3bb4403126f4e32a46bd1d1fc8bdb",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "positive",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-089"
+    },
+    {
+      "pilot_id": "SKIN-35K-13795",
+      "text_hash": "b60430516cfc557fc192a4a65fb5ab7e25ad8a0dd8c5645a9af2cff6b4d3565a",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "negative",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-090"
+    },
+    {
+      "pilot_id": "SKIN-35K-13857",
+      "text_hash": "5ee5701f2b99066533763e8e34ec7db15c23c209e2a2a314040c02f24ec1ea91",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-091"
+    },
+    {
+      "pilot_id": "SKIN-35K-13903",
+      "text_hash": "d0b9c11026f297286e470cf2cb8d9e20434dd60a546b6f31e11edbfb341c87ea",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[QC nội dung] Chỉ phản ánh quà tặng khuyến mại, ngoài 8 khía cạnh.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-092"
+    },
+    {
+      "pilot_id": "SKIN-35K-13933",
+      "text_hash": "c368efe5e94b8b4504a6ec39dd461630e9f079e2482051aaed47c45da5f80599",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "negative",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-093"
+    },
+    {
+      "pilot_id": "SKIN-35K-13938",
+      "text_hash": "3930890d4d9604c4bdf84f01a32630d84917e69a779132ed96fd0c8f37744a14",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "neutral",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-094"
+    },
+    {
+      "pilot_id": "SKIN-35K-14025",
+      "text_hash": "00f683da99ef8a03bf8f6174f92487abf7ee695bb35493cdce40cf39dac64b31",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-095"
+    },
+    {
+      "pilot_id": "SKIN-35K-14198",
+      "text_hash": "8a73802f7d7b917242376b34d9c74418bae0daedc41364c7dcf3333d252793ed",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "positive",
+        "skin_suitability": "positive",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "positive",
+        "packing": "positive",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-096"
+    },
+    {
+      "pilot_id": "SKIN-35K-14221",
+      "text_hash": "d0e182262500144ed83130c5390046fcf45c4417a493aec77b4d1a77279822a9",
+      "labels": {
+        "skincare_texture": "positive",
+        "skincare_effectiveness": "neutral",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "positive",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-097"
+    },
+    {
+      "pilot_id": "SKIN-35K-14465",
+      "text_hash": "7539c385042f2405109e9b146c25633fbf9d3b582b80a3797eaff572949d8fbe",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[QC nội dung] Nội dung về nhân vật/phim, không liên quan review skincare.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-098"
+    },
+    {
+      "pilot_id": "SKIN-35K-14488",
+      "text_hash": "173bab547b69dd32ee423f110b0e5d901029041552c33d004cb5351ce256546a",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "positive",
+        "shipping": "positive"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[Rà nhãn] Đã xử lý các ô Phân xử theo nội dung; đề xuất chưa được người dùng xác nhận.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-099"
+    },
+    {
+      "pilot_id": "SKIN-35K-14624",
+      "text_hash": "936294abd4f6f9190e60f0f828444134fc17d29dd1ec5552e1b4aab1e22b78c7",
+      "labels": {
+        "skincare_texture": "not_mentioned",
+        "skincare_effectiveness": "not_mentioned",
+        "skin_suitability": "not_mentioned",
+        "skin_reaction": "not_mentioned",
+        "smell": "not_mentioned",
+        "price": "not_mentioned",
+        "packing": "not_mentioned",
+        "shipping": "not_mentioned"
+      },
+      "reviewed": false,
+      "reviewer": "",
+      "notes": "[QC nội dung] Liệt kê công dụng quảng cáo, không có trải nghiệm người mua.",
+      "evidence": "",
+      "label_origin": "ai_draft",
+      "draft_id": "manual-adjudication-5000-100"
+    }
+  ]
+}

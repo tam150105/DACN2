@@ -1,0 +1,23 @@
+{
+  "skin_type": {
+    "name": "Loại da",
+    "repo": "dima806/skin_types_image_detection",
+    "license": "apache-2.0",
+    "revision": "5aace4f4df0ba3265a07fbddab12a4ad38e0f6a6",
+    "limitation": "Chỉ có dry / normal / oily; không có da hỗn hợp. Tác giả báo cáo macro-F1 0,6532; chưa đánh giá trên dữ liệu của Mây."
+  },
+  "wrinkles": {
+    "name": "Nếp nhăn",
+    "repo": "imfarzanansari/skintelligent-wrinkles",
+    "license": "mit",
+    "revision": "32ddddd41a7e035bbe3abbe4510e0a0ca4b6fb12",
+    "limitation": "Phân loại ảnh có/không có nếp nhăn; không xác định vị trí hay độ sâu. Model card chưa cung cấp đủ bằng chứng đánh giá độc lập."
+  },
+  "acne": {
+    "name": "Mức độ mụn",
+    "repo": "imfarzanansari/skintelligent-acne",
+    "license": "mit",
+    "revision": "f6ac6218b590f518d0a831472c7528b12bd53ae2",
+    "limitation": "Nhãn mức độ theo checkpoint; không tạo bản đồ từng nốt mụn. Chưa kiểm chứng trên selfie người dùng Mây."
+  }
+}

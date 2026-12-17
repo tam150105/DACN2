@@ -1,0 +1,252 @@
+openapi: 3.0.3
+info:
+  title: DACN2 Marketplace — Sprint 3 API Contract (Visual Search, AI Compare & Smart SKU Shield)
+  version: 3.0.0
+  description: |
+    Hợp đồng API dùng chung cho Sprint 3 (P-DAC-3, DAC-21..DAC-30):
+    - D-041: YOLOv8n (với smart fallback full/center-crop khi conf < 0.25) -> openai/clip-vit-base-patch32 (512d L2)
+    - D-042: Truy vấn bắt buộc bằng MongoDB Atlas $vectorSearch (index product_visual_embedding_idx)
+    - D-043: Bàn cân đối đầu chỉ cho phép so sánh 2–3 sản phẩm CÙNG NGÀNH
+    - D-044: Khiên nhắc chọn SKU 2 trạng thái SAFE (Xanh) / WARNING (Vàng khi >= 2 lượt chê khía cạnh nhạy cảm)
+servers:
+  - url: http://localhost:3000/api/v1
+    description: NestJS Backend API
+  - url: http://127.0.0.1:8000/api/v1
+    description: FastAPI AI Service
+
+paths:
+  /catalog/visual-search:
+    post:
+      summary: Tìm kiếm sản phẩm bằng hình ảnh 2 bước (YOLOv8n + CLIP 512d + Atlas $vectorSearch)
+      tags: [Catalog Visual Search]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [image]
+              properties:
+                image:
+                  type: string
+                  format: binary
+                  description: Ảnh sản phẩm (JPG/PNG/WebP, tối đa 5MB)
+                category:
+                  type: string
+                  enum: [FASHION, LIPSTICK, SKINCARE]
+                maxPrice:
+                  type: number
+                q:
+                  type: string
+                  description: Từ khóa lọc bổ sung (tùy chọn)
+                limit:
+                  type: integer
+                  default: 10
+                  minimum: 1
+                  maximum: 20
+      responses:
+        '200':
+          description: Danh sách sản phẩm tương đồng kèm khung phát hiện bbox của YOLOv8n
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VisualSearchResponse'
+        '400':
+          description: File không hợp lệ hoặc vượt quá 5MB
+
+  /catalog/compare:
+    post:
+      summary: Bàn cân AI đối đầu 2–3 sản phẩm CÙNG NGÀNH
+      tags: [Catalog Compare]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productIds]
+              properties:
+                productIds:
+                  type: array
+                  minItems: 2
+                  maxItems: 3
+                  items:
+                    type: string
+      responses:
+        '200':
+          description: Dữ liệu so sánh đa trục Radar + nhận xét chốt kèo từ AI Harness
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCompareResponse'
+        '400':
+          description: Số lượng không hợp lệ (phải 2–3 SP) hoặc chọn sản phẩm KHÁC NGÀNH
+
+  /ai/visual/crop-embed:
+    post:
+      summary: FastAPI — YOLOv8n khoanh vùng (smart fallback) + CLIP 512d L2-normalized
+      tags: [AI Visual Search]
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                image:
+                  type: string
+                  format: binary
+                imageUrl:
+                  type: string
+                  format: uri
+      responses:
+        '200':
+          description: Vector 512 chiều + thông tin khung phát hiện bbox
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AiVisualCropEmbedResponse'
+
+  /ai/harness/compare-summary:
+    post:
+      summary: FastAPI AI Harness — Tạo đoạn chốt kèo tư vấn cho 2–3 sản phẩm cùng ngành
+      tags: [AI Harness]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [category, products]
+              properties:
+                category:
+                  type: string
+                  enum: [FASHION, LIPSTICK, SKINCARE]
+                products:
+                  type: array
+                  minItems: 2
+                  maxItems: 3
+                  items:
+                    type: object
+      responses:
+        '200':
+          description: Nhận xét so sánh grounded theo dữ liệu thật
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  verdict:
+                    type: string
+                  highlights:
+                    type: array
+                    items:
+                      type: string
+                  modelUsed:
+                    type: string
+                  latencyMs:
+                    type: number
+
+components:
+  schemas:
+    SkuShieldDto:
+      type: object
+      required: [status, title, message, affectedAspect, negativeCount, positiveCount]
+      properties:
+        status:
+          type: string
+          enum: [SAFE, WARNING]
+        title:
+          type: string
+          example: Lưu ý chọn size từ khách mua trước
+        message:
+          type: string
+          example: Có 3 khách hàng phản ánh form hơi ôm, bạn nên cân nhắc tăng 1 size.
+        affectedAspect:
+          type: string
+          example: size_fit
+        negativeCount:
+          type: integer
+        positiveCount:
+          type: integer
+
+    VisualDetectionDto:
+      type: object
+      required: [cropMode, bbox]
+      properties:
+        cropMode:
+          type: string
+          enum: [YOLO_BBOX, FULL_IMAGE_FALLBACK]
+        detectedLabel:
+          type: string
+          nullable: true
+        confidence:
+          type: number
+          nullable: true
+        bbox:
+          type: array
+          description: '[x1, y1, x2, y2] chuẩn hóa trong [0..1] để vẽ khung trên ảnh'
+          minItems: 4
+          maxItems: 4
+          items:
+            type: number
+
+    AiVisualCropEmbedResponse:
+      type: object
+      required: [modelVersion, embedding, detection, latencyMs]
+      properties:
+        modelVersion:
+          type: string
+          example: yolov8n+clip-vit-base-patch32
+        embedding:
+          type: array
+          minItems: 512
+          maxItems: 512
+          items:
+            type: number
+        detection:
+          $ref: '#/components/schemas/VisualDetectionDto'
+        latencyMs:
+          type: number
+
+    VisualSearchResponse:
+      type: object
+      required: [detection, items, latencyMs]
+      properties:
+        detection:
+          $ref: '#/components/schemas/VisualDetectionDto'
+        latencyMs:
+          type: number
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              similarityPercent:
+                type: number
+                example: 91.4
+              product:
+                type: object
+                description: PublicProductDto (tuyệt đối không chứa visualEmbedding)
+
+    ProductCompareResponse:
+      type: object
+      required: [category, radarAxes, products, aiVerdict, aiHighlights]
+      properties:
+        category:
+          type: string
+          enum: [FASHION, LIPSTICK, SKINCARE]
+        radarAxes:
+          type: array
+          items:
+            type: string
+        products:
+          type: array
+          items:
+            type: object
+        aiVerdict:
+          type: string
+        aiHighlights:
+          type: array
+          items:
+            type: string

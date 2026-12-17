@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+<defs><linearGradient id="case" x1="235" y1="0" x2="355" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#292531"/><stop offset=".45" stop-color="#625a69"/><stop offset=".7" stop-color="#37303f"/><stop offset="1" stop-color="#1c1921"/></linearGradient><linearGradient id="gold"><stop stop-color="#bf9160"/><stop offset=".4" stop-color="#f3dab2"/><stop offset="1" stop-color="#bc8954"/></linearGradient><linearGradient id="red"><stop stop-color="#a7364d"/><stop offset=".45" stop-color="#db6171"/><stop offset="1" stop-color="#ab354e"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="13"/></filter></defs>
+<ellipse cx="320" cy="522" rx="135" ry="22" fill="#7c4f65" opacity=".15" filter="url(#shadow)"/>
+<g transform="rotate(-12 300 300)"><path d="M258 265V161q0-18 19-29l47-28q18-10 18 10v151Z" fill="url(#red)"/><path d="m262 158 75-45" stroke="#ec9a9f" stroke-width="5" stroke-linecap="round"/>
+<rect x="246" y="249" width="108" height="81" rx="8" fill="url(#gold)"/><path d="M255 268h90m-90 10h90" stroke="#bd915f" opacity=".4"/>
+<rect x="235" y="315" width="130" height="195" rx="11" fill="url(#case)"/><rect x="235" y="319" width="130" height="9" fill="url(#gold)"/>
+<text x="300" y="423" text-anchor="middle" fill="#ead8bd" font-size="22" font-family="Georgia,serif" letter-spacing="5">MÂY</text></g>
+<g transform="rotate(14 420 400)"><rect x="408" y="268" width="88" height="237" rx="11" fill="url(#case)"/><path d="M415 282v203" stroke="#948a9b" stroke-width="3" opacity=".4"/><rect x="408" y="477" width="88" height="7" fill="url(#gold)"/></g>
+</svg>

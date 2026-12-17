@@ -1,0 +1,1057 @@
+{
+  "schema_version": 1,
+  "dataset_id": "skincare35teacher-22-20261108",
+  "taxonomy": "skincare-v1",
+  "records": [
+    {
+      "pilot_id": "SKIN-35D-10501",
+      "content": "Da dầu dùng sẽ kiềm dầu tốt. Nâng tone, nhưng tone da phải trắng chứ không nó sẽ không phù hợp.",
+      "text_hash": "1fd70e3f549a8b8ec74eff96454e816a7e8f5069fa704f3f4826e4a02d33e242",
+      "product_name": "Kem chống nắng nâng tông kiềm dầu INNISFREE Tone Up No Sebum EX SPF 50+ PA++++ 60 mL",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10502",
+      "content": "Giao cho mình sp đổi sang màu cánh váng hỏi shop, shop trl tuỳ lô hàng chứ không sao đâu kêu mình xài đi. Xài dị ứng lên mụn qtr. Lỡ mua ngay lô hàng bị oxy hoá lên vàng coi như xui hay gì. Shop trả lời cho qua không có trách nhiệm gì luôn á",
+      "text_hash": "5114b5b235bc72c46f740cbfa6dfcbce99b44017563828fbe9ca00012b8aae36",
+      "product_name": "Tinh chất Dear, Klairs Freshly Juiced Vitamin Drop 35ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10503",
+      "content": "Sản phẩm có mùi thơm nhẹ, kết cấu không quá đặc, cấp ẩm nhẹ, k gây kích ứng",
+      "text_hash": "a6d420b1c58df84567e40952fe162e8215e0a25428751c7963f7cce28af4a6f6",
+      "product_name": "[Torriden chính hãng] Tinh chất sáng trắng Vitamin C Brightening giúp cải thiện tông màu và kết cấu da, khắc phục các vết thâm da, 30ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10504",
+      "content": "Đã dùng được 15 ngày mới review mời dùng thì da hơi sần với lên mụn. Dùng thêm thì thấy có cải thiện. Da đã sáng với bớt thâm mụn lại. Kem ngày dùng k có độ sáng da như sp để nha.",
+      "text_hash": "0a8a82f93a9eb525a60cb7d9d7c92f84069191d2b06f75c13af7124051ddd3ac",
+      "product_name": "Kem Dưỡng Ẩm Ban Ngày Sáng Da Ngăn Tia UV SPF15 PA++ OLAY LUMINOUS 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10505",
+      "content": "Không gây kích ứng, da nhìn căng hơn hẳn. Rất ưng. Kem thấm nhanh, không bết dính. Da mềm mịn hơn sau vài ngày dùng",
+      "text_hash": "8ff6373fe4eef90774b6ca6042de9d37f9bece080197ba0fcca5e22262fef43a",
+      "product_name": "[Torriden Chính hãng] Kem dưỡng làm dịu da DIVE IN chứa Hyaluronic Acid, 100ml, Soothing Cream",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10506",
+      "content": "Dành cho da:moi loai da khong kich ung Mùi hương:thơm nhẹ Công dụng:làm sáng da mờ thăm Đã sử dụng lần thứ 2, quá ok",
+      "text_hash": "121f4764595d70faba75da3339199910fcad71b742552b6244a6361f9546a3b7",
+      "product_name": "Kem Dưỡng Ẩm OLAY LUMINOUS Ban Đêm Sáng Da 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10507",
+      "content": "Sản phẩm dùng hợp da, đang dùng nên mua của shop tiếp. Giao hàng nhanh, được nhiều quà tặng kèm.",
+      "text_hash": "72be3551c92d0c152bdca99054c447d540fa381f010179a4cf32047fad855db7",
+      "product_name": "Kem dưỡng siêu cấp ẩm, giúp làm căng mượt da và giảm nếp nhăn L'Oreal Paris Revitalift 1.5% Hyaluronic Acid 50ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10508",
+      "content": "Kem dưỡng ẩm dùng khá ổn, hợp với da. Mình ko thích mùi cho lắm, giá thành hssv",
+      "text_hash": "43ea4ac13cb41c97a50b18e911430a4cd7dfea086fca62c63e902bda6d9b551b",
+      "product_name": "Kem dưỡng ẩm phục hồi chuyên sâu và giữ da ẩm mịn suốt 48H CERAVE MOISTURISING CREAM 50ML",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10509",
+      "content": "Sản phẩm phù hợp với da mình, shop đóng hàng chắc chắn, cẩn thận. Mua 2 lần rồi, lần nào cũng chim ưng",
+      "text_hash": "8cd3ba754cfb22ec1e963f05772dc4fb0cb5d171a73fce1fb180e223741cfbe5",
+      "product_name": "Thạch hoa hồng dưỡng ẩm (kem dưỡng ẩm) Cocoon cấp ẩm & nuôi dưỡng 30ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10510",
+      "content": "Da nhạy cảm dễ nổi mẩn đỏ hai bên má , chữ T dầu nhiều như mình dùng em này hợp lý, nhẹ mặt, hiện mới sử dụng thấy chức năng cấp ẩm tốt. Mua 1 tặng 1( hàng tặng date vẫn còn dài nha) có điều giao hàng lâu quá đặt từ 9/9 mà 16/9 mới nhận được 😢",
+      "text_hash": "29aa5e11d915a206979c26ad5604a303cff2c49528c17eb97b823d8174ab7be7",
+      "product_name": "Thạch hoa hồng dưỡng ẩm (kem dưỡng ẩm) Cocoon cấp ẩm & nuôi dưỡng 30ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10511",
+      "content": "Shop giao hàng nhanh, đóng gói chắc chắn. Sữa dưỡng dưỡng ẩm tốt, mùi thơm nhẹ, ko bị kích ứng. Đã mua nhiều lần. Được tặng thêm 2 gói nhỏ. Sẽ tiếp tục ủng hộ.",
+      "text_hash": "c5357712e8f2c3531e9ea5a98dc1915e2f3fd6a764401d71b0cbf49839c1efe6",
+      "product_name": "Sữa Dưỡng Ẩm Siêu Phục Hồi Embryolisse Lait Creme Concentre 5ml - 30ml - 75ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10512",
+      "content": "Kem mùi thơm, giao nhanh được tặng quà, tuy nhiên khi thoa kem lên mặt cảm giác khá là châm chích, kể cả có thoa ít lại vẫn châm chích nhưng khoảng 5p sau là hết. Dùng chưa thấy trắng được miếng nào mà thấy đen hơn trước dù mình có dùng kem chống nắng",
+      "text_hash": "7d1b8a5e2591c2d320877bb23f6ad02b4cf01ce566b709d6a25144fa6d493667",
+      "product_name": "Kem Dưỡng Ẩm OLAY LUMINOUS Ban Đêm Sáng Da 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10513",
+      "content": "Công dụng:chống nắng Dùng hợp da, nâng tông nhẹ, k bết dính, thấm nhanh, k bị kích ứng hay nổi mụn, đã mua 2 lần",
+      "text_hash": "f8acf9081bd2d1f4c10077b07aafb1567acc62533b6cf2b392e01b77cbe40ef1",
+      "product_name": "Kem chống nắng không nhờn rít, nâng tông tự nhiên, mỏng nhẹ SPF 50+ UVA & UVB Vichy Capital Soleil Dry Touch",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10514",
+      "content": "Kết cấu mỏng nhẹ, Châm chích nhẹ trên da, có hiệu quả mờ vết thâm, nám nhẹ sau hơn 3 tuần sử dụng",
+      "text_hash": "56477aeaa6b8d87c2ef536d02099612690beaf3fd06c62dee73b74bad0188658",
+      "product_name": "[Torriden Chính hãng] Tinh chất dưỡng trắng sáng da CELLMAZING chứa Vitamin C, 30ml, Ampoule",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10515",
+      "content": "Mùi hương:khoong Công dụng:chống nắng Dành cho da:nhạy cảm Mình dùng rất nhiều rồi, da mình hợp với loại này, không lên mụn, dùng lâu dài thấy ổni",
+      "text_hash": "070b69ff6c8cce65bd7e221e3f9d8c6fb0b8dfea0c0c625ebc4227423ccbe5ce",
+      "product_name": "Kem chống nắng kiềm dầu & ngừa mụn Eucerin Sun Dry Touch SPF50+ 50ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10516",
+      "content": "Công dụng:ngừa mụn Mùi hương:ko mùi Dành cho da:da nhạy cảm Xem rì viu của chị HL nên mua về dùng thử Mong hiệu quả",
+      "text_hash": "879b6d261da5d264f4ae59261833401653889354259f9f94eafc6e4fa4d10bbd",
+      "product_name": "Tinh chất rau má cho da nhạy cảm Skin1004 Madagascar Centella Ampoule 55ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10517",
+      "content": "Đóng gói xơ xài, chỉ lót lớp bìa mỏng. Sản phẩm thì yên tâm rồi, kh kích ứng da",
+      "text_hash": "bbe0684da767b9ed7db7dfc2b1c74e9cb8f14abc7f9370923724303397348ca8",
+      "product_name": "[HSD 11/2026 - MUA 2 GIẢM 50%] Sữa chống nắng cho da dầu mụn La Roche-Posay Anthelios UVMUNE400 Oil Control Fluid 50ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10518",
+      "content": "Lợi ích:giảm viêm Bao bì:đẹp Mẹo:2 lần/ngày Da mình bị mụn ẩn và mụn viêm rất nặng, lại nhạy cảm. Dùng con này mấy ngày đầu hơi châm chích, nhưng về sau thấy đỡ hẳn ngứa. Da cũng ổn hơn trước. Nl",
+      "text_hash": "12629e30eb2c282c9595b2755711394abac641fc06eef89905b7927590f735df",
+      "product_name": "Tinh chất rau má làm dịu da SKIN1004 Madagascar Centella Ampoule 55ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10519",
+      "content": "Sản phẩm tốt, da đỡ dầu hơn, mụn viêm khô còi nhanh, k sưng tấy nhiều, da sáng màu hơn trước chút. Lúc mới dùng thì hơi châm chích và rát nhẹ, nhưng sau khi rửa mặt nên để mặt khô tự nhiên còn chút nước trên da hoặc dùng xịt khoáng để da ẩm thì khi thoa lên sẽ k bị châm chích. Đây là cảm nhận sau gần 2 tuần trải nghiệm",
+      "text_hash": "2b3e13f0c530d02c062fd31f2ccb8fa091f1ae0214e3bfa57175c2f093d3c96f",
+      "product_name": "Dưỡng chất giảm mụn 3 tác động La Roche-Posay Effaclar Serum 30ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10520",
+      "content": "Kinh nghiệm sử dụng:Đã dùng thử da không bị kích ứng nên mua thêm Sản phẩm kiềm dầu phù hợp với giá tiền. Shop gửi đủ hàng nhưng đóng gói nên bọc thêm chống sốc để chỉn chu hơn",
+      "text_hash": "cec2e4d4ff7f6a256a3c73484433973c633ff4287fe25c99a82fd8fa6da4bf1f",
+      "product_name": "Kem chống nắng dưỡng trắng, kiểm dầu dùng mỗi ngày dạng sữa Sunplay Skin Aqua Clear White Eco Việt Nam SPF50, PA++++ 55g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10521",
+      "content": "Đóng gói cẩn thận . Giao hàng nhanh. Kem dưỡng ngày và đêm dùng hợp với da . Rất tin dùng các so của L’oreal",
+      "text_hash": "68841c364504819cf179836c3ecc274aeaac9d2541ef3dab5c98152a3f0de4f6",
+      "product_name": "Kem dưỡng ban đêm dưỡng sáng mịn & mờ thâm nám L'Oreal Paris Glycolic (AHA) Bright [Glycolic+ Niacinamide] + 50ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10522",
+      "content": "Công dụng:Chống nắng Mùi hương:dùng sẽ đánh giá sau Phù hợp với loại da:da dầu Giao hàng nhanh, đóng gói cẩn thận, sẽ sử dụng và đánh giá thêm để ủng hộ shop dài dài.",
+      "text_hash": "31075d40fd9773df2177fdca75d1e6a3555c3696db70cf6e8ff0a9cc6c7f7ef3",
+      "product_name": "Combo Sữa chống nắng dưỡng da kiềm dầu bảo vệ hoàn hảo Anessa Gold Milk SPF50+ PA++++ 60ml + 20ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10523",
+      "content": "Lợi ích:chong nang Hương thơm:khong co Làm đẹp:moi loai da Mùi hơi khó chịu Chất lỏng, thấm nhanh, lên da không màu, không nâng tone, chống nắng ổn Mới dùng bị lên mụn ẩn nhiều, hy vọng sẽ hết",
+      "text_hash": "fc1983cc5a5b8edc71df4326a2fc7791f1515e4bc90590178f2115765ec40a81",
+      "product_name": "Bộ 2 Sữa Chống Nắng Phổ Rộng Vô Hình Thoáng Da, Kháng Mọi Tác Động UV Invisible Resist SPF 50+ PA++++ L’Oréal Paris 50ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10524",
+      "content": "Dùng siêu thích siêu nhẹ nhàng. Dù đang kích ứng dùng cũng không đau rát",
+      "text_hash": "883794ac28cfcc4f1a422b56e7b5193c48283eaceb0e53fcf773ef15684be902",
+      "product_name": "Tinh chất rau má cho da nhạy cảm Skin1004 Madagascar Centella Ampoule 55ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10525",
+      "content": "Kết cấu:lỏng, các chai gần đây mua đặc hơn Nâng tông:ko Ko nâng tông lỏng dễ lên mụn. Đã xài dòng này nhiều năm liền nhưng ko hiểu sao đợt này chất lượng rất khác. Shop bảo là do mẫu mới",
+      "text_hash": "2cdf0cea5d7acd45d7efc4581013a4dcad18aa96c91182d70ddeda902dc07363",
+      "product_name": "Kem chống nắng không nhờn rít, nâng tông tự nhiên, mỏng nhẹ SPF 50 UVA +UVB Vichy Capital Soleil Dry Touch",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10526",
+      "content": "dùng okila nghen, k nâng tone và cũng k thấy lên mụn luôn, sẽ mua tiếp",
+      "text_hash": "b36c68016206ceb7c41077ef2a7ddf93e9b91bcb18643f9859da9481fd3c560e",
+      "product_name": "Kem chống nắng kiềm dầu & ngừa mụn Eucerin Sun Dry Touch SPF50+ 50ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10527",
+      "content": "Khả năng thẩm thấu:NHanh Công dụng:dƯỡng ẩm Hiệu quả dưỡng ẩm:tốt, hợp với da hỗn hợp như mình Tìm mãi mới được sản phẩm hợp với mình, thích lắm và sẽ tiếp tục mua lại. Còn được tặng kèm quá nữa hihi",
+      "text_hash": "332b3539333565ce1ccd5159ed77ba9af551f66bddc3e161fc68b0e915ae47f5",
+      "product_name": "Kem dưỡng siêu cấp ẩm, giúp làm căng mượt da và giảm nếp nhăn L'Oreal Paris Revitalift 1.5% Hyaluronic Acid 50ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10528",
+      "content": "Mua mấy lần rồi nhưng lần này thấy vỏ ngoài hơi khác, chắc mới đổi mẫu mã. Vỏ trắng chứ ko đỏ như lần trc mua. Dùng ban đêm thì ko sao chứ kem ban ngày ngứa mần lên",
+      "text_hash": "7114ed7cf911cb7a0331b8e3f4ce490e0203badb1b09b801ddd64b557e851159",
+      "product_name": "Kem Dưỡng Ẩm OLAY REGENERIST Ban Đêm Căng Mướt, Sáng Khỏe & Phục Hồi Dấu Hiệu Lão Hóa 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10529",
+      "content": "Giao hàng nhanh, đóng gói kỹ, sản phẩm đã mua nh lần thấy ổn, dành cho da nhạy cảm, ko bật tông nhưng không bị lên mụn",
+      "text_hash": "7592a62a13537feef6f7bbe3f145327ec6268fb255f5f79e29b234a2465359f2",
+      "product_name": "Tinh chất rau má cho da nhạy cảm Skin1004 Madagascar Centella Ampoule 100ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10530",
+      "content": "sản phẩm ổn giao hàng nhanh dùng không kích ứng nha mọi người.",
+      "text_hash": "8b90411a25b0e9fd55c15bc54f8de37b05fe333888067b3a76c5437e5d7eb921",
+      "product_name": "DRCEUTICS Serum B5 DrCeutics Cấp Ẩm Và Phục Hồi Da Dexpanthenol 10% + Centella Extract + HA (30g)",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10531",
+      "content": "Nhớ k lầm thì lần trước mình mua typ to lắm mà chưa đc 300😁😁 nhận hàng thiệt là bé bé xinh xinh cam giac giá chát, chất lượng chưa xài lần đầu mua của shop.",
+      "text_hash": "365a73e334c513bbf800ba8a9e43e2107abb7afee4ed99601e73927e9d7011a7",
+      "product_name": "Kem dưỡng phục hồi da tổn thương Bioderma Cicabio Crème - 40ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10532",
+      "content": "Dùng thích lắm rất hợp da dầu mụn, khả năng phục hồi của em này cũng tốt lắm nha",
+      "text_hash": "6cc4bda969def69b41cbae87d2ee7e338afcb1ab57f3079208dee88713a3ac03",
+      "product_name": "Kem dưỡng da Dear, Klairs Midnight Blue Calming Cream 60ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10533",
+      "content": "Hương thơm:quá tồi . Bị kích ứng sưng mặt",
+      "text_hash": "2c5f5a28ffa16c9c605ff8b0c25a7dae939a4732e26080d663a04ba86af59258",
+      "product_name": "Kem Dưỡng Ẩm Ban Ngày Sáng Da Ngăn Tia UV SPF15 PA++ OLAY LUMINOUS 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10534",
+      "content": "Hương thơm:không thơm Làm đẹp:phù hợp mọi loại da Bao bì:hộp nhựa, màu xanh bắt mắt Lần đầu dùng thử sản phẩm của hadalabo, không biết hiệu quả hay không, mình mua theo review thấy giá học sinh mà dùng êm nên mua, sẽ sử dụng 1 thời gian, nếu hợp sẽ theo hãng này luôn. Tuy nhiên mùi không thơm nha mấy ní, bình thường thôi. Nhưng nếu da đẹp như quảng cáo thì oce. Đóng gói cẩn thận.",
+      "text_hash": "053c98898dd9ee48b3be60ccfc1f5fa851a00672efd640bc24a60ef737f6191d",
+      "product_name": "Kem dưỡng trắng Hada Labo Perfect White Tranexamic Acid Cream 50g",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10535",
+      "content": "Mùi hương:okee Công dụng:dưỡng da Dành cho da:moji loại da nói chung về đánh giá mình cho 5 sao ạ , shop đóng gói kĩ càng mình có bôi rùi và sáng dậy thấy da không bị đổ dầu và vẫn đủ ẩm ạ không gây khô hay gây ngứa . sản phẩm sài okeee lắm ạ các bạn nên mua nha",
+      "text_hash": "b90fd0c79dda98f4ca1dc5507908ced1310ca12ffe14651989c0d913133f3ab7",
+      "product_name": "Sữa Dưỡng Ẩm Siêu Phục Hồi Embryolisse Lait Creme Concentre 5ml - 30ml - 75ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10536",
+      "content": "Công dụng:Làm sáng da, giảm thâm mụn Mùi hương:Không mùi thơm Dành cho da:Da hỗn hợp thiên dầu Đóng gói kỹ càng, chắc chắn Sản phẩm không mùi thơm, mùi cũng kog quá khó chịu. Kết cấu hơi đặc nên sau khi thoa thì nên vỗ đều lên da để sản phẩm thấm đều",
+      "text_hash": "d3bf4b37822474ced743956886a18c17c43a469787c90d01e89cf91326e4297f",
+      "product_name": "[TOP 1 SHOPEE] Tinh chất The Ordinary Niacinamide 10% + Zinc 1% (Bill Anh)",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10537",
+      "content": "Dùng thích lắm mọi người ạ Ra đường mà bôi em đó thì cứ gọi là ok luôn mình mới chuyển sang dùng sản phẩm này mà thấy xa không bị kích ứng gì chống nắng rất là tốt một ngày sử dụng khi ra ngoài thì toát mồ hôi cũng không việc gì luôn shipper nhiệt tình thân thiện shop giao hàng rất là nhanh tư vấn nhiệt tình có gì mình sẽ quay lại ủng hộ shop lâu dài mình nghĩ các bạn nên mua để trải nghiệm chúc shop buôn may bán đắt. 🥰🥰🥰🥰",
+      "text_hash": "e5af0efac53f0f46f3a644fbe5164192505d28eac889dfbe49ec1b1c86e5aa1a",
+      "product_name": "Kem chống nắng dưỡng trắng, kiểm dầu dùng mỗi ngày dạng sữa Sunplay Skin Aqua Clear White Eco Việt Nam SPF50, PA++++ 25g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10538",
+      "content": "Hình anh mang tính chất minh hoạ..mình bôi ko hợp bị ngứa..",
+      "text_hash": "46f243c813f6220c459f4b91b57972d1ddcd689b411f8fd6ff42f845c8d78f18",
+      "product_name": "Kem Dưỡng Ẩm OLAY LUMINOUS Ban Đêm Sáng Da 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10539",
+      "content": "Công dụng:hangf ko tem mác Mùi hương:thơm Dành cho da:bôi vào bị dị ứng Mn mua lên tham khảo kỹ ko tiền mất tật mang! Đóng gói quá tệ",
+      "text_hash": "98e9b42397f69ce3a87be65bed9d2547dfc303c070326b1940cf550b53843a54",
+      "product_name": "Kem Dưỡng Ẩm OLAY TOTAL EFFECTS Ban Đêm Phục Hồi & Làm Chậm 7 Dấu Hiệu Lão Hóa 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10540",
+      "content": "Hàng chuẩn. giao hàng nhanh. shop tận tình. uy tín. Mong da mình sẽ hợp",
+      "text_hash": "d74c7da0b574e43cfa1bd3f25fbff3aedeb01657890d5f2ddaeb4550f950ac88",
+      "product_name": "[TOP 1 SHOPEE] Tinh chất The Ordinary Niacinamide 10% + Zinc 1% (Bill Anh)",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10541",
+      "content": "Giao hàng nhanh mặc dù ở quê phí ship hơi cao chútt. Chất dạng lỏng , không quá lỏng , có mùi thơm , đã từng mua 1 lần thấy phù hợp với da mình nên mua tiếp.",
+      "text_hash": "54f1f61d6166b3de3fd783404b07224ab194902ca0d25c120165ee0416f0aabc",
+      "product_name": "Kem chống nắng Skin Aqua cho da mụn,dạng sữa dùng hàng ngày Sunplay Skin Aqua Acne Clear Eco Việt Nam SPF 50,PA++++ 25g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10542",
+      "content": "Giao hàng nhanh ạ. Đã dùng lọ thứ 3 trộm vía hợp đa phết ạ. Nâng tone ổn áp",
+      "text_hash": "0747255ae1ff92992675b0c97f301899c304c32155ccc9dee06a4660cc00fddb",
+      "product_name": "Gel chống nắng nâng tông suốt 8H & hiệu chỉnh sắc tím Anessa Tone Up UV Gel SPF50+ PA++++ 90g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10543",
+      "content": "Rất mê kcn này , dạng sữa phù hợp với da dầu như mình . Đã mua ở ngoài , h mua trên shoppe đc giá ưu đãi hơn vs chính hãng nx",
+      "text_hash": "8abf8c7b05e6b796f1b2f29768a0a1dd507969826c633e3b29c4198a6d40b539",
+      "product_name": "Kem chống nắng dưỡng trắng, kiểm dầu dùng mỗi ngày dạng sữa Sunplay Skin Aqua Clear White Eco Việt Nam SPF50, PA++++ 55g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10544",
+      "content": "Cảm thấy da có bật tông,￼￼ không bị kích ứng .￼ shop tư vấn nhiệt tình",
+      "text_hash": "a5a324d98ae181e071270f7ae06b57e3a70ea61aeebd82de92468c94c590f587",
+      "product_name": "Kem Dưỡng Ẩm OLAY REGENERIST Ban Đêm Căng Mướt, Sáng Khỏe & Phục Hồi Dấu Hiệu Lão Hóa 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10545",
+      "content": "Công dụng:chống nắng Mùi hương:thơm nhẹ Dành cho da:các loại da Shop chuẩn bị hàng và giao rất nhanh trong 1 ngày, đóng gọi cẩn thận, dạng sữa bôi tán đều rất là nhanh, ngoài ra thấm vào da cũng nhanh, không nâng tone da, thấy rất ổn!",
+      "text_hash": "f22e9b27f308bd9ee86a7911a45acd9ea197f6cc5ea6b9052d5d42d1ac8e23fc",
+      "product_name": "[CHỐNG NẮNG WATERGEL MỚI] Chống Nắng Phổ Rộng Thoáng Da, Kháng Mọi Tác Động UV Defender SPF 50+ PA++++ Loreal Paris 50ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10546",
+      "content": "M mua đc mã giảm giá thấy hời .giá phải chăng. Loại này lên mặt mình thấy ko nâng tông .hơi nhòn nhưng an toàn ko bị lên mụn nên m thấy hài lòng",
+      "text_hash": "dd620627e1f2a1966064f57e0a910e23f3957507d620622ca0134fcf9c58e02b",
+      "product_name": "Sữa chống nắng dưỡng da kiềm dầu bảo vệ hoàn hảo Anessa Gold Milk SPF50+ PA++++ 60ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10547",
+      "content": "Công dụng:không chống nắng Mùi hương:vô cùng hắc mùi hoá học Đây là hàng fake, lọ kem rất nhỏ, thoa lên da thì thấy tình trạng vón cục khó tán, để lâu sẽ bị kích ứng da. Nói chung shop làm ăn vô cùng thất đức",
+      "text_hash": "dd82f6bee17646e5aa2b7fa02110732a52c34d36af60293a0fb6aa6078851a8c",
+      "product_name": "Kem chống nắng nâng tông cho da tối màu dạng tinh chất Sunplay Skin Aqua Tone Up UV Essence Lavender SPF 50+ PA++++ 50g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10548",
+      "content": "Đã nhận được hàng, shop giao hàng nhanh chóng. Mua ở mall hi zog hàng chính hãng. Do lần này vỏ hợp hơi khác",
+      "text_hash": "41aaa9188c43f2caf74cc6d133da8567a1118eac8d89534141889ab6c2ceda4c",
+      "product_name": "Combo 2: Kem Dưỡng Ẩm OLAY LUMINOUS Ngày & Đêm Dưỡng Sáng Da 50G X2",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10549",
+      "content": "Phục hồi:tot Dưỡng ẩm:duong am cao Shop đóng gói và ship hàng pải gọi là thần tốc. Shop làm việc rất nhanh và hiệu quả. Hàng đúng mô tả sản phẩm. Mình đã tin dùng sản phẩm trong rất nhiều năm. Có thể sẽ làm một số làn da bị lên mụn ẩn do dưỡng cao, tuy nhiên kiên trì xài một thời gian sẽ thấy da vừa khoẻ, sáng và rất mềm.",
+      "text_hash": "1a227d724a361feec5cec67f467722ccc7d4fd8508577961cc9edc582c9269f7",
+      "product_name": "Kem dưỡng ẩm & phục hồi đa năng La Roche-Posay Cicaplast Baume B5+ giúp phục hồi da sau 1 lần sử dụng - phiên bản 40ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10550",
+      "content": "Công dụng:chống nắng Mùi hương:ngửi dần sẽ quen Dành cho da:mọi loại da Kem chống nắng rất hợp với da mình , chống nắng tốt hết lại mua",
+      "text_hash": "9b4da797bda7df2e85b7ae7e96278646affa83b2f1699f3311f173eee1af2033",
+      "product_name": "Kem chống nắng Sunplay cực mạnh, ngừa đen sạm da hiệu quả dạng sữa Sunplay Super Block SPF 50+, PA++++ 70g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10551",
+      "content": "giảm thâm giảm mụn tốt nhe,hàng auth,mới xài với xài lúc có vết thương hở thì nó hơi châm chích xíu,mình xài đc vài ngày thì mụn giảm hẳn đi rui,phải kiên trì xài nhee,nên muaa",
+      "text_hash": "445ceb9d252e8ae29f48c95a3d4f8e50ecd7549cebff5707f5aa56177f0ec96f",
+      "product_name": "Serum The Ordinary Niacinamide 10% + Zinc 1% 30ml, giảm mụn giảm thâm, se khít lỗ chân lông",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10552",
+      "content": "Công dụng:tốt, chống nang tốt Mùi hương:ko mùiiiiiii Dành cho da:hỗn hợp đều dùng đc",
+      "text_hash": "a64fd1959d0194b241aac2b4dd4a96be89ce4b00ad5561ba01d7893bb5483524",
+      "product_name": "Tinh Chất Chống Nắng Sunplay Hiệu Chỉnh Sắc Da 50g (Tím) - Hasaki - Hàng Chính Hãng",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10553",
+      "content": "Công dụng:ok Mùi hương:thơm cam chanh nhẹ có mùi cồn Dành cho da:khô dn dathường Ẩm mịn xài rất thích cải thiện tình trạng khô ráp của da ko bị kích ứng , luac mới thoa hơi dầu nhưng sau thì thấm riêng mình thấy bth , bạn nào ko thích mặt bị bóng dầu ko nên dùng loại này :))",
+      "text_hash": "ce72310a87d94001ab279e7441aaa98eb2d084bf084461d1b06952a45e99c7d6",
+      "product_name": "Gel chống nắng dưỡng da 24H cân bằng độ ẩm Anessa Moisture UV Gel SPF50+ PA++++ 90g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10554",
+      "content": "Công dụng:Dưỡng ẩm da ban đêm Mùi hương:thơm Dành cho da:da thường Shop giao hàng nhanh, đóng gói hàng cẩn thận",
+      "text_hash": "8ebb1779e1d56a2c8a01d43b3d90014b4d4347fbf8ad474655931f2fd854c8bd",
+      "product_name": "Kem dưỡng ban ngày dưỡng sáng mịn & mờ thâm nám L'Oreal Paris Glycolic (AHA) Bright [Glycolic + Niacinamide] SPF 30 50ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10555",
+      "content": "Công dụng:Giảm mụn Giao hàng nhanh, đóng gói chắc chắn. Dùng hợp da",
+      "text_hash": "d5f5f9221396f052c3aacb87277495c74b9a9613ebd6d6d94b50563834079bfc",
+      "product_name": "Dưỡng chất giảm mụn 3 tác động La Roche-Posay Effaclar Serum 30ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10556",
+      "content": "Mình dùng bị lên mụn,trải nghiệm k tốt về em này,chẳng hiểu sao lại không hợp ken này, bị dị ứng",
+      "text_hash": "0509f3f937fac15f8e46eaebc04b5f4d588dfc01467e5ad672492417754b0088",
+      "product_name": "Kem đêm dưỡng trắng hồng - mờ thâm sạm Senka Aqua Bright Glow Gel Cream 50g - Gcode 70407",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10557",
+      "content": "Mùi thơm nhẹ dễ chịu, kết cấu lỏng nên thấm rất nhanh, nồng độ vitamin c thấp nên k gây kích ứng hay châm chích.",
+      "text_hash": "7611ea267870ed83ca278e232eae2c7b035507334f81f6dbb965492d970ad19b",
+      "product_name": "Serum Sáng Da, Mờ Thâm Balance Active Formula Vitamin C Brightening 30ml/ 60ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10558",
+      "content": "Sài bị rát da, nám da và ngứa da",
+      "text_hash": "a475264588141f24348714d6aa19bbc1fc79d3293a790810a5ad2ddbd16f8ef2",
+      "product_name": "Combo 2: Kem Dưỡng Ẩm OLAY LUMINOUS Ngày & Đêm Dưỡng Sáng Da 50G X2",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10559",
+      "content": "Làm đẹp:lan dau mua loai nay de xai thu the nao hi vong hop da dau Lợi ích:lau troi Bao bì:bao bi thiet ke dep mat",
+      "text_hash": "6d268846f21cb8959cb21288ce36e1f259db9b0c4e347571802774c324a51bd6",
+      "product_name": "Kem Chống Nắng Chiết Xuất Rau Má Skin1004 SPF50+ PA++++ 50ml Hasaki Sản Phẩm Chính Hãng",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10560",
+      "content": "Chất kem mát, không bị châm chích, không bị nặng mặt hay tạo màng gel hoa hồng mình dùng lần trước",
+      "text_hash": "fd4ebe91fc89ee32cf57d25ec78d728395ccb03bfde931d0de27eb044af23010",
+      "product_name": "Thạch Bí Đao cocoon (kem dưỡng ẩm) cấp ẩm và ngừa mụn 30ml thuần chay",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10561",
+      "content": "Mùi hương:on khong mui Dành cho da:da de noi mun Công dụng:giam mun Mềm da rat thich k bị bí tắt này là mua lần 2 nè",
+      "text_hash": "63de4db3151bad11cfb89c542b76f49de22be88d94570c8aa673fc85748bb704",
+      "product_name": "Kem dưỡng giảm mụn nhanh 8 giờ La Roche-Posay Effaclar Duo+ M 40ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10562",
+      "content": "Mình đã mua lần hai và thấy khá chất lượng, phù hợp với da mình. Tuy nhiên lần này mình thấy k được bọc chống sốc, thấy hơi lạ.",
+      "text_hash": "78dec76b2b4e56802a15cac890996c5d3cdb2de220025faf57dff49115142984",
+      "product_name": "Sữa chống nắng dưỡng da kiềm dầu bảo vệ hoàn hảo Anessa Gold Milk SPF50+ PA++++ 60ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10563",
+      "content": "Giao nhanh, mua của shop mall nên yên tâm. Đã dùng OK nên mua lại. K bị lên mụn.",
+      "text_hash": "764b7b84a07b1886f102a8b22e64d72be5f5d6e2240ff6900224cebbc1043612",
+      "product_name": "Kem dưỡng trắng Hada Labo Perfect White Tranexamic Acid Cream 50g",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10564",
+      "content": "Xài nó lên mụn ẩn lắm mn",
+      "text_hash": "703248464aaf71827a933848e1dac02188c406c3e68e5019fc148ef1667d7c1f",
+      "product_name": "Serum Sáng Da, Mờ Thâm Balance Active Formula Vitamin C Brightening 30ml/ 60ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10565",
+      "content": "Hương thơm:thom Kinh nghiệm sử dụng:buoi toi Mình bôi bị ngứa nhưng nhắn shop k trả lời lại.....",
+      "text_hash": "a9ffb9e85324b48a146e4b1125d043d7519e1be81a7c59d88ba59736bcf99f5d",
+      "product_name": "Kem Dưỡng Ẩm OLAY LUMINOUS Ban Đêm Sáng Da 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10566",
+      "content": "Hợp với da mình là da dầu, thấm nhanh đã mua nhiều lần nên k đánh giá thêm",
+      "text_hash": "47f17f57d37ce83fca38b7d4078e602e42392075ec015f4f7c9fc54108440991",
+      "product_name": "Gel sữa chống nắng Senka Perfect UV Gel 80ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10567",
+      "content": "Sản phẩm đóng gói cẩn thận, chất lượng tốt, sử dụng không bị kích ứng, cảm ơn shop ạ",
+      "text_hash": "adb52b42c54db6f607a2ec7869a919444d80eb2638ce32a6d0acc6594b584ce3",
+      "product_name": "Kem dưỡng da Dear, Klairs Midnight Blue Calming Cream 60ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10568",
+      "content": "Đã nhận được hàng , shop chuẩn bị hàng và giao hàng nhanh , sẽ ủng hộ shop",
+      "text_hash": "a19d715433971a4fd4aef4fa5cc11970d6f7631a83f84225bdd75febee105d90",
+      "product_name": "Thạch hoa hồng dưỡng ẩm (kem dưỡng ẩm) Cocoon cấp ẩm & nuôi dưỡng 30ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10569",
+      "content": "Công dụng:làm trắng da Phù hợp với loại da:da mình khá nhạy cảm mà xài hum thấy ngứa j Mùi hương:thơm kiểu nc hoa á Lần đầu dùng mong là hợp hình minh họa thui",
+      "text_hash": "b182ff9965973ddf8ad9a9cde84e161c03a766205d42f7f6d7da067876a3cf1d",
+      "product_name": "Kem dưỡng Five Grains trắng da nâng tone ban ngày 200ML",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10570",
+      "content": "Sản phẩm đúng như mô tả, hạn còn dài, kem phù hợp với da nhạy cảm, chống nắng tốt. Shop chuẩn bị hàng nhanh, giao đúng hàng.",
+      "text_hash": "ce4efaaf21c4ce5c4559d4475bb60cc48847cb48e2272bdab996fa13b6b4188d",
+      "product_name": "Sữa chống nắng dưỡng da dịu nhẹ an toàn cho da nhạy cảm và trẻ em Anessa Mild Milk SPF50+ PA++++ 60ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10571",
+      "content": "Hàng chính hãng đảm bảo đã mua lại nhiều lần và sử dụng để phục hồi chống ngứa rất tốt",
+      "text_hash": "ab1be2bd4f8eb07733442b2f19ff20804e22a15b1df077ee08180076af53ad69",
+      "product_name": "Kem dưỡng phục hồi da tổn thương Bioderma Cicabio Crème - 40ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10572",
+      "content": "Mình dùng thạch hoa hồng đến lọ thứ 5 rồi. Rất hợp với da mình dù mình da hỗn hợp thiên dầu và nhạy cảm. Giao hàng nhanh. Đóng gói thì miễn chê, còn dc tặng thêm 1 thạc hoa hồng nữa. 10 sao cho shop",
+      "text_hash": "6904c758ed3b07e4a86029312c3ea5e9ddce04ab56e5b32b9347524912d43d89",
+      "product_name": "Thạch hoa hồng dưỡng ẩm (kem dưỡng ẩm) Cocoon cấp ẩm & nuôi dưỡng 30ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10573",
+      "content": "Bao bì:ok Lợi ích:chong nang Kinh nghiệm sử dụng:ok Kcn này mình siêu thích ah, dùng chắc phải 5-7 chai rồi, chất dễ tán dễ thấm, kh gây ngứa ạ",
+      "text_hash": "fd0966b03d81a3c49db650087150d7ec2be4363416861f7f1b2c503f0b3b89fb",
+      "product_name": "Sữa chống nắng dưỡng da kiềm dầu bảo vệ hoàn hảo Anessa Gold Milk SPF50+ PA++++ 60ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10574",
+      "content": "Mình mua cho mẹ xài nên ko có hình Video lấy xu thôi ạ Thấy mẹ mình xài hợp nên da đẹp á Ai da dầu ko nên dùng sẽ nổi mụn",
+      "text_hash": "aa8dd5d850a5063270882278dd3d2290d35005a3af02ca55a6d1cae48d0fc6b0",
+      "product_name": "Kem Dưỡng Ẩm OLAY TOTAL EFFECTS Ban Đêm Phục Hồi & Làm Chậm 7 Dấu Hiệu Lão Hóa 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10575",
+      "content": "Công dụng:hàng không chuẩn Quên k ktr hàng, hnay lấy ra nhìn cái thấy chai có vd rồi: chữ in trên tem rất mờ, mã số chai thì chỗ đậm chỗ mờ, thanh lấy serum thô, mùi serum hắc và đục, nắp chai thấp hơn và phần rãnh bằng phần k rãnh còn hàng chuẩn sẽ thấp hơn, bôi lên da tay thử k thấm mà lên bọt, ngứa.",
+      "text_hash": "bbc86192b86cd7de71725e07f3fffc9b0f64a395bcbcf48abffb7659e546c3f0",
+      "product_name": "Serum The Ordinary Niacinamide 10% + Zinc 1% Giúp Cân Bằng Bã Nhờn Làm Sáng Da Thu Nhỏ Lỗ Chân Lông 30ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10576",
+      "content": "mới dùng 2 lần, ko kích ứng, lâu dài chưa biết.",
+      "text_hash": "9a2930df26c2c4ed285283b3352e3c20c7749086127bf7b6a383fc2811eb223e",
+      "product_name": "Thạch hoa hồng dưỡng ẩm (kem dưỡng ẩm) Cocoon cấp ẩm & nuôi dưỡng 30ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10577",
+      "content": "lần đầu sử dụng mình thấy dịu nhẹ chưa thấy hiện tượng bị kích ứng hay gi cả",
+      "text_hash": "1e49da4e279e0c918be1090403ecb385f28d19d5915afda8d475676dd42fa522",
+      "product_name": "Kem dưỡng giảm mụn nhanh 8 giờ La Roche-Posay Effaclar Duo+ M 40ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10578",
+      "content": "K có quà tặng kèm, chưa dùng thử nên không biết, nhỏ hơn so với mình nghĩ. Cảm thấy khá đắt nhưng là shop mall nên cũng yên tâm, shop giao hàng nhanh.",
+      "text_hash": "80e0ed6dfb01fdcc439e49cb31aac090dc46f235679258f3e1c9d11418945af2",
+      "product_name": "Kem chống nắng nâng tông cho da tối màu dạng tinh chất Sunplay Skin Aqua Tone Up UV Essence Lavender SPF 50+ PA++++ 50g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10579",
+      "content": "Sản phẩm mùi thơm nhẹ. Da mình nhạy cảm, bôi lên cảm thấy như có một lớp nước ở trên bề mặt da, ko thấy bị kích ứng. Cảm ơn shop và shipper.",
+      "text_hash": "516318b186b28ea9779fd964d452e3e09336d961b48904bfa8545033d345acfe",
+      "product_name": "Sữa Dưỡng Ẩm Siêu Phục Hồi Embryolisse Lait Creme Concentre 5ml - 30ml - 75ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10580",
+      "content": "Kiềm dầu làm dịu da rất tốt nha, phục hồi da bị mẫn đỏ rất ok, thiết kế sang, vòi bum rất mượt nha, sau 1 tuần sd thấy ko có kích ứng gì, mờ thâm còn chậm nên kết hợp vs chấm thâm thì ok nha",
+      "text_hash": "5d307fdc1e1b7ab63008736c4fd4b88456aba44c3649d23aab32afa035995ea1",
+      "product_name": "DRCEUTICS Tinh Chất B5 Basic Hydration 5% DrCeutics Cho Da Dầu Mụn (30ml)",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10581",
+      "content": "Kem chống nắng lành tính phù hợp với da nhạy cảm và da mụn",
+      "text_hash": "422860a40b990dac8a2cd9f6372cb7b372d4341dfae544019e7643092daacf5a",
+      "product_name": "Kem Chống Nắng Chiết Xuất Rau Má Skin1004 Madagascar Centella Air-Fit Suncream SPF50+ PA++++ 50ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10582",
+      "content": "Shop soạn hàng siêu siêu nhanh 😍😍 Mình dùng Cỏ Mềm nhiều rồi nên tin tưởng lắm nha. Dùng srm đến serum cũng ko bị kích ứng gì cả.",
+      "text_hash": "7c3e82eedfdd82613260b5dd482e89ca8e7bc78da419b115525877c4963eb114",
+      "product_name": "Serum Cấp Ẩm Phục Hồi Da Thu Nhỏ Lỗ Chân Lông Ngăn Ngừa Lão Hoá Da Tơ Tằm Cỏ Mềm 30ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10583",
+      "content": "Công dụng:dưỡng ẩm Mùi hương:mùi nhẹ Dành cho da:khô Sản phẩm mới sử dụng chưa thâý bị dị ứng, dưỡng ẩm tốt. Theo dõi thêm",
+      "text_hash": "8466e87787789a91a27c3596d045da8247131b4cde7cf171bb40432775c15e63",
+      "product_name": "Sữa Dưỡng Ẩm Siêu Phục Hồi Embryolisse Lait Creme Concentre 5ml - 30ml - 75ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10584",
+      "content": "Công dụng:duong am da phuc hoi hu ton Mùi hương:mui hoa dau biec Dành cho da:da nhay cam kich ung nhan vien nhiet tinh vui ve can than",
+      "text_hash": "096b3932c14d594669f4ef78724801d2ebebb44baf8ce438291340776e0d26b7",
+      "product_name": "Kem dưỡng da Dear, Klairs Midnight Blue Calming Cream 60ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10585",
+      "content": "Công dụng:kem dưỡng Mùi hương:thơm S 1tuần sd minh đã qay lại ...kem ok chất yaout đặc nếu da dầu muốn sd thi phai lót 1lớp serum thấm nhanh để kem dể thẩm thấu...k gây kích ứng câp ẩm tốt....nhưng ma gói hàng k hài lòng....shopee mail mà gói có cái bọc làm hộp kem xẹp lép",
+      "text_hash": "3fd48c57f9e423229839f72a69e28b97eee749367e6e585977da83e2fc4b9f16",
+      "product_name": "Kem Dưỡng Ẩm OLAY RETINOL24 Giúp Mờ Nếp Nhăn 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10586",
+      "content": "Dành cho da:dầu mụn Mùi hương:bưởi Chân ái mng ơi, mình da dầu mụn, không châm chích miếng nào nha. Chất lỏng dễ tán, mùi bưởi, hiệu chỉnh sắc tố da vàng thàng trắng hồng, k bết dính k vệt, nâng tone nhẹ k hề ảo nha. Chất kem kiểu làm mờ lcl á mng, nch là đỉnh nóc kịch trần nên mua ạ!!! Copy cmt vì mua 2 lần nên đánh giá 2 lần ạ kkk",
+      "text_hash": "dcdfd41137c7b539279b156b7f547cdfa452e6506964335bad7d2ebcb6eb105c",
+      "product_name": "[d'Alba Official] Kem chống nắng nâng tone Tím d'Alba White Truffle Tone Up Sunscreen (Purple) 50ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10587",
+      "content": "Dùng tốt nha. Đây là chai thứ 3 mình dùng rồi í. Da mình mụn nhưng mà dùng hàng này ok, k lên mụn, mỏng nhẹ với nâng tone nhẹ",
+      "text_hash": "dfd02a8e7f867d818ce887c768bbea2c83fe9c7cc6a442c222ab05fc2cfa7923",
+      "product_name": "Kem chống nắng Skin Aqua cho da mụn,dạng sữa dùng hàng ngày Sunplay Skin Aqua Acne Clear Eco Việt Nam SPF 50,PA++++ 25g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10588",
+      "content": "Mùi hương:không có mùi Công dụng:dưỡng ẩm và làm dịu da dưỡng ẩm ổn với da mình và không gây kích ứng",
+      "text_hash": "6f020bfb18a575cdf18ac00a78a9791e69615790b9007ce3035f2e3d59cf2e08",
+      "product_name": "Kem Dưỡng Ẩm & Phục Hồi Đa Năng La Roche-Posay Cicaplast Baume B5+ giúp phục hồi da sau 1 lần sử dụng - phiên bản 100ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10589",
+      "content": "Sản phẩm tốt, mình dùng mấy năm nay. không bị lên mụn cám, mụn ẩn nên dùng an tâm hơn",
+      "text_hash": "acd8099fd03da0bc2f798c519e9e94d3f80f30660d36a26bfa75fd9d9d612aa2",
+      "product_name": "Gel chống nắng dưỡng da 24H cân bằng độ ẩm Anessa Moisture UV Gel SPF50+ PA++++ 90g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10590",
+      "content": "Dành cho da:hỗn hợp Mùi hương:dễ chịu Công dụng:dưỡng ẩm' phục hồi Trc mua 50ml giờ mua chai 100ml dùng cho tiết kiệm mà săn đc giá rẻ luôn. Giao hàng nhanh",
+      "text_hash": "af2c2d1d960f983b622663590179284a200a8a31dd808f3125c677a0bebec316",
+      "product_name": "[d'Alba Official] Serum dạng xịt khoáng căng bóng da  First Spray Serum 50ml/100ml - Mist Serum",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10591",
+      "content": "Mùi hương:nhẹ Dành cho da:thấm nhanh Mình dùng nhiều lần rồi nên mua đung tiếp thôi, sản phẩm thấm nhanh, chống nắng tốt, không bị kích ứng da.",
+      "text_hash": "f20dd6296928d6a17ad44b0c6455453f75898f2fd7bbe1f1e145e2e1a265ef52",
+      "product_name": "Combo Sữa chống nắng dưỡng da kiềm dầu bảo vệ hoàn hảo Anessa Gold Milk SPF50+ PA++++ 60ml + 20ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10592",
+      "content": "Kinh nghiệm sử dụng:1 month Làm đẹp:dầu mụn Bao bì:ok Mình sử dụng được 1 time rồi, thấy da cũng bóng ổn, nhưng cảm giác da mỏng đi khi sử dụng sp. Có thể là do sp giúp tái tạo da mới. Sd không bị kích ứng, k ngứa, k gây khó chịu. Xứng đáng giá thành.",
+      "text_hash": "71f4feda0d303af5c84be7df7eb2f4e2d0b30d7bc7c9f4c0496648cd29e41cc5",
+      "product_name": "Kem dưỡng ẩm & phục hồi đa năng La Roche-Posay Cicaplast Baume B5+ giúp phục hồi da sau 1 lần sử dụng - phiên bản 40ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10593",
+      "content": "Mình đặt 3 lọ thì 1 lọ, hộp và lọ nhìn cũ và bẩn. Hộp giấy nhìn rõ bẩn và rách vẫn cố giao.",
+      "text_hash": "5f74d42e0a7450d0b9666500632e0066d386abf675762f47c16f58dfb9426862",
+      "product_name": "Kem dưỡng phục hồi da tổn thương Bioderma Cicabio Crème - 40ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10594",
+      "content": "Trước h mua sp j. Thi mình xem review và kết quả. Không hop da mình và mất tiền. Nên h minh không nghe nưa. Mình nay mua theo mình. Thấy lượt mua nhiu. Và chưa dc nge ai review thi mua.tv khách hàng k tốt lm.",
+      "text_hash": "0c9e538521fd600eacd4000e31589ee47e71997f765f722b703f2b3e45270cee",
+      "product_name": "[Beplain Chính Hãng] Kem Dưỡng BEPLAIN chiết xuất Petide Đậu Xanh, ngừa dấu hiệu lão hoá, giảm tình trạng lỗ chân lông chảy xệ 60ML",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10595",
+      "content": "Công dụng:dưỡng da Mùi hương:dịu nhẹ Dành cho da:mọi loại da Lần đầu mua hàng của shop. Giao hàng nhanh. Đóng gói cẩn thận. Hy vọng bộ kem dưỡng này hợp với da mình để tiếp tục ủng hộ shop. Hihi",
+      "text_hash": "8db3a673d2dd31fdc8eceb6cb298075a5990f53005e77c18ab704ccb8680b7ea",
+      "product_name": "Bộ đôi kem dưỡng Senka ban ngày và ban đêm (50g x 2)_95200",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10596",
+      "content": "Công dụng:Chong nang Mùi hương:it mui con Kết cấu:de tham, k bet Giá cả hợp lí, giao hàng nhanh, sản phẩm xài tốt, không bị kích ứng",
+      "text_hash": "4fe6c7a2a40ecc121912282d7f33cfa61e8a5c799db95f6b07545230e70421d0",
+      "product_name": "Combo Sữa chống nắng dưỡng da kiềm dầu bảo vệ hoàn hảo Anessa Gold Milk SPF50+ PA++++ 60ml + 20ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10597",
+      "content": "Mẹo:dùng trc chống nắng Lợi ích:Tăng hiệu quả kem cn Kinh nghiệm sử dụng:ok Nên mua nha mng ơi, dùng thấy rất ok k kích ứng mình thuộc tuyp da nhậy cảm",
+      "text_hash": "a309bcb949d0dc913f332983b37ff1d1b4eb9f88b53161e57b2aca495cfd7b85",
+      "product_name": "[Torriden chính hãng] Tinh chất sáng trắng Vitamin C Brightening giúp cải thiện tông màu và kết cấu da, khắc phục các vết thâm da, 30ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10598",
+      "content": "Công dụng:duong am Mùi hương:thom Dành cho da:nhieu loại San pham ok chat luong Da mua lai nhieu lan Shop goi hang ok Giao nhanh cung nhanh Dùng tạm hình nha",
+      "text_hash": "ff0beb8177a38b380685dc209c6aa352f262dcdb2916d3ba5489a4729fb23190",
+      "product_name": "Kem dưỡng trắng Hada Labo Perfect White Tranexamic Acid Cream 50g",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10599",
+      "content": "Giao hàng nhanh chóng, chưa xài thử nên chưa biết kết quả thế nào. Lần đầu mua online hy vọng phù hợp với da mụn",
+      "text_hash": "5b5f45e19d7752f0ffd924df26f8b35e78c0a4a6d43300a98d9b9c8ef264a115",
+      "product_name": "Kem chống nắng kiềm dầu & ngừa mụn Eucerin Sun Dry Touch SPF50+ 50ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10600",
+      "content": "Công dụng:Chưa biết Nhìn chất kem mà mê chữ ê kéo dài luôn. Bọc kín kẽ tốt. Trời ơi dùng được 4 ngày rồi . Phải quay lại đánh giá vì quá ưng . Kem dễ tán không bết. Tệp vào da cực kỳ luôn huhu. Ưng hết sức. Và có vẻ rất hợp với da mình. Hơn hẳn bộ ngày đêm cũ. Ưng hết sức. Đáng mua lắm mọi người ơiiii",
+      "text_hash": "7031ceb92db8661c9544eb33609e8f9480e8d24ab16d03ed2b9b3253b3cc1bc0",
+      "product_name": "Kem dưỡng ban đêm dưỡng sáng mịn & mờ thâm nám L'Oreal Paris Glycolic (AHA) Bright [Glycolic+ Niacinamide] + 50ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10601",
+      "content": "Đã nhận được hàng, shop đóng gói chắc chắn, giao hàng nhanh, hy vọng sẽ hợp với da của mình,. Sẽ ủng hộ lại shop.",
+      "text_hash": "a21a991a8e0b731018d2647a08f5488ad8a4bfc30cf7757e4623b70a2d0792f3",
+      "product_name": "Gel chống nắng dưỡng da 24H cân bằng độ ẩm Anessa Moisture UV Gel SPF50+ PA++++ 90g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10602",
+      "content": "Dành cho da:da hỗn hợp, da dầu Công dụng:chống nắng kem chống nắng rất chất lượng ạ. Mình dùng kh có hiện tượng kích ứng hay gì hết",
+      "text_hash": "ca4f1a0592db8715bc11abd41444e98f9b83008b57db2ccc7d1315f5ba5205eb",
+      "product_name": "Kem chống nắng dưỡng trắng, kiểm dầu dùng mỗi ngày dạng sữa Sunplay Skin Aqua Clear White Eco Việt Nam SPF50, PA++++ 25g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10603",
+      "content": "Chất kem rất đặc. Hộp ko có tem. Cá nhân mình bôi thấy hiệu quả dưỡng ẩm 0%, bôi cảm giác rất rất bí da và mặt khô rát. Mình đã dừng bôi sau mấy ngày dùng.",
+      "text_hash": "38c15b7f596822137440d7af7ce628c72751d0bfa8620fde2a3e3249d7980310",
+      "product_name": "Kem dưỡng ẩm phục hồi sâu và ẩm mịn suốt 48H dành cho da khô, duy trì hàng rào bảo vệ da CERAVE MOISTURISING CREAM 340G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10604",
+      "content": "Hợp da khô có thâm như mình, ẩm tốt có mờ đốm. Mua tiếp vì ok hehe",
+      "text_hash": "def7ae02678090e965f44f184a9549bfe1c1c17b17d4d0b6fb61a80221ffb4fd",
+      "product_name": "Dưỡng chất giảm thâm nám và dưỡng sáng toàn diện La Roche-Posay Mela B3 serum 30ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10605",
+      "content": "Đã nhận được hàng. Sản phẩm dịu nhẹ với da. Sử dụng quen thuộc. Ko Kích ứng da. Mua vào thời điểm cận Tết nhưng hàng nhận nhanh chóng. Rất ưng ý",
+      "text_hash": "1291b6c3dd5d406b4cca3f249a813a79ef132a57d2bf281ca6b18b621a7158e6",
+      "product_name": "Sữa chống nắng dưỡng da dịu nhẹ an toàn cho da nhạy cảm và trẻ em Anessa Mild Milk SPF50+ PA++++ 60ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10606",
+      "content": "Chất kem đặc hợp mùa đông có chỉ số chống nắng nhẹ",
+      "text_hash": "e51671da5703d5c8adb00e371dee99f0df10ca858016b5346ef3f2e1b6590d24",
+      "product_name": "Kem dưỡng ban ngày dưỡng sáng mịn & mờ thâm nám L'Oreal Paris Glycolic (AHA) Bright [Glycolic + Niacinamide] SPF 30 50ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10607",
+      "content": "Dành cho da:thường Công dụng:nâng tông xíu Mùi hương:thơm Mua lần thứ 2 , vì thấy đánh lên da oke không châm chích, lần này mua 317k giá hợp lý",
+      "text_hash": "5822d11187c9938a8ff1241eecb07c176a5ccc80c48bc8b168d8009fd2025adc",
+      "product_name": "Gel chống nắng nâng tông suốt 8H & hiệu chỉnh sắc tím Anessa Tone Up UV Gel SPF50+ PA++++ 90g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10608",
+      "content": "Mùi hương:mùi thơm nhẹ Dành cho da:Da dầu Công dụng:Chống nắng cho da dầu Chưa dùng nên chưa biết như thế nào, nếu tốt sẽ mua thêm. Mong là dùng k lên mụn",
+      "text_hash": "59cc023112fa8713dd34bed8ce794296fd1513257df991b56ddd174c019e64b5",
+      "product_name": "Combo Sữa chống nắng dưỡng da kiềm dầu bảo vệ hoàn hảo Anessa Gold Milk SPF50+ PA++++ 60ml + 20ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10609",
+      "content": "Thíc hợp da thiên khô, mình thoa thì có ít dầu nhẹ vùng chữ T. Gel khi thoa lên rất mát, hơi có mùi cồn thì phải. Không lên tone da, mình thấy cũng ok",
+      "text_hash": "524eaa6a270e1bfe62a1eff85e475c85250eafed77a49b05073b6e9e550bb731",
+      "product_name": "Gel chống nắng nâng tông suốt 8H & hiệu chỉnh sắc tím Anessa Tone Up UV Gel SPF50+ PA++++ 90g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10610",
+      "content": "Bao bì:dep Lợi ích:duownzg aam Làm đẹp:da Kem dùng tôtts k kích ứng, dịu nhẹ cho da dưỡng ẩm oke",
+      "text_hash": "5bdb2c83a0493195cc9507ab4ac4f786db4537705bc7efd15dff301c9f73bc1d",
+      "product_name": "Thạch Bí Đao cocoon (kem dưỡng ẩm) cấp ẩm và ngừa mụn 30ml thuần chay",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10611",
+      "content": "Công dụng:cap am lam min da Mùi hương:dịu nhẹ có mùi thoang thoảng Dành cho da:nhạy cảm da khô rất phù hợp",
+      "text_hash": "3ca40efdd883f5f2e8d947d7d16ade10d86e1f07d8e5549851f9d270d13324d7",
+      "product_name": "Serum Sáng Da, Mờ Thâm Balance Active Formula Vitamin C Brightening 30ml/ 60ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10612",
+      "content": "Sản phẩm tốt chất lượng, kem chống nắng lớp finnish rất đẹp khô ráo, phù hợp da k mụn",
+      "text_hash": "9e26756ed8fecb172371178e5b7a27fb61efaf1a473966547febc7fa38bf695d",
+      "product_name": "[Phiên bản cải tiến] Sữa chống nắng trang điểm Biore UV màng nhung che phủ lỗ chân lông SPF50+ PA++++ 30ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10613",
+      "content": "Công dụng:Chong nang Mùi hương:Bi dao va dua Dành cho da:Hon hop Kem chống nắng quốc dân, chất xốp, thấm nhanh trên da, không bị vón, mùi dễ chịu và không cay mắt. Giá ổn.",
+      "text_hash": "ddada25403d9cc126f4bf6148e771299e0649f87ee004a8c5e68b0ad52abedbe",
+      "product_name": "[Mã COSCN12 giảm 8%] Kem chống nắng bí đao quang phổ rộng, bảo vệ rất cao SPF 50 +, PA ++++ Cocoon 50ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10614",
+      "content": "Bao bì mới đẹp, lần thứ 2 dùng sản phẩm ko thấy kích ứng, chất mỏng nhẹ thấm nhanh, ko bị bí da",
+      "text_hash": "f46722aed93a58011d5047ef1cf6c61bc36a6fe2ddd9aaa43714fdfb4bbdfb89",
+      "product_name": "DRCEUTICS Serum B5 DrCeutics Cấp Ẩm Và Phục Hồi Da Dexpanthenol 10% + Centella Extract + HA (30g)",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10615",
+      "content": "Công dụng:dưỡng ẩm sáng da Mùi hương:thơm Dành cho da:hh khô Hàng full box như hình, gói hàng cẩn thận, hộp ko bị vỡ. Vẫn đang dùng lọ serum dưỡng ẩm trà xanh, chưa dùng đến hoa anh đào, hi vọng ko bị kích ứng",
+      "text_hash": "08d08080118be5cc80bf22f56c84651df2d5069b2f8ce5ef65fb13f6d60790c4",
+      "product_name": "Kem dưỡng ẩm sáng da hoa anh đào đảo Jeju innisfree Cherry Blossom Tone Up Cream 50ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10616",
+      "content": "Dành cho da:ok Mùi hương:ok Công dụng:ok Lần đầu chuyển qua dòng này để sử dụng, hi vọng da hợp với loại này ko bị kích ứng",
+      "text_hash": "aa1dfb4e4633832fb7e1b965f4f5a32844b36c5a77480a2611aeb37d0b8ce9d1",
+      "product_name": "Gel chống nắng nâng tông suốt 8H & hiệu chỉnh sắc tím Anessa Tone Up UV Gel SPF50+ PA++++ 90g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10617",
+      "content": "Làm đẹp:nang tone Bao bì:xinh Shop giao hàng nhanh, được tặng thêm 1 túi nhỏ. Kem chống nắng nâng tone đẹp, mướt, mịn da, dùng rất thích. Trộm vía mình dùng không bị bí da và lên mụn",
+      "text_hash": "a51d272ba2aff80c6379ab754e4db46b79e809b6032e5a78edb6ae7b1f65ac4f",
+      "product_name": "[d'Alba Official] Kem chống nắng nâng tone Tím d'Alba White Truffle Tone Up Sunscreen (Purple) 50ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10618",
+      "content": "Giao hàng nhanh, chưa biết hợp da hay ko , huỷ đơn nhưng ko được nên nhận thành 2 tuýp huhu",
+      "text_hash": "a4bb00abce22945fa4426bf9a1902db2b724d3e85235baf0966af8ba27c04d06",
+      "product_name": "Kem dưỡng ẩm & phục hồi đa năng La Roche-Posay Cicaplast Baume B5+ giúp phục hồi da sau 1 lần sử dụng - phiên bản 40ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10619",
+      "content": "Khả năng thẩm thấu:tốt Công dụng:trị mụn, thâm mình không biết mọi người dùng sẽ như thế nào nhưng mình dùng cái nó lên mụn quá trời, thời gian giao cũng rất lâu",
+      "text_hash": "788bee512008478de61d0aa8024186bf169b79ac10a60c50325f8363b5ba7718",
+      "product_name": "Serum The Ordinary Niacinamide 10% + Zinc 1% Giúp Cân Bằng Bã Nhờn Làm Sáng Da Thu Nhỏ Lỗ Chân Lông 30ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10620",
+      "content": "Giá sale hời lắm mn ơi. Da bị kích ứng bôi cỡ 1 ngày là đỡ lắm rồi nha. Mãi yẻu torriden",
+      "text_hash": "7abb9400b91bc5e75f7a1530d909ef95291f99b2d62f3c86ecf325b1e46c9ce4",
+      "product_name": "[Torriden chính hãng] BALANCEFUL Cica Serum 10ml, 50ml đặc trị bã nhờn và tế bào chết, Da mụn trứng cá, 10ml, 50ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10621",
+      "content": "Sản phẩm chất lượng nên m7a nha mo8j người. Không mùi ko kích ứng da. Ship nhanh thân thiện nữa",
+      "text_hash": "6d8074b05a6b36fbc0d6f7b8c6dfcef28738641424d790400e8cd565a9fdf718",
+      "product_name": "Kem dưỡng trắng Hada Labo Perfect White Tranexamic Acid Cream 50g",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10622",
+      "content": "Dùng anessa không hợp Lần đầu sử dụng kcn này mong là hợp da",
+      "text_hash": "f5d2f3bc75527c0397e6446cee5990602e7227369ed9496d759a33f78419600a",
+      "product_name": "Kem chống nắng Sunplay cực mạnh, ngừa đen sạm da hiệu quả dạng sữa Sunplay Super Block SPF 50+, PA++++ 70g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10623",
+      "content": "Hiệu quả dưỡng ẩm:chất kem siêu đỉnh, phục hồi da tốt nè Khả năng thẩm thấu:mỏng nhẹ, thẩm thấu nhanh luôn ấy , cực phù hợp cho da treatmen .or các bạn da dầu . Công dụng:làm dịu da bị kích ứng,giảm sưng tấy vết thương",
+      "text_hash": "6c04190610b325961426639340cb7c117155965c635200b537f52a5ae89b9e85",
+      "product_name": "Kem dưỡng da Dear, Klairs Midnight Blue Calming Cream 60ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10624",
+      "content": "đã bôi qua 1 đêm và thấy da dịu nhẹ hơn hẳn. da mình hiện tại bị kích ứng sần sùi.",
+      "text_hash": "26d4fa9261c249b22b16e0923d7d6ec2ca5286779a9b8827a4ca53d0f8f40ae1",
+      "product_name": "Kem dưỡng ẩm & phục hồi đa năng La Roche-Posay Cicaplast Baume B5+ giúp phục hồi da sau 1 lần sử dụng - phiên bản 40ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10625",
+      "content": "Mùi hương:Thơm dịu nhẹ Công dụng:Cấp ẩm & làm dịu da Dành cho da:Da hỗn hợp thiên dầu Mình dùng thử thấy khá thích, kết cấu mỏng nhẹ không bí da. Dùng mùa hè oki nè, mùa đông thì chắc không đủ đô. Có muỗng xúc kem nữa nên duyệt nha 10/10 điểm hehe 👏🏻👏🏻",
+      "text_hash": "eb97778140140cbde8c7ba2e724ec2ae51d8ee3185ddbceb535fd73bdd563701",
+      "product_name": "Kem dưỡng da làm dịu TORRIDEN chiết xuất hyaluronic acid 100ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10626",
+      "content": "Mùi hương:mùi men ko dễ chịu lắm Dành cho da:thường Công dụng:làm dịu, đều màu da Hàng chuẩn, shop đóng gói rất cẩn thận, ship siêu nhanh, ship từ trung quốc cũng chỉ có 6 ngày. Hỗ trợ tốt, shop nhiều mã giảm giá, săn sale có chưa đến 130k/ lọ, quá ưng cái bụng ạ",
+      "text_hash": "e65e1e5ec9bec68b848f04a3e1bd16a85e58ede207183b59feb6246b7ddb8f9c",
+      "product_name": "Serum The Ordinary Niacinamide 10% + Zinc 1% Giúp Cân Bằng Bã Nhờn Làm Sáng Da Thu Nhỏ Lỗ Chân Lông 30ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10627",
+      "content": "Kiềm dầu:toi thay san pham kiem dau tot , da khong bi bong nhon Nâng tông da:sau khi dung da sang min va deu mau Dưỡng ẩm:da toi cam giac mem min sau khi su dung kem chong nang Đã mua lại lần ba , tin tưởng và sử dụng sản phẩm của hasaki . Sản phẩm sử dụng không bí da , bết rít , kích ứng , nặng mặt mà rất thoait mái không bị cay mắt , sẽ còn ủng hộ lần sau",
+      "text_hash": "9d55b0d60df11aa7c932b71a0e5b982f4509f49d9e97d08d7c3e973ad1fe78bf",
+      "product_name": "[MEGA 3.3|18H-20H] Sữa Chống Nắng Sunplay Skin Aqua Dưỡng Da Sáng Mịn Hasaki Sản Phẩm Chính Hãng",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10628",
+      "content": "sp nâng tone da nhẹ, phù hợp da hỗn hợp thiên dầu. Chất kem lỏng, thấm nhanh, khô nhanh dễ tạo vệt trắng nên phải tán nhanh.Giao hàng hơi lâu, đang trong đợt km nên mua 1 kcn được tặng 1 combo quà nhỏ xinh nhưng mình mua 2 hộp, cho bạn 1 hộp mà cũng chỉ có 1 hộp quà nên thấy hơi buồn.",
+      "text_hash": "0a1d6b3d621d86288380f4363885a631c2baa539de65ea5f23239b3f989e2160",
+      "product_name": "Kem chống nắng không nhờn rít, nâng tông tự nhiên, mỏng nhẹ SPF 50+ UVA & UVB Vichy Capital Soleil Dry Touch",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10629",
+      "content": "Mùi hơi thối nhưng dùng tốt. Đóng gói chắc chắn. Hợp da dầu - hhtd",
+      "text_hash": "1bb4a8b9a84bb8022d70c277f67c1ba25106183747b351cd1895255985e98796",
+      "product_name": "Kem dưỡng phục hồi da SKIN1004 Madagascar Centella Soothing Cream 75ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10630",
+      "content": "Xài da bị nổi mẩn đỏ, sần sùi🙂",
+      "text_hash": "dd020d56b832690212fe085096392b81c5389e9bffe6b65584784d86dcdc08c8",
+      "product_name": "Tinh Chất Serum Dear, Klairs Freshly Juiced Vitamin Drop hỗ trợ sáng da mờ thâm 35ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10631",
+      "content": "Mẹo:sử dụng mỗi sáng Hương thơm:tạm ổn Kinh nghiệm sử dụng:dùng toàn mặt Kem chống nắng oke, nâng tông nhẹ nhàng, finis bóng mượt, mỏng nhẹ, hợp với da dầu như mình",
+      "text_hash": "409b582500613a518db6f88ce269314b34abcfd44f5c6e5f43bfa3a9634888ad",
+      "product_name": "Tinh Chất Chống Nắng Sunplay Hiệu Chỉnh Sắc Da 50g (Tím) Hasaki Chính Hãng",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10632",
+      "content": "Hương thơm:ko mùi Làm đẹp:sáng da Kinh nghiệm sử dụng:chống nắng tốt kiềm dầu Giao hàng nhanh. Chữ sau túi bị nhoè, ko biết có phải chính hãng ko vì loại này hàng giả rất nhiều Chống nắng anessa thì khỏi phải chê. Hợp với da người Việt, kiềm dầu cực tốt",
+      "text_hash": "8198216e7c626d8671aa91c2a4e981a93a6f815b4c8ac6b695454d893244fb31",
+      "product_name": "[HB GIFT] Sữa chống nắng dưỡng da kiềm dầu bảo vệ hoàn hảo Anessa Perfect UV Sunscreen Skincare Milk SPF50+ PA++++ 12ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10633",
+      "content": "Độ mỏng nhẹ:Dang sua Kiềm dầu:Kiem dau tốt Hương thơm:Khong mui Sản phẩm ok, mua đi mua lại nhiều lần, dịu nhẹ không bị kích ứng da",
+      "text_hash": "cb04f2c414d5d7eb5550d31fb8df0345b1e2bf0df52ddfab10d28c8ffacdeafa",
+      "product_name": "Combo Sữa chống nắng dưỡng da kiềm dầu bảo vệ hoàn hảo Anessa Gold Milk SPF50+ PA++++ 60mlx2",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10634",
+      "content": "Dưỡng ẩm:Kem đêm Retinol 24 thấm nhanh, kết cấu mịn, không nhờn rít, không mùi. Dùng ban đêm giúp da ẩm mượt, mịn hơn sau vài tuần, hỗ trợ cải thiện nếp nhăn nhẹ. Phù hợp da thường–da khô; da nhạy cảm nên dùng tần suất thấp lúc đầu.",
+      "text_hash": "abaa511ae5bf9a2c658eefc0c866a1376d467f9fb4af79339fd2ed746b395d58",
+      "product_name": "Kem Dưỡng Ẩm OLAY RETINOL24 Giúp Mờ Nếp Nhăn 50G",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10635",
+      "content": "Vỏ chai mịn lì, cầm chắc tay, dùng lần đầu không bị kích ứng,,,",
+      "text_hash": "415b620382e859df80fb17e68095925e8e83a939ac181d5872e541dec0c75c45",
+      "product_name": "Serum The Ordinary Niacinamide 10% + Zinc 1% 30ml, giảm mụn giảm thâm, se khít lỗ chân lông",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10636",
+      "content": "Giao lâu còn giao nhầm hàng Dùng ko hợp thấy lên mụn nhưng cấp ẩm tốt",
+      "text_hash": "36a1b62679fa18319a95fc82bf34c08fbf5731b1edc72c225de89fc08b66a62a",
+      "product_name": "[Torriden chính hãng] Tinh chất sáng trắng Vitamin C Brightening giúp cải thiện tông màu và kết cấu da, khắc phục các vết thâm da, 30ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10637",
+      "content": "Kinh nghiệm sử dụng:kiềm dầu tốt Lợi ích:chống nắng, kiềm dầu, nâng tone nhẹ Đã dùng rất nhiều lần sản phẩm này. Mình da dầu dễ lên mụn, sử dụng sản phẩm này thấy rất hợp. Kiềm dầu tốt và nâng tone nhẹ",
+      "text_hash": "187ad75634c0ceec3a73b7a5a71fd1a2bb3c4bfc1fa7a6b623a4f872a1f906e8",
+      "product_name": "Sữa chống nắng dưỡng da dịu nhẹ an toàn cho da nhạy cảm và trẻ em Anessa Mild Milk SPF50+ PA++++ 60ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10638",
+      "content": "Lần đầu mua của shop,giá rẻ,ưng. Chất liệu k phải bàn. Lần sau ueng hộ tiêpz",
+      "text_hash": "58015c6942d1d800f96e1f2c663b85e306dca6c4dce01c588cf39584351e6988",
+      "product_name": "Thạch Bí Đao cocoon (kem dưỡng ẩm) cấp ẩm và ngừa mụn 30ml thuần chay",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10639",
+      "content": "Công dụng:duowngx aamr Mùi hương:không mùi Dành cho da:da thường da khô Dưỡng ẩm khá tốt không gây kích ứng",
+      "text_hash": "4bd3190103a6b33f597983e6fa0094bd975edb601d35f9731fe7978bd8005db1",
+      "product_name": "DRCEUTICS Serum B5 DrCeutics Cấp Ẩm Và Phục Hồi Da Dexpanthenol 10% + Centella Extract + HA (30g)",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10640",
+      "content": "Bản mới có nâng tone nên mk ko thích lắm, chất kem đặc hơn bản cũ xài k thích lắm. Rcm bản cũ chất kem mướt hơn nhiều 🌚🌚 Huhu sau vài ngày dùng thì mk ngoi lên bổ sung vì ko thể xài đc nữa, nó trắng bợt dính trên da, khô kinh khủng xong nổi mụn. Đề nghị sản xuất bản cũ để ce tiếp tục xài ạ, phí $",
+      "text_hash": "9b99fe07f5210405f88e8911f0f400f970b5d276b50835c6922714a396c14ea8",
+      "product_name": "Gel chống nắng nâng tông suốt 8H & hiệu chỉnh sắc tím Anessa Tone Up UV Gel SPF50+ PA++++ 90g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10641",
+      "content": "Công dụng:dưỡng ẩm Mình từng dùng 1 lần rồi. Dịu nhẹ, không kích ứng, làm ẩm da. Nói chung ok nè",
+      "text_hash": "7cf00eaf12873a7562fa4a85f2e0ceaaf59cfdf8cbce8465738fb4e899020fd0",
+      "product_name": "Tinh chất rau má cho da nhạy cảm Skin1004 Madagascar Centella Ampoule 55ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10642",
+      "content": "Mùi hương:nhe nhang Dành cho da:nhay cam Công dụng:duong da Da mình đang bị mụn sưng viêm, nhưng sử dụng thấy khá êm, không bị kích ứng, không bị rát da, dưỡng ẩm tốt, mùi dễ chịu, chất serum đặc vừa phải, thấm nhanh. M test 1 2 hôm lúc da đang bị mụn",
+      "text_hash": "3e7076fd997071ab2c03b6fbe98583273d18823e30b5575aaf382050a42fb465",
+      "product_name": "[Torriden chính hãng] Tinh chất sáng trắng Vitamin C Brightening giúp cải thiện tông màu và kết cấu da, khắc phục các vết thâm da, 30ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10643",
+      "content": "Mình dùng lọ thứ 2, loại này còn của cỏ mềm thì dùng kha khá, thấy phù hợp vói da mình, nên mua các bạn nhé",
+      "text_hash": "fe662b141d2292360e3f5c3e746fb7b5ed26fb7f9f5e9b8b04eea57eb940fd54",
+      "product_name": "Kem Chống Nắng Thiên Nhiên Thấm Nhanh An Toàn Cho Da Hây Hây SPF 40, PA ++ Cỏ Mềm 60g",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10644",
+      "content": "Mùi thơm dễ chịu mà chả biết có phải hơi dày không bị lên mụn chút",
+      "text_hash": "8e725a7d1cf6b150ee3d38fb9534e8f53ec3b1092cba971b9263579e6a7712e6",
+      "product_name": "Sữa Dưỡng Ẩm Siêu Phục Hồi Embryolisse Lait Creme Concentre 5ml - 30ml - 75ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10645",
+      "content": "Công dụng:dưỡng da Mùi hương:thơm nhẹ Dành cho da:mọi loại da Chất lượng bình thường dùng cũng có dịu và mềm da nhưng mik bị lên mụn nên ko dám dùng nữa",
+      "text_hash": "a90aeeb66555fc077a3b8ad83f67a1adf89300eb01faa925558af29d105cad6b",
+      "product_name": "Kem dưỡng da Dear, Klairs Midnight Blue Calming Cream 60ml",
+      "group": "moisturizer"
+    },
+    {
+      "pilot_id": "SKIN-35D-10646",
+      "content": "Giiao hàngg nhanh săn sale được giá rẻe trộm vía không thấy kích ứng",
+      "text_hash": "10ff1b1903f409439664da5c2ec4c682285200590d8c64a99759d1684ce61d6f",
+      "product_name": "Tinh chất bí đao (serum) 7% Niacinamide sạch mụn chuyên sâu & mờ vết thâm Cocoon 70ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10647",
+      "content": "mình mua lọ đầu tiên xài được nữa chai, lỗ chân lông có thu hẹp thật nha, soi da thì thấy nếp nhăn giảm, lọ serum lần thứ 2 đặt vẫn từ Hàn về, Shop tặng kèm 5 sample + 1 mask vitamin C (đơn hàng ko đính kèm quà tặng). Không rõ chi nhánh ở VN có tặng kèm sample vs mask không, nhưng mà mình thấy đơn đầu của mình đặt là serum (+ đính kèm quà tặng kem chống nắng tím), vẫn được Shop tặng kèm 3 sample (như ảnh cũ). Mình vẫn chưa xài thử mấy sample ấy, đưa bạn mình xài thì họ bảo thích và hoi đổi sang dùng y mình kkk. Cơ mà kem chống nắng tím nha, mình thấy bôi lên thì nó thấm lâu (có lẽ do lớp nâng tone) nhưng sau tầm 2-3 tiếng hoặc nắng đổ mồ hôi là sẽ rã ra, trôi ngay và xuống tone, đồng thời để lại vệt trắng rất nhiều trên mặt -> thấy không hài lòng lắm về thời gian chống nắng của tuýp chống nắng nâng tone. Kem mắt mình đang dùng hãng khác nên hiện tại chưa dùng thử sample bên torriden, hy vọng sẽ hữu ích như lọ serum hồng.",
+      "text_hash": "0da09ba5f7a413ee06c57b923a3b9dea6bb885024851d7d1c51f2b6aab57d493",
+      "product_name": "[Torriden Chính hãng] Tinh chất chăm sóc lỗ chân lông hoàn hảo CELLMAZING, 30ml, Ampoule",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10648",
+      "content": "Giao hàng đầy đủ, có kèm quà tặng, đóng gói kĩ, bao bì nhìn đơn giản mà sang lắm, chai bên trong nhìn cũng đẹp nữa... mới dùng thử 1 lần sau 15 phút chưa thấy kích ứng",
+      "text_hash": "c22435353dd0d344444e9c9a1890e8a3d5efd072969cf838fbf338d739140d8c",
+      "product_name": "Tinh chất rau má cho da nhạy cảm Skin1004 Madagascar Centella Ampoule 55ml",
+      "group": "serum"
+    },
+    {
+      "pilot_id": "SKIN-35D-10649",
+      "content": "Mua 2 tặng 1 sản phẩn giá rẻ, chất lượng được dùng không bị kích ứng trên da",
+      "text_hash": "8d6e91ac3b7aafd6108b3946afafeaab96bafd014750b7fbe77b0966c4d65eb4",
+      "product_name": "Kem chống nắng dạng sữa Senka Perfect UV Milk 40ml",
+      "group": "sunscreen"
+    },
+    {
+      "pilot_id": "SKIN-35D-10650",
+      "content": "T sài bị lên mụn huhu càng sài càng nổi mụn t da dầu á bây oii khơ chịu vô cùng",
+      "text_hash": "266ae3a74264b9b63debf48834f8eda0bbad337af605b26ed2e7a116bb42ac43",
+      "product_name": "Sữa Chống Nắng Phổ Rộng Vô Hình Thoáng Da, Kháng Mọi Tác Động UV Invisible Resist SPF 50+ PA++++ L’Oréal Paris 50ml",
+      "group": "sunscreen"
+    }
+  ]
+}
